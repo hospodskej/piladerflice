@@ -1,5 +1,5 @@
-# A slide of the "Co by Vás mohlo zajímat?" carousel on the home page,
-# edited in Admin > Co by Vás zajímalo.
+# A slide of the "Doprava a vozový park" carousel on the home page,
+# edited in Admin > Doprava a vozový park.
 class FaqItem < ApplicationRecord
   include Translatable
   has_one_attached :image

@@ -1,5 +1,5 @@
 module Admin
-  # The "Co by Vás mohlo zajímat?" carousel on the home page.
+  # The "Doprava a vozový park" carousel on the home page.
   class FaqItemsController < BaseController
     before_action :set_faq_item, only: [:edit, :update, :destroy, :move_up, :move_down]
 

@@ -1,0 +1,70 @@
+# The "Vámi nejčastěji kladené dotazy" section of the home page as it was
+# before it moved to the admin (Admin > Časté dotazy): the starting content
+# for the migration and the seeds.
+#
+# TODO: Three delivery answers are still Lorem ipsum. Fill them in Admin >
+# Časté dotazy on the live site (and here for fresh installs):
+#   minimum order with delivery: the owner decides (none, e.g. 5 PRM, or
+#     depending on the distance)
+#   how long delivery takes: the owner decides (e.g. "usually within a week
+#     of confirming the order")
+#   payment: cash when picking up at the sawmill, or bank transfer against a
+#     proforma invoice
+---
+- name: Palivové dřevo
+  name_de: Brennholz
+  questions:
+  - question: Jaký je rozdíl mezi tvrdým a měkkým dřevem?
+    question_de: Was ist der Unterschied zwischen Hart- und Weichholz?
+    answer: Tvrdé dřevo (např. buk, dub, habr, akát, jasan či bříza) má vyšší výhřevnost a hoří déle, proto se hodí na dlouhé topení. Měkké dřevo (smrk, borovice, modřín) hoří rychleji a snadněji se zapaluje, takže je ideální na podpal a rychlý zátop.
+    answer_de: Hartholz (z. B. Buche, Eiche, Hainbuche, Akazie, Esche oder Birke) hat einen höheren Brennwert und brennt länger, weshalb es sich für langes Heizen eignet. Weichholz (Fichte, Kiefer, Lärche) brennt schneller und lässt sich leichter entzünden, ideal zum Anzünden und schnellen Aufheizen.
+  - question: Jak správně skladovat dřevo?
+    question_de: Wie lagert man Brennholz richtig?
+    answer: Dřevo skladujte na suchém a dobře větraném místě, ideálně na paletách nebo podstavcích, aby nebylo v přímém kontaktu se zemí. Horní vrstvu zakryjte, ale boky nechte volně prodyšné, aby mohla vlhkost odcházet. Správně uskladněné dřevo je připravené k topení zpravidla po 1–2 letech sušení.
+    answer_de: Lagern Sie Brennholz an einem trockenen, gut belüfteten Ort, idealerweise auf Paletten oder Unterlagen, damit es nicht direkt mit dem Boden in Berührung kommt. Decken Sie die Oberseite ab, lassen Sie die Seiten aber offen, damit Feuchtigkeit entweichen kann. Richtig gelagertes Holz ist in der Regel nach 1–2 Jahren Trocknung heizbereit.
+  - question: Jaký je rozdíl mezi PRMs a PRMr prostorovým metrem?
+    question_de: Was ist der Unterschied zwischen PRMs (geschüttet) und PRMr (geschichtet) Raummeter?
+    answer: PRMs (sypaný prostorový metr) označuje dřevo volně naskládané nebo sypané, kde je mezi kusy více vzduchových mezer. PRMr (rovnaný prostorový metr) je dřevo pečlivě naskládané, které díky menším mezerám obsahuje více skutečného dřeva na stejný objem.
+    answer_de: PRMs (geschütteter Raummeter) bezeichnet lose geschüttetes Holz mit mehr Luftzwischenräumen. PRMr (geschichteter Raummeter) ist sorgfältig gestapeltes Holz, das durch kleinere Zwischenräume mehr tatsächliches Holz pro Volumen enthält.
+  - question: Je dřevo připravené k okamžitému topení?
+    question_de: Ist das Holz sofort zum Heizen bereit?
+    answer: Nabízíme sušené palivové dřevo s nízkou vlhkostí, které je připravené k topení. Přesnou vlhkost a stav dřeva vám rádi upřesníme při objednávce, ať víte přesně, co si pořizujete.
+    answer_de: Wir bieten getrocknetes Brennholz mit niedriger Feuchtigkeit an, das heizbereit ist. Den genauen Feuchtigkeitsgehalt und Zustand des Holzes teilen wir Ihnen bei der Bestellung gerne mit.
+- name: Stavební a truhlářské řezivo
+  name_de: Bau- und Tischlerschnittholz
+  questions:
+  - question: Jaké druhy řeziva nabízíte?
+    question_de: Welche Schnittholzarten bieten Sie an?
+    answer: V nabídce najdete trámy, latě, fošny i prkna ve stavební kvalitě, a pro truhláře a výrobu nábytku také hoblované řezivo. Aktuální rozměry a ceny naleznete v našem e-shopu.
+    answer_de: Im Angebot finden Sie Balken, Latten, Bohlen und Bretter in Baustandard sowie gehobeltes Schnittholz für Tischler und Möbelbau. Aktuelle Maße und Preise finden Sie in unserem Onlineshop.
+  - question: Vyrábíte řezivo na zakázku podle rozpisky krovu?
+    question_de: Fertigen Sie Schnittholz nach Dachstuhl-Zuschnittliste an?
+    answer: Ano, na základě dodané rozpisky krovu (seznamu rozměrů a délek jednotlivých prvků) vám řezivo připravíme přesně na míru. Rozpisku nám můžete zaslat přes kontaktní formulář nebo přímo na naši e-mailovou adresu.
+    answer_de: Ja, anhand der von Ihnen übermittelten Zuschnittliste (Maße und Längen der einzelnen Bauteile) fertigen wir das Schnittholz passgenau an. Die Liste können Sie uns über das Kontaktformular oder direkt per E-Mail zusenden.
+  - question: Je řezivo ošetřené impregnací?
+    question_de: Ist das Schnittholz imprägniert?
+    answer: Nabízíme jak řezivo bez povrchové úpravy, tak impregnované řezivo (ochrana proti dřevokaznému hmyzu, houbám a plísním), což doporučujeme zejména pro střešní latě a nosné konstrukce.
+    answer_de: Wir bieten sowohl unbehandeltes als auch imprägniertes Schnittholz an (Schutz vor holzzerstörenden Insekten, Pilzen und Schimmel), was wir besonders für Dachlatten und tragende Konstruktionen empfehlen.
+  - question: Vyrábíte i nestandardní rozměry trámů a fošen na míru?
+    question_de: Fertigen Sie auch untypische Maße für Balken und Bohlen auf Bestellung?
+    answer: Ano, kromě standardních rozměrů umíme vyrobit trámy i fošny na míru podle vašich požadavků. Stačí nám zadat požadovaný rozměr a množství přes poptávkový formulář v sekci Kontakt a my vám připravíme cenovou nabídku.
+    answer_de: Ja, neben Standardmaßen fertigen wir Balken und Bohlen auch nach Ihren individuellen Anforderungen. Geben Sie einfach das gewünschte Maß und die Menge über das Anfrageformular im Bereich Kontakt an, und wir erstellen Ihnen ein Angebot.
+- name: Doprava
+  name_de: Lieferung
+  questions:
+  - question: Jak probíhá doprava?
+    question_de: Wie läuft die Lieferung ab?
+    answer: Dřevo dovážíme vlastními vozy přímo k vám domů nebo na stavbu. Cena dopravy se odvíjí od vzdálenosti a množství objednaného dřeva, aby byla pro vás co nejvýhodnější.
+    answer_de: Wir liefern das Holz mit eigenen Fahrzeugen direkt zu Ihnen nach Hause oder auf die Baustelle. Der Lieferpreis richtet sich nach Entfernung und bestellter Menge, damit er für Sie möglichst günstig ist.
+  - question: Jaké je minimální množství pro objednávku s dopravou?
+    question_de: Wie hoch ist die Mindestmenge für eine Bestellung mit Lieferung?
+    answer: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    answer_de: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+  - question: Za jak dlouho dřevo dorazí?
+    question_de: Wie lange dauert es, bis das Holz ankommt?
+    answer: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+    answer_de: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+  - question: Jaké jsou možnosti platby?
+    question_de: Welche Zahlungsmöglichkeiten gibt es?
+    answer: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.
+    answer_de: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.

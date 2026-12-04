@@ -592,3 +592,21 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* Admin > Časté dotazy: one block per category */
+.admin-faq-category {
+    margin-bottom: 36px;
+}
+
+.admin-faq-category .admin-section-title {
+    margin: 0;
+}
+
+.admin-faq-de {
+    font-weight: 400;
+    color: #888;
+}
+
+.admin-faq-add {
+    margin-top: 12px;
+}

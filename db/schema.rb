@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_130000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -102,6 +102,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_120000) do
     t.index ["code"], name: "index_discount_codes_on_code", unique: true
   end
 
+  create_table "faq_categories", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "name_de"
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "faq_items", force: :cascade do |t|
     t.text "content"
     t.text "content_de"
@@ -111,6 +119,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_120000) do
     t.string "title_de"
     t.datetime "updated_at", null: false
     t.integer "position", default: 0, null: false
+  end
+
+  create_table "faq_questions", force: :cascade do |t|
+    t.integer "faq_category_id", null: false
+    t.string "question", null: false
+    t.string "question_de"
+    t.text "answer"
+    t.text "answer_de"
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["faq_category_id"], name: "index_faq_questions_on_faq_category_id"
   end
 
   create_table "inquiries", force: :cascade do |t|
@@ -306,6 +326,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_120000) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "catalog_variants", "catalog_products"
+  add_foreign_key "faq_questions", "faq_categories"
   add_foreign_key "orders", "users"
   add_foreign_key "sessions", "users"
 end

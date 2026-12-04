@@ -28,6 +28,11 @@ module HomeHelper
   # same short list of tags, so a stored text can never carry a script.
   alias_method :formatted_text, :pricelist_html
 
+  # A text typed in an admin text box: each Enter becomes a line break.
+  def multiline_text(text)
+    formatted_text(text.to_s.gsub(/\r?\n/, "<br>"))
+  end
+
   def product_breadcrumb_items(product)
     title = product.title_i18n
     category = t(CATEGORY_BREADCRUMB_KEYS.fetch(product.category))

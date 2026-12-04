@@ -53,6 +53,18 @@ Rails.application.routes.draw do
         patch :move_down
       end
     end
+    resources :faq_categories, except: [:show], path: "caste-dotazy" do
+      member do
+        patch :move_up
+        patch :move_down
+      end
+    end
+    resources :faq_questions, except: [:index, :show], path: "caste-dotazy/dotazy" do
+      member do
+        patch :move_up
+        patch :move_down
+      end
+    end
     resource :delivery_settings, only: [:edit, :update], path: "doprava"
     resources :vat_rules, only: [:index, :update], path: "dph"
     resources :discount_codes, except: [:show], path: "slevove-kody"

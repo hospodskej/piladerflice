@@ -56,19 +56,8 @@ module Admin
       params.require(:faq_item).permit(:title, :content, :title_de, :content_de, :image)
     end
 
-    # Renumbers all slides while swapping, so slides sharing a position still move.
     def move(direction)
-      slides = FaqItem.ordered.to_a
-      index = slides.index(@faq_item)
-      target = index + direction
-
-      if target.between?(0, slides.size - 1)
-        slides[index], slides[target] = slides[target], slides[index]
-        FaqItem.transaction do
-          slides.each_with_index { |slide, position| slide.update_column(:position, position) }
-        end
-      end
-
+      Reorder.move(FaqItem.ordered.to_a, @faq_item, direction)
       redirect_to admin_faq_items_path
     end
   end

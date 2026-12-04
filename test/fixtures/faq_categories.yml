@@ -1,0 +1,8 @@
+palivove:
+  name: Palivové dřevo
+  name_de: Brennholz
+  position: 0
+
+doprava:
+  name: Doprava
+  position: 1

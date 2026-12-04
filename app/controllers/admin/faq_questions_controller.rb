@@ -50,7 +50,7 @@ module Admin
     end
 
     def question_params
-      params.require(:faq_question).permit(:faq_category_id, :question, :answer, :question_de, :answer_de)
+      params.require(:faq_question).permit(:faq_category_id, :question, :answer)
     end
 
     def back_to_category

@@ -21,7 +21,8 @@
     </div>
   </div>
 
-  <h2 class="admin-section-title">Český obsah</h2>
+  <h2 class="admin-section-title">Obsah</h2>
+  <p class="admin-form-hint" style="margin-bottom: 14px;">Německá verze webu se při uložení přeloží automaticky.</p>
   <div class="admin-form-grid">
     <div class="form-group form-group-wide">
       <label for="faq_item_title">Nadpis</label>
@@ -31,19 +32,6 @@
       <label for="faq_item_content">Text</label>
       <%= f.text_area :content, rows: 5 %>
       <p class="admin-form-hint">Nový řádek = Enter. Lze použít &lt;strong&gt;tučně&lt;/strong&gt; a m&lt;sup&gt;3&lt;/sup&gt;.</p>
-    </div>
-  </div>
-
-  <h2 class="admin-section-title">Německý obsah</h2>
-  <%= render "admin/shared/translate_button" %>
-  <div class="admin-form-grid">
-    <div class="form-group form-group-wide">
-      <label for="faq_item_title_de">Nadpis (DE)</label>
-      <%= f.text_field :title_de %>
-    </div>
-    <div class="form-group form-group-wide">
-      <label for="faq_item_content_de">Text (DE)</label>
-      <%= f.text_area :content_de, rows: 5 %>
     </div>
   </div>
 

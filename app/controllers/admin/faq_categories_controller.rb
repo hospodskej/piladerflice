@@ -54,7 +54,7 @@ module Admin
     end
 
     def category_params
-      params.require(:faq_category).permit(:name, :name_de)
+      params.require(:faq_category).permit(:name)
     end
 
     def move(direction)

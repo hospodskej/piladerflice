@@ -45,9 +45,9 @@ module Admin
 
     def catalog_variant_params
       params.require(:catalog_variant).permit(
-        :key, :variant_group, :length_label, :variant_label, :variant_label_de,
+        :key, :variant_group, :length_label, :variant_label,
         :amount_value, :stacked, :price_czk, :price_eur, :in_stock, :position,
-        :grade, :grade_de, :width_mm, :height_mm, :image
+        :grade, :width_mm, :height_mm, :image
       )
     end
   end

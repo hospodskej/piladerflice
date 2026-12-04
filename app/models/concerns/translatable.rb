@@ -1,15 +1,16 @@
 # Texts with a German version in a *_de column: title_i18n shows title_de on
 # the German site, or the Czech title when there is no German one.
 #
-# When a record is saved with a Czech text but an empty German one, the German
-# is filled in by DeepL (DeeplTranslator), so Austrian visitors don't get
-# Czech. A German text the admin typed or corrected is never overwritten.
+# The admin only edits Czech. When a record is saved, DeepL (DeeplTranslator)
+# translates every Czech text that changed or has no German yet, so the
+# Austrian site follows the Czech one. A German text set in the same save
+# (the seeds) is kept. If DeepL is unavailable, the old German text stays.
 module Translatable
   extend ActiveSupport::Concern
 
   included do
     class_attribute :translated_attributes, default: []
-    before_save :fill_missing_translations
+    before_save :translate_to_german
   end
 
   class_methods do
@@ -29,17 +30,32 @@ module Translatable
     end
   end
 
+  # Czech texts whose German is missing or out of date.
+  def untranslated_attributes
+    translated_attributes.select do |attr|
+      german = "#{attr}_de"
+      next false unless has_attribute?(german) && !will_save_change_to_attribute?(german)
+
+      if read_attribute(attr).blank?
+        read_attribute(german).present? && will_save_change_to_attribute?(attr)
+      else
+        read_attribute(german).blank? || will_save_change_to_attribute?(attr)
+      end
+    end
+  end
+
   private
 
-  def fill_missing_translations
-    return unless DeeplTranslator.available?
+  def translate_to_german
+    attrs = untranslated_attributes
+    return if attrs.empty?
 
-    missing = translated_attributes.select do |attr|
-      has_attribute?("#{attr}_de") && read_attribute(attr).present? && read_attribute("#{attr}_de").blank?
-    end
-    return if missing.empty?
+    # A Czech text that was emptied empties the German one too.
+    attrs.select { |attr| read_attribute(attr).blank? }.each { |attr| write_attribute("#{attr}_de", nil) }
+    to_translate = attrs.select { |attr| read_attribute(attr).present? }
+    return if to_translate.empty? || !DeeplTranslator.available?
 
-    translations = DeeplTranslator.translate(missing.map { |attr| read_attribute(attr) })
-    missing.zip(translations).each { |attr, german| write_attribute("#{attr}_de", german) } if translations
+    translations = DeeplTranslator.translate(to_translate.map { |attr| read_attribute(attr) })
+    to_translate.zip(translations).each { |attr, german| write_attribute("#{attr}_de", german) } if translations
   end
 end

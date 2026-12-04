@@ -85,27 +85,17 @@
       </div>
 
       <div class="form-group">
-        <label for="catalog_variant_grade">Třída (CZ)</label>
+        <label for="catalog_variant_grade">Třída</label>
         <%= f.text_field :grade %>
         <p class="admin-form-hint">Nechte prázdné, pokud produkt třídu nerozlišuje.</p>
       </div>
 
-      <div class="form-group">
-        <label for="catalog_variant_grade_de">Třída (DE)</label>
-        <%= f.text_field :grade_de %>
-        <p class="admin-form-hint">Necháte-li prázdné, při uložení se přeloží automaticky.</p>
-      </div>
     <% else %>
       <div class="form-group form-group-wide">
-        <label for="catalog_variant_variant_label">Popis varianty (CZ)</label>
+        <label for="catalog_variant_variant_label">Popis varianty</label>
         <%= f.text_field :variant_label %>
       </div>
 
-      <div class="form-group form-group-wide">
-        <label for="catalog_variant_variant_label_de">Popis varianty (DE)</label>
-        <%= f.text_field :variant_label_de %>
-        <p class="admin-form-hint">Necháte-li prázdné, při uložení se přeloží automaticky.</p>
-      </div>
     <% end %>
 
     <div class="form-group">

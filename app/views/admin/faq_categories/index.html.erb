@@ -13,7 +13,6 @@
       <div class="admin-toolbar">
         <h2 class="admin-section-title">
           <%= category.name %>
-          <% if category.name_de.present? %><span class="admin-faq-de">/ <%= category.name_de %></span><% end %>
         </h2>
         <div class="admin-row-actions">
           <%= button_to "↑", move_up_admin_faq_category_path(category), method: :patch, class: "admin-move-btn", title: "Kategorii výš" %>

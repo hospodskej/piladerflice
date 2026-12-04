@@ -45,9 +45,7 @@ module Admin
     def catalog_product_params
       params.require(:catalog_product).permit(
         :key, :template, :category, :hardness, :image, :active, :position,
-        :title, :title_de, :type_label, :type_label_de,
-        :subtitle, :subtitle_de, :description, :description_de,
-        :drying_note, :drying_note_de, :image_alt, :image_alt_de
+        :title, :type_label, :subtitle, :description, :drying_note, :image_alt
       )
     end
   end

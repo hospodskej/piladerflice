@@ -6,7 +6,8 @@ class HomeController < ApplicationController
   def index
     @hero_promo = Promo.weekly_pick
     @sluzby = Service.all
-    @zajimavosti = FaqItem.all
+    @zajimavosti = FaqItem.ordered.with_attached_image
+    @faq_categories = FaqCategory.ordered.includes(:questions).select { |category| category.questions.any? }
     @produkty = Product.all
     @google_reviews = Review.ordered
     @bestseller_products = Bestsellers.sort(

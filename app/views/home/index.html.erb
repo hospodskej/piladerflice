@@ -244,6 +244,7 @@
   <section class="how-to-order-section">
     <%= render "shared/jak_objednat" %>
   </section>
+  <% if @zajimavosti.any? %>
   <section class="co-by-vas-mohlo-zajimat">
     <h2><%= t("home.index.zajimat_title_rest") %> <span style="color: #2C8FFF"><%= t("home.index.zajimat_title_accent") %></span></h2>
 
@@ -255,13 +256,13 @@
       <div class="carousel-container">
         <% @zajimavosti.each_with_index do |slide, index| %>
           <div class="carousel-slide <%= 'active' if index == 0 %>">
-            <%= image_tag slide.image, class: "carousel-bg-img", alt: slide.title_i18n %>
+            <%= image_tag_with_fallback slide.image, slide.image_path, class: "carousel-bg-img", alt: slide.title_i18n %>
             <div class="carousel-overlay"></div>
 
             <div class="carousel-content">
               <h3><%= slide.title_i18n %></h3>
               <div class="carousel-text">
-                <p><%= formatted_text(slide.content_i18n) %></p>
+                <p><%= multiline_text(slide.content_i18n) %></p>
               </div>
             </div>
           </div>
@@ -280,28 +281,25 @@
     </div>
 
   </section>
+  <% end %>
   <section class="faq-section">
     <h2 class="faq-main-title"><%= t("home.index.faq_title_rest") %> <span style="color: #2C8FFF"><%= t("home.index.faq_title_accent") %></span></h2>
 
-    <% [
-         { key: "palivove", count: 4 },
-         { key: "stavebni", count: 4 },
-         { key: "doprava", count: 4 }
-       ].each do |category| %>
-      <h3 class="faq-category-title"><%= t("home.index.faq_cat_#{category[:key]}") %></h3>
+    <% @faq_categories.each do |category| %>
+      <h3 class="faq-category-title"><%= category.name_i18n %></h3>
 
       <div class="faq-grid">
-        <% (1..category[:count]).each do |i| %>
+        <% category.questions.each do |question| %>
           <div class="accordion-item faq-item">
             <button class="accordion-header">
-              <span class="accordion-title"><%= t("home.index.faq_#{category[:key]}_q#{i}") %></span>
+              <span class="accordion-title"><%= question.question_i18n %></span>
               <span class="faq-icon"></span>
             </button>
 
             <div class="accordion-content-wrapper">
               <div class="accordion-content">
                 <div class="accordion-body">
-                  <p><%= t("home.index.faq_#{category[:key]}_a#{i}") %></p>
+                  <p><%= multiline_text(question.answer_i18n) %></p>
                 </div>
               </div>
             </div>

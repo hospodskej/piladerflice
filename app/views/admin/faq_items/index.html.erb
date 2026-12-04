@@ -1,0 +1,43 @@
+<div class="admin-toolbar">
+  <h1 class="admin-page-title">Co by Vás mohlo zajímat?</h1>
+  <%= link_to "+ Nový snímek", new_admin_faq_item_path, class: "btn-primary" %>
+</div>
+
+<p class="admin-form-hint">
+  Snímky karuselu na hlavní stránce, v tomto pořadí. Šipkami změníte pořadí.
+</p>
+
+<% if @faq_items.any? %>
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Pořadí</th>
+        <th>Pozadí</th>
+        <th>Nadpis</th>
+        <th>Text</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @faq_items.each do |slide| %>
+        <tr>
+          <td class="admin-option-move">
+            <%= button_to "↑", move_up_admin_faq_item_path(slide), method: :patch, class: "admin-move-btn" %>
+            <%= button_to "↓", move_down_admin_faq_item_path(slide), method: :patch, class: "admin-move-btn" %>
+          </td>
+          <td><%= image_tag_with_fallback slide.image, slide.image_path, class: "admin-slide-thumb", alt: "" if slide.background %></td>
+          <td><strong><%= slide.title %></strong></td>
+          <td><%= truncate(slide.content.to_s, length: 90) %></td>
+          <td>
+            <div class="admin-row-actions">
+              <%= link_to "Upravit", edit_admin_faq_item_path(slide), class: "admin-edit-btn" %>
+              <%= button_to "Smazat", admin_faq_item_path(slide), method: :delete, class: "admin-danger-btn", data: { turbo_confirm: "Opravdu smazat tento snímek?" } %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <div class="admin-empty-state">Zatím žádné snímky. Bez snímků se sekce na hlavní stránce nezobrazí.</div>
+<% end %>

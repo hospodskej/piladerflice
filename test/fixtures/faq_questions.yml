@@ -1,0 +1,13 @@
+skladovani:
+  category: palivove
+  question: Jak správně skladovat dřevo?
+  question_de: Wie lagert man Brennholz richtig?
+  answer: Na suchém a větraném místě.
+  answer_de: An einem trockenen, gut belüfteten Ort.
+  position: 0
+
+vlhkost:
+  category: palivove
+  question: Je dřevo připravené k topení?
+  answer: Ano, je suché.
+  position: 1

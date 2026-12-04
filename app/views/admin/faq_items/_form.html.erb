@@ -1,0 +1,54 @@
+<%= form_with model: [:admin, faq_item], class: "admin-form", multipart: true do |f| %>
+  <% if faq_item.errors.any? %>
+    <div class="admin-flash admin-flash-alert">
+      <strong><%= error_count(faq_item.errors.count) %> brání uložení:</strong>
+      <ul>
+        <% faq_item.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="admin-form-grid">
+    <div class="form-group form-group-wide">
+      <label for="faq_item_image">Obrázek na pozadí</label>
+      <% if faq_item.persisted? && faq_item.background %>
+        <%= image_tag_with_fallback faq_item.image, faq_item.image_path, class: "admin-image-preview", alt: "" %>
+      <% end %>
+      <%= f.file_field :image, accept: "image/*", data: { controller: "image-shrink", action: "change->image-shrink#shrink" } %>
+      <p class="admin-form-hint">Ideálně fotka na šířku (např. 1600 × 900 px); text se zobrazí přes ni. Necháte-li prázdné, zůstane aktuální obrázek.</p>
+    </div>
+  </div>
+
+  <h2 class="admin-section-title">Český obsah</h2>
+  <div class="admin-form-grid">
+    <div class="form-group form-group-wide">
+      <label for="faq_item_title">Nadpis</label>
+      <%= f.text_field :title %>
+    </div>
+    <div class="form-group form-group-wide">
+      <label for="faq_item_content">Text</label>
+      <%= f.text_area :content, rows: 5 %>
+      <p class="admin-form-hint">Nový řádek = Enter. Lze použít &lt;strong&gt;tučně&lt;/strong&gt; a m&lt;sup&gt;3&lt;/sup&gt;.</p>
+    </div>
+  </div>
+
+  <h2 class="admin-section-title">Německý obsah</h2>
+  <p class="admin-form-hint" style="margin-bottom: 14px;">Pokud necháte prázdné, zobrazí se automaticky český text.</p>
+  <div class="admin-form-grid">
+    <div class="form-group form-group-wide">
+      <label for="faq_item_title_de">Nadpis (DE)</label>
+      <%= f.text_field :title_de %>
+    </div>
+    <div class="form-group form-group-wide">
+      <label for="faq_item_content_de">Text (DE)</label>
+      <%= f.text_area :content_de, rows: 5 %>
+    </div>
+  </div>
+
+  <div class="admin-form-actions">
+    <%= f.submit "Uložit snímek", class: "btn-primary" %>
+    <%= link_to "Zpět na přehled", admin_faq_items_path, class: "btn-outline-dark" %>
+  </div>
+<% end %>

@@ -1,0 +1,65 @@
+<div class="admin-toolbar">
+  <h1 class="admin-page-title">Vámi nejčastěji kladené dotazy</h1>
+  <%= link_to "+ Nová kategorie", new_admin_faq_category_path, class: "btn-primary" %>
+</div>
+
+<p class="admin-form-hint">
+  Dotazy na hlavní stránce, po kategoriích a v tomto pořadí. Šipkami změníte pořadí kategorií i dotazů.
+</p>
+
+<% if @categories.any? %>
+  <% @categories.each do |category| %>
+    <div class="admin-faq-category" id="<%= dom_id(category) %>">
+      <div class="admin-toolbar">
+        <h2 class="admin-section-title">
+          <%= category.name %>
+          <% if category.name_de.present? %><span class="admin-faq-de">/ <%= category.name_de %></span><% end %>
+        </h2>
+        <div class="admin-row-actions">
+          <%= button_to "↑", move_up_admin_faq_category_path(category), method: :patch, class: "admin-move-btn", title: "Kategorii výš" %>
+          <%= button_to "↓", move_down_admin_faq_category_path(category), method: :patch, class: "admin-move-btn", title: "Kategorii níž" %>
+          <%= link_to "Upravit kategorii", edit_admin_faq_category_path(category), class: "admin-edit-btn" %>
+          <%= button_to "Smazat", admin_faq_category_path(category), method: :delete, class: "admin-danger-btn",
+                data: { turbo_confirm: "Opravdu smazat kategorii „#{category.name}“ i se všemi jejími dotazy (#{category.questions.size})?" } %>
+        </div>
+      </div>
+
+      <% if category.questions.any? %>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Pořadí</th>
+              <th>Dotaz</th>
+              <th>Odpověď</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% category.questions.each do |question| %>
+              <tr>
+                <td class="admin-option-move">
+                  <%= button_to "↑", move_up_admin_faq_question_path(question), method: :patch, class: "admin-move-btn" %>
+                  <%= button_to "↓", move_down_admin_faq_question_path(question), method: :patch, class: "admin-move-btn" %>
+                </td>
+                <td><strong><%= question.question %></strong></td>
+                <td><%= truncate(question.answer.to_s, length: 110) %></td>
+                <td>
+                  <div class="admin-row-actions">
+                    <%= link_to "Upravit", edit_admin_faq_question_path(question), class: "admin-edit-btn" %>
+                    <%= button_to "Smazat", admin_faq_question_path(question), method: :delete, class: "admin-danger-btn", data: { turbo_confirm: "Opravdu smazat tento dotaz?" } %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <div class="admin-empty-state">Kategorie zatím nemá žádné dotazy, a proto se na webu nezobrazí.</div>
+      <% end %>
+
+      <p class="admin-faq-add"><%= link_to "+ Přidat dotaz do „#{category.name}“", new_admin_faq_question_path(faq_category_id: category.id), class: "admin-edit-btn" %></p>
+    </div>
+  <% end %>
+<% else %>
+  <div class="admin-empty-state">Zatím žádné kategorie. Bez dotazů se sekce na hlavní stránce nezobrazí.</div>
+<% end %>

@@ -610,3 +610,16 @@
 .admin-faq-add {
     margin-top: 12px;
 }
+
+/* "Přeložit do němčiny" above the German fields */
+.admin-translate {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.admin-translate .admin-form-hint {
+    margin: 0;
+}

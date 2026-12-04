@@ -70,6 +70,7 @@ Go to the repository → **Settings → Secrets and variables → Actions**.
 | `SMTP_USERNAME` / `SMTP_PASSWORD` | the mail account the site sends from |
 | `ORDER_NOTIFICATION_EMAIL` | where new orders and inquiries go, e.g. Štěpán's e-mail |
 | `ORS_API_KEY` | the openrouteservice key (delivery prices, address suggestions) |
+| `DEEPL_API_KEY` | the DeepL API key: German translations of texts typed in the admin |
 
 The registry password needs no setting: the workflow uses GitHub's own token.
 

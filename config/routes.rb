@@ -53,6 +53,7 @@ Rails.application.routes.draw do
         patch :move_down
       end
     end
+    resources :translations, only: [:create], path: "preklad"
     resources :faq_categories, except: [:show], path: "caste-dotazy" do
       member do
         patch :move_up

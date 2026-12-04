@@ -45,8 +45,7 @@ module Admin
 
     def promo_params
       params.require(:promo).permit(
-        :title, :feature_1, :feature_2, :feature_3, :price, :image, :link,
-        :title_de, :feature_1_de, :feature_2_de, :feature_3_de, :price_de
+        :title, :feature_1, :feature_2, :feature_3, :price, :image, :link
       )
     end
   end

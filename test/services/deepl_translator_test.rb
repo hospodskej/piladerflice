@@ -43,14 +43,29 @@ class DeeplTranslatorTest < ActiveSupport::TestCase
     assert_nil DeeplTranslator.translate(["Ahoj"])
   end
 
-  test "saving fills only the empty German texts" do
+  test "saving translates German texts that are missing or out of date" do
     slide = FaqItem.create!(title: "Nákladní auto", content: "Vozíme dřevo.", content_de: "Wir liefern Holz.",
                             image_path: "co-by-vas-mohlo-zajimat/scania.webp")
     assert_equal "DE(Nákladní auto)", slide.title_de
-    assert_equal "Wir liefern Holz.", slide.content_de
+    assert_equal "Wir liefern Holz.", slide.content_de, "a German text given in the same save stays"
 
     slide.update!(title: "Jiný nadpis")
-    assert_equal "DE(Nákladní auto)", slide.title_de, "a German text that's already there stays"
+    assert_equal "DE(Jiný nadpis)", slide.title_de
+    assert_equal "Wir liefern Holz.", slide.content_de, "an unchanged text isn't sent again"
+    assert_equal 2, @requests.size
+
+    slide.update!(content: "")
+    assert_nil slide.content_de
+    assert_equal 2, @requests.size
+  end
+
+  test "existing records with an empty German text are found" do
+    category = FaqCategory.new(name: "Doprava")
+    category.save!(validate: false) # translated on create
+    category.update_column(:name_de, nil)
+    assert_equal ["name"], category.reload.untranslated_attributes
+    category.save!
+    assert_equal "DE(Doprava)", category.name_de
   end
 
   test "saving still works when DeepL fails" do

@@ -24,7 +24,8 @@
     </div>
   </div>
 
-  <h2 class="admin-section-title">Český obsah</h2>
+  <h2 class="admin-section-title">Obsah</h2>
+  <p class="admin-form-hint" style="margin-bottom: 14px;">Německá verze webu se při uložení přeloží automaticky.</p>
   <div class="admin-form-grid">
     <div class="form-group form-group-wide">
       <label for="promo_title">Název</label>
@@ -45,31 +46,6 @@
     <div class="form-group">
       <label for="promo_price">Cena</label>
       <%= f.text_field :price, placeholder: "od 1500 / 1 PRMS" %>
-    </div>
-  </div>
-
-  <h2 class="admin-section-title">Německý obsah</h2>
-  <%= render "admin/shared/translate_button" %>
-  <div class="admin-form-grid">
-    <div class="form-group form-group-wide">
-      <label for="promo_title_de">Název (DE)</label>
-      <%= f.text_field :title_de %>
-    </div>
-    <div class="form-group">
-      <label for="promo_feature_1_de">Vlastnost 1 (DE)</label>
-      <%= f.text_field :feature_1_de %>
-    </div>
-    <div class="form-group">
-      <label for="promo_feature_2_de">Vlastnost 2 (DE)</label>
-      <%= f.text_field :feature_2_de %>
-    </div>
-    <div class="form-group">
-      <label for="promo_feature_3_de">Vlastnost 3 (DE)</label>
-      <%= f.text_field :feature_3_de %>
-    </div>
-    <div class="form-group">
-      <label for="promo_price_de">Cena (DE)</label>
-      <%= f.text_field :price_de, placeholder: "ab 1500 / 1 Rm" %>
     </div>
   </div>
 

@@ -47,7 +47,7 @@ module Admin
     end
 
     def inquiry_form_option_params
-      params.require(:inquiry_form_option).permit(:category, :field, :value, :value_de)
+      params.require(:inquiry_form_option).permit(:category, :field, :value)
     end
 
     def next_position(category, field)

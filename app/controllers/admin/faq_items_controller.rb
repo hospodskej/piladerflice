@@ -53,7 +53,7 @@ module Admin
     end
 
     def faq_item_params
-      params.require(:faq_item).permit(:title, :content, :title_de, :content_de, :image)
+      params.require(:faq_item).permit(:title, :content, :image)
     end
 
     def move(direction)

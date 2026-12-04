@@ -22,8 +22,7 @@
         <thead>
           <tr>
             <th>Pořadí</th>
-            <th>Hodnota (CZ)</th>
-            <th>Hodnota (DE)</th>
+            <th>Hodnota</th>
             <th></th>
           </tr>
         </thead>
@@ -36,7 +35,6 @@
                 <%= button_to "↓", move_down_admin_inquiry_form_option_path(option), method: :patch, class: "admin-move-btn" %>
               </td>
               <td><%= text_field_tag "inquiry_form_option[value]", option.value, form: option_form_id, id: nil %></td>
-              <td><%= text_field_tag "inquiry_form_option[value_de]", option.value_de, form: option_form_id, id: nil %></td>
               <td class="admin-option-actions">
                 <%= submit_tag "Uložit", form: option_form_id, class: "btn-outline-dark" %>
                 <%= button_to "Smazat", admin_inquiry_form_option_path(option), method: :delete, class: "admin-danger-btn", data: { turbo_confirm: "Opravdu smazat tuto možnost?" } %>
@@ -48,9 +46,8 @@
             <td>
               <%= hidden_field_tag "inquiry_form_option[category]", category, form: new_option_form_id, id: nil %>
               <%= hidden_field_tag "inquiry_form_option[field]", field, form: new_option_form_id, id: nil %>
-              <%= text_field_tag "inquiry_form_option[value]", nil, placeholder: "Nová možnost (CZ)", form: new_option_form_id, id: nil %>
+              <%= text_field_tag "inquiry_form_option[value]", nil, placeholder: "Nová možnost", form: new_option_form_id, id: nil %>
             </td>
-            <td><%= text_field_tag "inquiry_form_option[value_de]", nil, placeholder: "Nová možnost (DE)", form: new_option_form_id, id: nil %></td>
             <td><%= submit_tag "+ Přidat možnost", form: new_option_form_id, class: "btn-primary" %></td>
           </tr>
         </tbody>

@@ -51,7 +51,8 @@
     <span>Aktivní (zobrazuje se v e-shopu)</span>
   </label>
 
-  <h2 class="admin-section-title">Český obsah</h2>
+  <h2 class="admin-section-title">Obsah</h2>
+  <p class="admin-form-hint" style="margin-bottom: 14px;">Německá verze webu se při uložení přeloží automaticky.</p>
   <div class="admin-form-grid">
     <div class="form-group">
       <label for="catalog_product_title">Název</label>
@@ -77,35 +78,6 @@
     <div class="form-group">
       <label for="catalog_product_image_alt">Popisek obrázku (alt text)</label>
       <%= f.text_field :image_alt %>
-    </div>
-  </div>
-
-  <h2 class="admin-section-title">Německý obsah</h2>
-  <%= render "admin/shared/translate_button" %>
-  <div class="admin-form-grid">
-    <div class="form-group">
-      <label for="catalog_product_title_de">Název (DE)</label>
-      <%= f.text_field :title_de %>
-    </div>
-    <div class="form-group">
-      <label for="catalog_product_type_label_de">Popisek (DE)</label>
-      <%= f.text_field :type_label_de %>
-    </div>
-    <div class="form-group form-group-wide">
-      <label for="catalog_product_subtitle_de">Podtitulek (DE)</label>
-      <%= f.text_field :subtitle_de %>
-    </div>
-    <div class="form-group form-group-wide">
-      <label for="catalog_product_description_de">Popis (DE)</label>
-      <%= f.text_area :description_de %>
-    </div>
-    <div class="form-group">
-      <label for="catalog_product_drying_note_de">Poznámka k sušení (DE)</label>
-      <%= f.text_field :drying_note_de %>
-    </div>
-    <div class="form-group">
-      <label for="catalog_product_image_alt_de">Popisek obrázku (DE)</label>
-      <%= f.text_field :image_alt_de %>
     </div>
   </div>
 

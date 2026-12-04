@@ -16,10 +16,10 @@
     "kamenivo" => { "price" => "Cena" },
     "sluzby" => { "item_name" => "Služba", "price" => "Cena" }
   }
-  converted_price_hint = "Německou cenu můžete nechat prázdnou – německá verze pak českou cenu automaticky přepočítá na eura podle aktuálního kurzu. Krychlový metr napište jako m³."
+  converted_price_hint = "Cenu v eurech můžete nechat prázdnou – německá verze pak českou cenu automaticky přepočítá na eura podle aktuálního kurzu. Krychlový metr napište jako m³. Texty se do němčiny přeloží automaticky."
   hints = {
     "stavebni" => converted_price_hint,
-    "palivove_volne" => "„/ m³“ se k ceně doplní automaticky. Německá cena se zobrazí přesně tak, jak ji zadáte (v eurech, bez přepočtu). Pro „není k dispozici“ zadejte ---. Položky se stejnou dřevinou se zobrazí v jedné tabulce.",
+    "palivove_volne" => "„/ m³“ se k ceně doplní automaticky. Cena v eurech se na německé verzi zobrazí přesně tak, jak ji zadáte (bez přepočtu). Texty se do němčiny přeloží automaticky. Pro „není k dispozici“ zadejte ---. Položky se stejnou dřevinou se zobrazí v jedné tabulce.",
     "zbytky" => converted_price_hint,
     "kamenivo" => "Zobrazuje se jedna cena. " + converted_price_hint,
     "sluzby" => converted_price_hint
@@ -61,8 +61,8 @@
         <tr>
           <th>Pořadí</th>
           <% fields.each do |field| %>
-            <th><%= labels[field] %> (CZ)</th>
-            <th><%= labels[field] %> (DE)</th>
+            <th><%= labels[field] %></th>
+            <% if field == "price" %><th><%= labels[field] %> (€)</th><% end %>
           <% end %>
           <% if with_availability %><th>Dostupné</th><% end %>
           <th></th>
@@ -85,8 +85,10 @@
                   <p class="admin-form-hint">Cena dopravy z e-shopu, mění se v <%= link_to "Doprava", edit_admin_delivery_settings_path %>.</p>
                 </td>
               <% else %>
-                <td><%= text_field_tag "pricelist_item[#{field}]", item.public_send(field), form: item_form_id, id: nil, "aria-label": "#{labels[field]} (CZ)" %></td>
-                <td><%= text_field_tag "pricelist_item[#{field}_de]", item.public_send("#{field}_de"), form: item_form_id, id: nil, "aria-label": "#{labels[field]} (DE)" %></td>
+                <td><%= text_field_tag "pricelist_item[#{field}]", item.public_send(field), form: item_form_id, id: nil, "aria-label": labels[field] %></td>
+                <% if field == "price" %>
+                  <td><%= text_field_tag "pricelist_item[price_de]", item.price_de, form: item_form_id, id: nil, "aria-label": "#{labels[field]} (€)" %></td>
+                <% end %>
               <% end %>
             <% end %>
             <% if with_availability %>
@@ -112,8 +114,10 @@
           <tr>
             <td><%= hidden_field_tag "pricelist_item[category]", category, form: new_item_form_id, id: nil %></td>
             <% fields.each do |field| %>
-              <td><%= text_field_tag "pricelist_item[#{field}]", nil, placeholder: "#{labels[field]} (CZ)", form: new_item_form_id, id: nil, "aria-label": "Nová položka: #{labels[field]} (CZ)" %></td>
-              <td><%= text_field_tag "pricelist_item[#{field}_de]", nil, placeholder: "#{labels[field]} (DE)", form: new_item_form_id, id: nil, "aria-label": "Nová položka: #{labels[field]} (DE)" %></td>
+              <td><%= text_field_tag "pricelist_item[#{field}]", nil, placeholder: labels[field], form: new_item_form_id, id: nil, "aria-label": "Nová položka: #{labels[field]}" %></td>
+              <% if field == "price" %>
+                <td><%= text_field_tag "pricelist_item[price_de]", nil, placeholder: "#{labels[field]} (€)", form: new_item_form_id, id: nil, "aria-label": "Nová položka: #{labels[field]} (€)" %></td>
+              <% end %>
             <% end %>
             <% if with_availability %><td></td><% end %>
             <td><%= submit_tag "+ Přidat", form: new_item_form_id, class: "btn-primary" %></td>

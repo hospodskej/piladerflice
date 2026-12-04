@@ -47,6 +47,12 @@ Rails.application.routes.draw do
       end
     end
     resources :promos, except: [:show]
+    resources :faq_items, except: [:show], path: "zajimavosti" do
+      member do
+        patch :move_up
+        patch :move_down
+      end
+    end
     resource :delivery_settings, only: [:edit, :update], path: "doprava"
     resources :vat_rules, only: [:index, :update], path: "dph"
     resources :discount_codes, except: [:show], path: "slevove-kody"

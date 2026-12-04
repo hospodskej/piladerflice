@@ -384,6 +384,14 @@
     margin-top: 4px;
 }
 
+.admin-slide-thumb {
+    display: block;
+    width: 96px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
 .admin-image-preview {
     display: block;
     max-width: 200px;

@@ -244,6 +244,7 @@
   <section class="how-to-order-section">
     <%= render "shared/jak_objednat" %>
   </section>
+  <% if @zajimavosti.any? %>
   <section class="co-by-vas-mohlo-zajimat">
     <h2><%= t("home.index.zajimat_title_rest") %> <span style="color: #2C8FFF"><%= t("home.index.zajimat_title_accent") %></span></h2>
 
@@ -255,13 +256,13 @@
       <div class="carousel-container">
         <% @zajimavosti.each_with_index do |slide, index| %>
           <div class="carousel-slide <%= 'active' if index == 0 %>">
-            <%= image_tag slide.image, class: "carousel-bg-img", alt: slide.title_i18n %>
+            <%= image_tag_with_fallback slide.image, slide.image_path, class: "carousel-bg-img", alt: slide.title_i18n %>
             <div class="carousel-overlay"></div>
 
             <div class="carousel-content">
               <h3><%= slide.title_i18n %></h3>
               <div class="carousel-text">
-                <p><%= formatted_text(slide.content_i18n) %></p>
+                <p><%= formatted_text(slide.content_i18n.to_s.gsub(/\r?\n/, "<br>")) %></p>
               </div>
             </div>
           </div>
@@ -280,6 +281,7 @@
     </div>
 
   </section>
+  <% end %>
   <section class="faq-section">
     <h2 class="faq-main-title"><%= t("home.index.faq_title_rest") %> <span style="color: #2C8FFF"><%= t("home.index.faq_title_accent") %></span></h2>
 

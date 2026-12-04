@@ -6,7 +6,7 @@ class HomeController < ApplicationController
   def index
     @hero_promo = Promo.weekly_pick
     @sluzby = Service.all
-    @zajimavosti = FaqItem.all
+    @zajimavosti = FaqItem.ordered.with_attached_image
     @produkty = Product.all
     @google_reviews = Review.ordered
     @bestseller_products = Bestsellers.sort(

@@ -211,24 +211,24 @@ puts "Creatng FAQ..."
 FaqItem.create!([
                   {
                     title: "Kolik stojí doprava?",
-                    content: "Cena dopravy se odvíjí od vzdálenosti a množství objednaného dřeva.<br>Po předání adresy a požadovaného množství vám vždy spočítáme přesnou cenu, aby byla pro vás co nejvýhodnější.",
-                    image: "co-by-vas-mohlo-zajimat/nakladak.webp",
+                    content: "Cena dopravy se odvíjí od vzdálenosti a množství objednaného dřeva.\nPo předání adresy a požadovaného množství vám vždy spočítáme přesnou cenu, aby byla pro vás co nejvýhodnější.",
+                    image_path: "co-by-vas-mohlo-zajimat/nakladak.webp",
                     title_de: "Was kostet die Lieferung?",
-                    content_de: "Der Lieferpreis richtet sich nach Entfernung und bestellter Holzmenge.<br>Nach Angabe der Adresse und der gewünschten Menge berechnen wir Ihnen stets den genauen Preis, damit er für Sie möglichst günstig ist."
+                    content_de: "Der Lieferpreis richtet sich nach Entfernung und bestellter Holzmenge.\nNach Angabe der Adresse und der gewünschten Menge berechnen wir Ihnen stets den genauen Preis, damit er für Sie möglichst günstig ist."
                   },
                   {
                     title: "Scania G450 + HR",
-                    content: "1. Výkonná Scania G450 s hydraulickou rukou určená pro profesionální přepravu kulatiny a manipulaci se dřevem přímo v lese i na skladech.<br>2. Hydraulický jeřáb umožňuje samostatnou nakládku i vykládku bez potřeby další manipulační techniky, což výrazně urychluje celý proces.",
-                    image: "co-by-vas-mohlo-zajimat/scania.webp",
+                    content: "1. Výkonná Scania G450 s hydraulickou rukou určená pro profesionální přepravu kulatiny a manipulaci se dřevem přímo v lese i na skladech.\n2. Hydraulický jeřáb umožňuje samostatnou nakládku i vykládku bez potřeby další manipulační techniky, což výrazně urychluje celý proces.",
+                    image_path: "co-by-vas-mohlo-zajimat/scania.webp",
                     title_de: "Scania G450 + HR",
-                    content_de: "1. Die leistungsstarke Scania G450 mit Hydraulikarm ist für den professionellen Transport von Rundholz und die Handhabung von Holz direkt im Wald und auf Lagerplätzen bestimmt.<br>2. Der Hydraulikkran ermöglicht selbstständiges Be- und Entladen ohne zusätzliche Umschlagtechnik, was den gesamten Prozess deutlich beschleunigt."
+                    content_de: "1. Die leistungsstarke Scania G450 mit Hydraulikarm ist für den professionellen Transport von Rundholz und die Handhabung von Holz direkt im Wald und auf Lagerplätzen bestimmt.\n2. Der Hydraulikkran ermöglicht selbstständiges Be- und Entladen ohne zusätzliche Umschlagtechnik, was den gesamten Prozess deutlich beschleunigt."
                   },
                   {
                     title: "MAN TGM 15.250",
-                    content: "1. Moderní nákladní vůz MAN určený pro efektivní rozvoz palivového dřeva zákazníkům po celé České republice.<br>2. Přeprava 1 až 2 kontejnerů najednou o objemu 5 až 25 m³, což umožňuje rozvoz více objednávek během jedné jízdy.",
-                    image: "co-by-vas-mohlo-zajimat/man-tgm.webp",
+                    content: "1. Moderní nákladní vůz MAN určený pro efektivní rozvoz palivového dřeva zákazníkům po celé České republice.\n2. Přeprava 1 až 2 kontejnerů najednou o objemu 5 až 25 m³, což umožňuje rozvoz více objednávek během jedné jízdy.",
+                    image_path: "co-by-vas-mohlo-zajimat/man-tgm.webp",
                     title_de: "MAN TGM 15.250",
-                    content_de: "1. Moderner MAN-Lastwagen für die effiziente Auslieferung von Brennholz an Kunden in der ganzen Tschechischen Republik.<br>2. Transport von 1 bis 2 Containern gleichzeitig mit einem Volumen von 5 bis 25 m³, was die Auslieferung mehrerer Bestellungen in einer Fahrt ermöglicht."
+                    content_de: "1. Moderner MAN-Lastwagen für die effiziente Auslieferung von Brennholz an Kunden in der ganzen Tschechischen Republik.\n2. Transport von 1 bis 2 Containern gleichzeitig mit einem Volumen von 5 bis 25 m³, was die Auslieferung mehrerer Bestellungen in einer Fahrt ermöglicht."
                   }
                 ])
 

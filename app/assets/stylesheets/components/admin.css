@@ -611,3 +611,13 @@
     margin: 4px 0 6px;
     font-size: 1rem;
 }
+
+/* "Vše skladem" / "Nic skladem" / "+ Nová varianta" stay on one line. */
+.admin-stock-actions {
+    flex-shrink: 0;
+}
+
+.admin-stock-actions .btn-outline-dark,
+.admin-stock-actions .btn-primary {
+    white-space: nowrap;
+}

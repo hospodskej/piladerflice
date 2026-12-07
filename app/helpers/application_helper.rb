@@ -31,6 +31,13 @@ module ApplicationHelper
     image_tag(rails_storage_proxy_path(attachment.blob, locale: nil), **options)
   end
 
+  # "skladem" (green) or "není skladem" (red) on a product card.
+  def product_stock_label(product, tag_name: :p, css_class: "product-stock")
+    in_stock = product.in_stock?
+    content_tag(tag_name, t(in_stock ? "common.stock" : "common.out_of_stock"),
+                class: [css_class, ("is-out-of-stock" unless in_stock)])
+  end
+
   def image_tag_with_fallback(attachment, fallback, **options)
     tag = image_tag_if_attached(attachment, **options)
     return tag if tag

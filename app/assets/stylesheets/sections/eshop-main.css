@@ -313,3 +313,11 @@ a.product-image-wrapper-eshop {
 .product-intro-details .delivery-note {
     margin: 16px 0 0 0;
 }
+
+/* A product with no variant in stock: "není skladem" in red on its cards. */
+.product-stock.is-out-of-stock,
+.recommendations-section .product-stock.is-out-of-stock,
+.nejprodavanejsi-produkty-card .nejprodavanejsi-produkty-stock.is-out-of-stock,
+.stock-status.is-out-of-stock {
+    color: #DC2626;
+}

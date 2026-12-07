@@ -38,6 +38,7 @@ Rails.application.routes.draw do
     resources :orders, only: [:index, :show, :destroy]
     resources :inquiries, only: [:index, :show]
     resources :catalog_products, except: [:show] do
+      patch :stock, on: :member
       resources :catalog_variants, only: [:new, :create, :edit, :update, :destroy]
     end
     resources :inquiry_form_options, only: [:index, :create, :update, :destroy] do

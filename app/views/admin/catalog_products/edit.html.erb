@@ -7,7 +7,12 @@
 
 <div class="admin-toolbar">
   <p class="admin-form-hint" style="margin: 0;">Každá varianta je jedna konkrétní kombinace, kterou si zákazník může koupit (rozměr, délka, množství...) se svojí vlastní cenou.</p>
-  <%= link_to "+ Nová varianta", new_admin_catalog_product_catalog_variant_path(@catalog_product), class: "btn-primary" %>
+  <div class="admin-row-actions admin-stock-actions">
+    <%= button_to "Vše skladem", stock_admin_catalog_product_path(@catalog_product, in_stock: true), method: :patch, class: "btn-outline-dark" %>
+    <%= button_to "Nic skladem", stock_admin_catalog_product_path(@catalog_product, in_stock: false), method: :patch, class: "btn-outline-dark",
+          data: { turbo_confirm: "Označit všechny varianty jako „Není skladem“?" } %>
+    <%= link_to "+ Nová varianta", new_admin_catalog_product_catalog_variant_path(@catalog_product), class: "btn-primary" %>
+  </div>
 </div>
 
 <% if @catalog_product.catalog_variants.any? %>

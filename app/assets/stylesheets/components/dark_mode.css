@@ -992,3 +992,9 @@ html.dark-mode .cenik-availability-unavailable { background: #7F1D1D; color: #FE
 html.dark-mode .cenik-availability-partial { background: #78350F; color: #FDE68A; }
 html.dark-mode .cenik-hardness-hard { background: #1E3A5F; color: #BFDBFE; }
 html.dark-mode .cenik-hardness-soft { background: #44392B; color: #E7DCCB; }
+
+html.dark-mode .product-stock.is-out-of-stock,
+html.dark-mode .nejprodavanejsi-produkty-stock.is-out-of-stock,
+html.dark-mode .stock-status.is-out-of-stock {
+    color: #F87171;
+}

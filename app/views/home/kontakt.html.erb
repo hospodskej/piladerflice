@@ -234,7 +234,7 @@
       <div class="cenik-header"><h3><%= t("kontakt.cenik_palivove_volne_title") %></h3><span class="cenik-line"></span></div>
       <% @palivove_volne_groups.each do |subcategory_name, items| %>
         <div class="cenik-subgroup">
-          <h4 class="cenik-subtitle"><%= pricelist_html(subcategory_name) %> <%= pricelist_availability(items) %></h4>
+          <h4 class="cenik-subtitle"><%= pricelist_html(subcategory_name) %> <%= pricelist_hardness(items) %><%= pricelist_availability(items) %></h4>
           <table class="cenik-table two-cols">
             <tbody>
             <% partly = items.any?(&:available_now?) && !items.all?(&:available_now?) %>
@@ -254,7 +254,7 @@
       <div class="cenik-header"><h3><%= t("kontakt.cenik_palivove_skladane_title") %></h3><span class="cenik-line"></span></div>
       <% @palivove_skladane_groups.each do |subcategory_name, items| %>
         <div class="cenik-subgroup">
-          <h4 class="cenik-subtitle"><%= pricelist_html(subcategory_name) %> <%= pricelist_availability(items) %></h4>
+          <h4 class="cenik-subtitle"><%= pricelist_html(subcategory_name) %> <%= pricelist_hardness(items) %><%= pricelist_availability(items) %></h4>
           <table class="cenik-table two-cols">
             <tbody>
             <% partly = items.any?(&:available_now?) && !items.all?(&:available_now?) %>

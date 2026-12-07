@@ -24,6 +24,15 @@ module HomeHelper
     tag.span(t("kontakt.availability.#{status}"), class: "cenik-availability cenik-availability-#{status}")
   end
 
+  # "Tvrdé dřevo" / "Měkké dřevo" next to a wood in the price list (Admin >
+  # Ceník), nothing when it isn't set.
+  def pricelist_hardness(items)
+    hardness = Array(items).filter_map(&:hardness).first
+    return "".html_safe unless hardness
+
+    tag.span(t("kontakt.hardness.#{hardness}"), class: "cenik-hardness cenik-hardness-#{hardness}")
+  end
+
   # Texts from the database with simple formatting (line breaks, bold): the
   # same short list of tags, so a stored text can never carry a script.
   alias_method :formatted_text, :pricelist_html

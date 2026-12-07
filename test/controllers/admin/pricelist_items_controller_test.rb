@@ -38,18 +38,46 @@ class Admin::PricelistItemsControllerTest < ActionDispatch::IntegrationTest
 
   test "an item the e-shop doesn't sell can be marked unavailable" do
     item = pricelist_items(:fosny)
-    patch admin_pricelist_item_path(item), params: { pricelist_item: { price: item.price, available: "0" } }
+    patch admin_pricelist_item_path(item), params: { pricelist_item: { price: item.price, availability: "0" } }
 
-    assert_not item.reload.available?
+    assert_not item.reload.available_now?
     get admin_pricelist_items_path
-    assert_select "input[type=checkbox][name='pricelist_item[available]'][form=pricelist-item-#{item.id}-form]:not([checked])"
+    assert_select "select[name='pricelist_item[availability]'][form=pricelist-item-#{item.id}-form] option[selected][value='0']"
+    assert_select "select[form=pricelist-item-#{item.id}-form] option[value=eshop]", count: 0
   end
 
-  test "an item sold in the e-shop shows its stock instead of a checkbox" do
+  test "an item sold in the e-shop follows it, or is set by hand" do
     item = pricelist_items(:tramy)
     get admin_pricelist_items_path
-    assert_select "input[type=checkbox][form=pricelist-item-#{item.id}-form]", count: 0
-    assert_select "td", text: /Skladem\s*podle e-shopu: Trámy/
+    assert_select "select[name='pricelist_item[availability]'][form=pricelist-item-#{item.id}-form] option[selected][value=eshop]", text: "Podle e-shopu (skladem)"
+    assert item.available_now?
+
+    patch admin_pricelist_item_path(item), params: { pricelist_item: { price: item.price, availability: "0" } }
+    assert_not item.reload.follow_eshop?
+    assert_not item.available_now?, "set by hand: unavailable although the e-shop has it"
+
+    get kontakt_path
+    assert_select ".cenik-availability-unavailable"
+
+    patch admin_pricelist_item_path(item), params: { pricelist_item: { price: item.price, availability: "eshop" } }
+    assert item.reload.available_now?
+  end
+
+  test "firewood says hard or soft for all lengths of the wood" do
+    jasan_1m = pricelist_items(:palivove_jasan)
+    jasan_50 = PricelistItem.create!(category: "palivove_volne", subcategory: "Jasan / Dub", item_name: "50cm", price: "2 030 Kč")
+    patch admin_pricelist_item_path(jasan_1m), params: { pricelist_item: { price: jasan_1m.price, hardness: "hard" } }
+    assert_equal "hard", jasan_50.reload.hardness
+
+    get kontakt_path
+    assert_select ".cenik-subtitle .cenik-hardness-hard", "Tvrdé dřevo"
+    get kontakt_path(locale: "at")
+    assert_select ".cenik-subtitle .cenik-hardness-hard", "Hartholz"
+
+    patch admin_pricelist_item_path(jasan_1m), params: { pricelist_item: { price: jasan_1m.price, hardness: "" } }
+    assert_nil jasan_50.reload.hardness
+    get kontakt_path
+    assert_select ".cenik-hardness", count: 0
   end
 
   test "update changes the price but not the category" do

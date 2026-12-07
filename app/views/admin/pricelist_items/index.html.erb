@@ -35,10 +35,10 @@
 <p class="admin-form-hint"><strong>Ceny v e-shopu se počítají z tohoto ceníku:</strong> palivové dřevo = množství PRM × cena za m³ dané dřeviny, délky a druhu (kontejner = volně ložené, bedny = skládané), i v eurech;
   řezivo s rozměry = šířka × výška × délka × cena za m³ řádku stejného názvu (Fošny, Trámy, Střešní latě). Ceny řeziva se zadávají bez DPH, palivového dřeva s DPH.
   Řádky s „---“, rozpětím nebo „Po domluvě“ a prkna bez šířky se v e-shopu zadávají ručně.</p>
-<p class="admin-form-hint">„Dostupné“: zaškrtnuté položky mají v ceníku zelené „Dostupné“, ostatní červené „Nedostupné“. U palivového dřeva se stav ukáže vedle dřeviny (když je dostupná jen část délek, „Částečně dostupné“).
-  Položky, které jsou i v e-shopu, se řídí zaškrtnutím „Skladem“ u variant v <%= link_to "Katalogu a cenách", admin_catalog_products_path %>:
-  palivové dřevo podle dřeviny, druhu (volně ložené = kontejner, skládané = bedny) a délky, řezivo a výrobní zbytky podle názvu (dostupné, když je skladem aspoň jedna varianta), kamenivo podle kameniva v e-shopu.
-  Zaškrtávátko tu mají jen řádky, které v e-shopu nejsou.</p>
+<p class="admin-form-hint">„Dostupnost“: „Dostupné“ má v ceníku zelený štítek, „Nedostupné“ červený. U palivového dřeva se stav ukáže vedle dřeviny (když je dostupná jen část délek, „Částečně dostupné“).
+  Řádky, které jsou i v e-shopu, můžou mít „Podle e-shopu“: řídí se zaškrtnutím „Skladem“ u variant v <%= link_to "Katalogu a cenách", admin_catalog_products_path %>
+  (palivové dřevo podle dřeviny, druhu a délky, řezivo a výrobní zbytky podle názvu, kamenivo podle kameniva v e-shopu). Jinak nastavte dostupnost ručně.
+  „Dřevo“ (tvrdé / měkké) se ukáže v ceníku u dřeviny; nastavení platí pro všechny délky téže dřeviny.</p>
 
 <% PricelistItem::CATEGORIES.each do |category| %>
   <% items = @items[category] || [] %>
@@ -47,6 +47,7 @@
   <% new_item_form_id = "new-pricelist-item-#{category}-form" %>
   <% can_add = PricelistItem::SINGLE_ITEM_CATEGORIES.exclude?(category) || items.empty? %>
   <% with_availability = category != "sluzby" %>
+  <% with_hardness = PricelistItem::FIREWOOD_CATEGORIES.include?(category) %>
 
   <div class="admin-box admin-option-group" id="<%= category %>">
     <h2><%= t(section_titles[category], locale: :cs) %></h2>
@@ -67,7 +68,8 @@
             <th><%= labels[field] %></th>
             <% if field == "price" %><th><%= labels[field] %> (€)</th><% end %>
           <% end %>
-          <% if with_availability %><th>Dostupné</th><% end %>
+          <% if with_hardness %><th>Dřevo</th><% end %>
+          <% if with_availability %><th>Dostupnost</th><% end %>
           <th></th>
         </tr>
       </thead>
@@ -94,16 +96,16 @@
                 <% end %>
               <% end %>
             <% end %>
+            <% if with_hardness %>
+              <td><%= select_tag "pricelist_item[hardness]", options_for_select(hardness_options, item.hardness), form: item_form_id, id: nil, "aria-label": "Tvrdé / měkké dřevo" %></td>
+            <% end %>
             <% if with_availability %>
               <td>
-                <% if item.availability_from_eshop? %>
-                  <span class="admin-form-hint" title="Mění se zaškrtnutím „Skladem“ u variant v Katalogu a ceny">
-                    <%= item.available_now? ? "✓ Skladem" : "✗ Není skladem" %><br>
-                    <small>podle e-shopu: <%= PricelistEshopStock.current.product_titles(item).join(", ") %></small>
-                  </span>
-                <% else %>
-                  <%= hidden_field_tag "pricelist_item[available]", "0", form: item_form_id, id: nil %>
-                  <%= check_box_tag "pricelist_item[available]", "1", item.available?, form: item_form_id, id: nil, "aria-label": "Dostupné" %>
+                <% eshop = item.eshop_availability %>
+                <% selected = eshop.nil? && item.follow_eshop? ? (item.available? ? "1" : "0") : item.availability %>
+                <%= select_tag "pricelist_item[availability]", options_for_select(availability_options(eshop), selected), form: item_form_id, id: nil, "aria-label": "Dostupnost" %>
+                <% unless eshop.nil? %>
+                  <br><small class="admin-form-hint">e-shop (<%= PricelistEshopStock.current.product_titles(item).join(", ") %>): <%= eshop ? "skladem" : "není skladem" %></small>
                 <% end %>
               </td>
             <% end %>
@@ -122,7 +124,12 @@
                 <td><%= text_field_tag "pricelist_item[price_de]", nil, placeholder: "#{labels[field]} (€)", form: new_item_form_id, id: nil, "aria-label": "Nová položka: #{labels[field]} (€)" %></td>
               <% end %>
             <% end %>
-            <% if with_availability %><td></td><% end %>
+            <% if with_hardness %>
+              <td><%= select_tag "pricelist_item[hardness]", options_for_select(hardness_options), form: new_item_form_id, id: nil, "aria-label": "Nová položka: tvrdé / měkké dřevo" %></td>
+            <% end %>
+            <% if with_availability %>
+              <td><%= select_tag "pricelist_item[availability]", options_for_select(availability_options(true), "eshop"), form: new_item_form_id, id: nil, "aria-label": "Nová položka: dostupnost" %></td>
+            <% end %>
             <td><%= submit_tag "+ Přidat", form: new_item_form_id, class: "btn-primary" %></td>
           </tr>
         <% end %>

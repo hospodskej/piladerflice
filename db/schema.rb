@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_130000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -215,6 +215,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
     t.string "subcategory"
     t.string "subcategory_de"
     t.datetime "updated_at", null: false
+    t.boolean "follow_eshop", default: true, null: false
+    t.string "hardness"
     t.index ["category", "position"], name: "index_pricelist_items_on_category_and_position"
   end
 

@@ -990,3 +990,5 @@ html.dark-mode .address-suggestions li[aria-selected="true"] {
 html.dark-mode .cenik-availability-available { background: #14532D; color: #BBF7D0; }
 html.dark-mode .cenik-availability-unavailable { background: #7F1D1D; color: #FECACA; }
 html.dark-mode .cenik-availability-partial { background: #78350F; color: #FDE68A; }
+html.dark-mode .cenik-hardness-hard { background: #1E3A5F; color: #BFDBFE; }
+html.dark-mode .cenik-hardness-soft { background: #44392B; color: #E7DCCB; }

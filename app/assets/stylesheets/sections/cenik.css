@@ -168,3 +168,19 @@
 .cenik-availability-available { background: #DCFCE7; color: #15803D; }
 .cenik-availability-unavailable { background: #FEE2E2; color: #B91C1C; }
 .cenik-availability-partial { background: #FEF3C7; color: #B45309; }
+
+/* "Tvrdé dřevo" / "Měkké dřevo" next to a wood (Admin > Ceník). */
+.cenik-hardness {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.cenik-hardness-hard { background: #E0EDFF; color: #1D5FBF; }
+.cenik-hardness-soft { background: #EDE9E3; color: #6B5B45; }

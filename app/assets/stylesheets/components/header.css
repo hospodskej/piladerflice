@@ -285,11 +285,15 @@
         left: -300px;
         width: 260px;
         height: 100vh;
+        /* iPhone Safari: 100vh reaches behind the browser's bottom bar and
+           hid the contacts; dvh is the height actually visible. */
+        height: 100dvh;
         background-color: #ededed;
         box-shadow: 2px 0 15px rgba(0,0,0,0.2);
         z-index: 100;
         transition: left 0.3s ease;
         padding: 20px;
+        padding-bottom: calc(20px + env(safe-area-inset-bottom));
         box-sizing: border-box;
         /* a phone turned sideways is too short for the whole menu */
         overflow-y: auto;

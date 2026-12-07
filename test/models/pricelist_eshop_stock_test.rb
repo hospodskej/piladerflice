@@ -22,6 +22,14 @@ class PricelistEshopStockTest < ActiveSupport::TestCase
     assert_equal false, PricelistEshopStock.new.available?(row("stavebni", "Trámy"))
   end
 
+  test "a product switched off in the e-shop makes its rows unavailable" do
+    catalog_products(:smrk).update!(active: false)
+    stock = PricelistEshopStock.new
+    item = row("palivove_volne", "1m", subcategory: "Smrk / Borovice / Modřín")
+    assert_equal false, stock.available?(item)
+    assert_equal [ "Smrk (neaktivní)" ], stock.product_titles(item)
+  end
+
   test "a row the e-shop doesn't sell has no answer, so its checkbox applies" do
     stock = PricelistEshopStock.new
     assert_nil stock.available?(row("palivove_volne", "1m", subcategory: "Ostatní tvrdé"))

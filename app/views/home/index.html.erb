@@ -115,7 +115,7 @@
           <div class="nejprodavanejsi-produkty-details">
             <span class="nejprodavanejsi-produkty-title"><%= product.type_label_i18n %></span>
             <span class="nejprodavanejsi-produkty-desc"><strong><%= product.title_i18n %></strong></span>
-            <span class="nejprodavanejsi-produkty-stock"><%= t("common.stock") %></span>
+            <%= product_stock_label(product, tag_name: :span, css_class: "nejprodavanejsi-produkty-stock") %>
             <span class="nejprodavanejsi-produkty-price">
               <strong>
                 <% if product.starting_price_czk %>

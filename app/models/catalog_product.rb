@@ -31,6 +31,11 @@ class CatalogProduct < ApplicationRecord
 
   scope :active, -> { where(active: true) }
 
+  # At least one variant can be bought.
+  def in_stock?
+    catalog_variants.any?(&:in_stock?)
+  end
+
   # Firewood and lumber prices follow the ceník row of the same name (PricelistPrice).
   after_update_commit -> { PricelistPrice.sync! }, if: -> { saved_change_to_title? || saved_change_to_template? }
   scope :ordered, -> { order(:position, :id) }

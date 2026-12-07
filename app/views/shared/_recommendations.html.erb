@@ -16,7 +16,7 @@
         <div class="product-info-eshop">
           <h4 class="product-title"><%= product.title_i18n %></h4>
           <p class="product-type"><%= product.type_label_i18n %></p>
-          <p class="product-stock"><%= t("common.stock") %></p>
+          <%= product_stock_label(product) %>
           <p class="product-price">
             <% if product.starting_price_czk %>
               <%= t("common.price_from") %> <%= ExchangeRateService.display_amount(product.customer_starting_price) %>

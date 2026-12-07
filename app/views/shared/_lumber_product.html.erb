@@ -36,7 +36,7 @@
         <p class="description">
           <%= product.description_i18n %>
         </p>
-        <p class="stock-status"><%= t("common.in_stock") %></p>
+        <%= product_stock_label(product, css_class: "stock-status") %>
         <%= render "shared/delivery_note" %>
       </div>
     </section>

@@ -1,6 +1,6 @@
 module Admin
   class CatalogProductsController < BaseController
-    before_action :set_catalog_product, only: [:edit, :update, :destroy]
+    before_action :set_catalog_product, only: [:edit, :update, :destroy, :stock]
 
     def index
       @catalog_products = CatalogProduct.ordered.with_starting_price
@@ -29,6 +29,14 @@ module Admin
       else
         render :edit, status: :unprocessable_entity
       end
+    end
+
+    # "Vše skladem" / "Nic skladem": every variant at once.
+    def stock
+      in_stock = ActiveModel::Type::Boolean.new.cast(params[:in_stock])
+      @catalog_product.catalog_variants.update_all(in_stock: in_stock, updated_at: Time.current)
+      redirect_to edit_admin_catalog_product_path(@catalog_product),
+                  notice: in_stock ? "Všechny varianty jsou skladem." : "Žádná varianta není skladem; produkt se v e-shopu i Ceníku ukáže jako nedostupný."
     end
 
     def destroy

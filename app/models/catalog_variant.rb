@@ -47,6 +47,21 @@ class CatalogVariant < ApplicationRecord
     Money.from(czk: customer_price_czk, eur: VatRule.for(catalog_product.category).customer_price_eur(price_eur))
   end
 
+  # How many units (PRM) the price is for: a firewood container of 5 PRM is 5,
+  # anything else 1.
+  def units
+    amount_value.to_i.positive? ? amount_value : 1
+  end
+
+  def unit_price_czk
+    BigDecimal(price_czk.to_s) / units
+  end
+
+  # The customer's price per unit (Kč and €, with VAT).
+  def customer_unit_price
+    customer_price / units
+  end
+
   def dimension_filter_key
     return nil unless width_mm.present? && height_mm.present?
 

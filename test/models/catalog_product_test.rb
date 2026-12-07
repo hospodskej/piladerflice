@@ -13,17 +13,27 @@ class CatalogProductTest < ActiveSupport::TestCase
     I18n.with_locale(:de) { assert_equal "Fichte", product.title_i18n }
   end
 
-  test "starting_price_czk is the cheapest in-stock variant" do
+  test "starting_price_czk is the cheapest in-stock price per PRM for firewood" do
     product = catalog_products(:smrk)
-    assert_equal 900, product.starting_price_czk
+    # container: 1 500 Kč for 15 PRM = 100 Kč / PRM; crate: 900 Kč for 1 PRM
+    assert_equal 100, product.starting_price_czk
+    assert_equal 100, product.customer_starting_price.czk
+    assert product.priced_per_unit?
   end
 
   test "starting_price_czk falls back to the cheapest variant when none are in stock" do
     product = catalog_products(:smrk)
     product.catalog_variants.update_all(in_stock: false)
-    cheapest_overall = product.catalog_variants.reorder(:price_czk).first
+    cheapest_overall = product.catalog_variants.min_by(&:unit_price_czk)
 
-    assert_equal cheapest_overall.price_czk, product.starting_price_czk
+    assert_equal cheapest_overall.unit_price_czk.round, product.starting_price_czk
+    assert_equal 87, product.starting_price_czk # 1 300 Kč / 15 PRM
+  end
+
+  test "other products start at their cheapest whole variant" do
+    product = catalog_products(:odkory)
+    assert_not product.priced_per_unit?
+    assert_equal product.catalog_variants.select(&:in_stock?).map(&:price_czk).min, product.starting_price_czk
   end
 
   test "starting_price_czk is nil for a product with no variants" do

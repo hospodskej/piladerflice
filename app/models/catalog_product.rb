@@ -23,9 +23,12 @@ class CatalogProduct < ApplicationRecord
   validates :hardness, inclusion: { in: HARDNESS_VALUES }, allow_nil: true
 
   # The "from" price: the cheapest variant in stock, or the cheapest of all
-  # when none is in stock (nil without variants).
+  # when none is in stock (nil without variants). Firewood is compared and
+  # shown per PRM (a container of 5 PRM for 6 300 Kč = 1 260 Kč / PRM), the
+  # same as in the ceník, rather than as the cheapest whole package.
+  UNIT_PRICE_SQL = "(v.price_czk * 1.0 / COALESCE(NULLIF(v.amount_value, 0), 1))".freeze
   STARTING_PRICE_SQL = <<~SQL.squish
-    (SELECT COALESCE(MIN(CASE WHEN v.in_stock THEN v.price_czk END), MIN(v.price_czk))
+    (SELECT CAST(ROUND(COALESCE(MIN(CASE WHEN v.in_stock THEN #{UNIT_PRICE_SQL} END), MIN(#{UNIT_PRICE_SQL}))) AS INTEGER)
      FROM catalog_variants v WHERE v.catalog_product_id = catalog_products.id)
   SQL
 
@@ -56,11 +59,17 @@ class CatalogProduct < ApplicationRecord
   end
 
   # The same in Kč and € (Money): the variant behind the "from" price - the
-  # cheapest in stock, or the cheapest of all - or nil without variants.
+  # cheapest in stock, or the cheapest of all, per PRM for firewood - or nil
+  # without variants.
   def customer_starting_price
     variants = catalog_variants.to_a
-    cheapest = (variants.select(&:in_stock?).presence || variants).min_by(&:price_czk)
-    cheapest&.customer_price
+    cheapest = (variants.select(&:in_stock?).presence || variants).min_by(&:unit_price_czk)
+    cheapest&.customer_unit_price
+  end
+
+  # Firewood "from" prices are per PRM.
+  def priced_per_unit?
+    template == "firewood"
   end
 
   def vat_rule

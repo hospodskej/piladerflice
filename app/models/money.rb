@@ -40,6 +40,11 @@ class Money
     Money.new(czk: czk * factor, eur: eur * factor, exact: exact_eur?)
   end
 
+  # A price per unit (e.g. a container of 5 PRM / 5): whole Kč, € to the cent.
+  def /(divisor)
+    Money.new(czk: (BigDecimal(czk.to_s) / divisor).round, eur: (eur / divisor).round(2), exact: exact_eur?)
+  end
+
   def zero?
     czk.zero? && eur.zero?
   end

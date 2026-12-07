@@ -78,6 +78,7 @@ class CatalogVariantTest < ActiveSupport::TestCase
   end
 
   test "requires a positive price" do
+    PricelistItem.where(category: "stavebni").delete_all # a price typed by hand, not from the ceník
     variant = catalog_variants(:tramy_variant)
     variant.price_czk = 0
     assert_not variant.valid?

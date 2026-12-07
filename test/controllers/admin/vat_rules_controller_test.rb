@@ -26,6 +26,7 @@ class Admin::VatRulesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "the price field says whether the category's prices include VAT" do
+    PricelistItem.where(category: "stavebni").delete_all # a price typed by hand, not from the ceník
     variant = catalog_variants(:tramy_variant)
     get edit_admin_catalog_product_catalog_variant_path(variant.catalog_product, variant)
     assert_select "label[for=catalog_variant_price_czk]", text: "Cena (Kč, bez DPH)"

@@ -605,3 +605,9 @@
 .admin-faq-add {
     margin-top: 12px;
 }
+
+/* A variant's price worked out from the ceník */
+.admin-price-from-pricelist {
+    margin: 4px 0 6px;
+    font-size: 1rem;
+}

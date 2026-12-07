@@ -24,8 +24,22 @@
       <p class="admin-form-hint">Bez diakritiky a mezer, jen pro rozlišení mezi variantami tohoto produktu, např. "100cm-15prm".</p>
     </div>
 
+    <% vat_rule = VatRule.for(catalog_product.category) %>
+    <% if (from_pricelist = catalog_variant.pricelist_price) %>
+      <div class="form-group form-group-wide">
+        <label>Cena (počítá se z Ceníku)</label>
+        <p class="admin-price-from-pricelist">
+          <%= from_pricelist.quantity.to_s("F").sub(/\.0\z/, "").tr(".", ",") %> <%= from_pricelist.unit %> × <%= pricelist_html(from_pricelist.item.price) %>
+          = <strong><%= number_with_delimiter(from_pricelist.czk, delimiter: " ") %> Kč</strong> <%= vat_rule.prices_include_vat? ? "včetně DPH" : "bez DPH" %>
+          <% if from_pricelist.eur %> · <strong><%= number_with_precision(from_pricelist.eur, precision: 2, separator: ",", strip_insignificant_zeros: true) %> €</strong><% end %>
+        </p>
+        <p class="admin-form-hint">
+          Cenu za <%= from_pricelist.unit %> změníte v <%= link_to "Ceníku", admin_pricelist_items_path(anchor: from_pricelist.item.category) %> (řádek „<%= [from_pricelist.item.subcategory, from_pricelist.item.item_name].compact_blank.join(" – ") %>“); e-shop se přepočítá sám.
+          <% unless from_pricelist.eur %>Rakouská verze cenu přepočte podle aktuálního kurzu.<% end %>
+        </p>
+      </div>
+    <% else %>
     <div class="form-group">
-      <% vat_rule = VatRule.for(catalog_product.category) %>
       <label for="catalog_variant_price_czk">Cena (Kč, <%= vat_rule.prices_include_vat? ? "včetně DPH" : "bez DPH" %>)</label>
       <%= f.number_field :price_czk %>
       <p class="admin-form-hint">
@@ -44,6 +58,8 @@
         Když ji necháte prázdnou, rakouská verze přepočte cenu v Kč podle aktuálního kurzu (ukáže „≈“).
       </p>
     </div>
+
+    <% end %>
 
     <% if catalog_product.template == "firewood" %>
       <div class="form-group">

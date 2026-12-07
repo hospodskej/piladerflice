@@ -30,6 +30,9 @@ class CatalogProduct < ApplicationRecord
   SQL
 
   scope :active, -> { where(active: true) }
+
+  # Firewood and lumber prices follow the ceník row of the same name (PricelistPrice).
+  after_update_commit -> { PricelistPrice.sync! }, if: -> { saved_change_to_title? || saved_change_to_template? }
   scope :ordered, -> { order(:position, :id) }
   # Product lists: the price comes with the product instead of one or two
   # queries per product card.

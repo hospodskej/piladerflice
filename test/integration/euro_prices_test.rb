@@ -6,6 +6,8 @@ require "test_helper"
 class EuroPricesTest < ActionDispatch::IntegrationTest
   setup do
     Rails.cache.write(ExchangeRateService::CACHE_KEY, 25.0, expires_in: ExchangeRateService::CACHE_TTL)
+    # Prices typed by hand: no ceník rows for these variants to follow (PricelistPrice).
+    PricelistItem.where(category: %w[stavebni palivove_volne palivove_skladane]).delete_all
     @lumber = catalog_variants(:tramy_variant)       # lumber: entered without VAT (+21 %)
     @firewood = catalog_variants(:smrk_kontejner_100cm) # firewood: entered with VAT
   end

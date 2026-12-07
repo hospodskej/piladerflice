@@ -24,6 +24,9 @@ class PricelistItem < ApplicationRecord
 
   scope :ordered, -> { order(:position, :id) }
 
+  # The e-shop's firewood and lumber prices are worked out from these rows.
+  after_commit { PricelistPrice.sync! }
+
   # The delivery row shows what the shop charges per km (Admin > Doprava).
   def price_i18n
     if delivery_rate?

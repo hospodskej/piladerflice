@@ -19,6 +19,15 @@ class CatalogVariant < ApplicationRecord
 
   scope :ordered, -> { order(:position, :id) }
 
+  before_validation :apply_pricelist_price
+
+  # How the price follows the ceník (PricelistPrice::Result), or nil when it's typed by hand.
+  def pricelist_price
+    return @pricelist_price if defined?(@pricelist_price)
+
+    @pricelist_price = PricelistPrice.new.for(self)
+  end
+
   # Firewood: neatly stacked ("rovnané/skládané") rather than loose
   # ("sypané"). Crates are always stacked; in a container it depends on the
   # wood (50 cm and 1 m are stacked, 25 and 33 cm are poured in loose).
@@ -46,6 +55,15 @@ class CatalogVariant < ApplicationRecord
 
   def grade_filter_key
     grade.presence && grade.parameterize
+  end
+
+  def apply_pricelist_price
+    remove_instance_variable(:@pricelist_price) if defined?(@pricelist_price)
+    result = pricelist_price
+    return unless result
+
+    self.price_czk = result.czk
+    self.price_eur = result.eur
   end
 
   def to_cart_specs

@@ -38,29 +38,18 @@ class Admin::PricelistItemsControllerTest < ActionDispatch::IntegrationTest
 
   test "an item the e-shop doesn't sell can be marked unavailable" do
     item = pricelist_items(:fosny)
-    patch admin_pricelist_item_path(item), params: { pricelist_item: { price: item.price, availability: "0" } }
+    patch admin_pricelist_item_path(item), params: { pricelist_item: { price: item.price, available: "0" } }
 
-    assert_not item.reload.available_now?
+    assert_not item.reload.available?
     get admin_pricelist_items_path
-    assert_select "select[name='pricelist_item[availability]'][form=pricelist-item-#{item.id}-form] option[selected][value='0']"
-    assert_select "select[form=pricelist-item-#{item.id}-form] option[value=eshop]", count: 0
+    assert_select "input[type=checkbox][name='pricelist_item[available]'][form=pricelist-item-#{item.id}-form]:not([checked])"
   end
 
-  test "an item sold in the e-shop follows it, or is set by hand" do
+  test "an item sold in the e-shop shows its stock instead of a checkbox" do
     item = pricelist_items(:tramy)
     get admin_pricelist_items_path
-    assert_select "select[name='pricelist_item[availability]'][form=pricelist-item-#{item.id}-form] option[selected][value=eshop]", text: "Podle e-shopu (skladem)"
-    assert item.available_now?
-
-    patch admin_pricelist_item_path(item), params: { pricelist_item: { price: item.price, availability: "0" } }
-    assert_not item.reload.follow_eshop?
-    assert_not item.available_now?, "set by hand: unavailable although the e-shop has it"
-
-    get kontakt_path
-    assert_select ".cenik-availability-unavailable"
-
-    patch admin_pricelist_item_path(item), params: { pricelist_item: { price: item.price, availability: "eshop" } }
-    assert item.reload.available_now?
+    assert_select "input[type=checkbox][form=pricelist-item-#{item.id}-form]", count: 0
+    assert_select "td", text: /Skladem\s*podle e-shopu: Trámy/
   end
 
   test "firewood says hard or soft for all lengths of the wood" do

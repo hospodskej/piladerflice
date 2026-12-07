@@ -31,6 +31,14 @@ module ApplicationHelper
     image_tag(rails_storage_proxy_path(attachment.blob, locale: nil), **options)
   end
 
+  # "od 1 260 Kč / PRM" (firewood, per PRM) or "od 188 Kč" on a product card.
+  def starting_price_label(product)
+    return "---" unless product.starting_price_czk
+
+    label = "#{t('common.price_from')} #{ExchangeRateService.display_amount(product.customer_starting_price)}"
+    product.priced_per_unit? ? "#{label} / #{t('common.per_m3')}" : label
+  end
+
   # "skladem" (green) or "není skladem" (red) on a product card.
   def product_stock_label(product, tag_name: :p, css_class: "product-stock")
     in_stock = product.in_stock?

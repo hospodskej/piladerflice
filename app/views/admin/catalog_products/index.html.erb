@@ -25,7 +25,7 @@
           <td><%= product.catalog_variants.size %></td>
           <td>
             <% if product.starting_price_czk %>
-              <%= ExchangeRateService.display_amount(product.starting_price_czk, locale: :cs) %>
+              <%= ExchangeRateService.display_amount(product.starting_price_czk, locale: :cs) %><%= " / PRM" if product.priced_per_unit? %>
             <% else %>
               <span style="color:#D33;">bez ceny</span>
             <% end %>

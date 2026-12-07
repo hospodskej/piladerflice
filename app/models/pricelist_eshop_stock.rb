@@ -10,7 +10,8 @@
 # (24mm)" = Prkna), any of its variants; the stone row matches the stone
 # products. A row is available when any matching variant is in stock. A row
 # with no match (e.g. "Ostatní tvrdé" isn't sold in the e-shop) keeps its own
-# checkbox in Admin > Ceník.
+# checkbox in Admin > Ceník. A product switched off in the e-shop (not
+# "Aktivní") still matches, as unavailable.
 class PricelistEshopStock
   SECTION_GROUPS = { "palivove_volne" => "kontejner", "palivove_skladane" => "bedny" }.freeze
   # Price-list section => e-shop category, for rows matched by product name.
@@ -22,18 +23,20 @@ class PricelistEshopStock
   end
 
   def initialize
-    @products = CatalogProduct.active.includes(:catalog_variants).to_a
+    @products = CatalogProduct.includes(:catalog_variants).to_a
+    @inactive_ids = @products.reject(&:active?).to_set(&:id)
   end
 
   # true/false from the e-shop, or nil when the e-shop has no matching variant.
   def available?(item)
     variants = variants_for(item)
-    variants.any? ? variants.any?(&:in_stock?) : nil
+    variants.any? ? variants.any? { |variant| variant.in_stock? && @inactive_ids.exclude?(variant.catalog_product_id) } : nil
   end
 
   # The e-shop products a row follows ("Jasan, Dub"), for the admin.
   def product_titles(item)
-    products_for(item).select { |product| variants_for(item, [ product ]).any? }.map(&:title)
+    products_for(item).select { |product| variants_for(item, [ product ]).any? }
+                      .map { |product| product.active? ? product.title : "#{product.title} (neaktivní)" }
   end
 
   private

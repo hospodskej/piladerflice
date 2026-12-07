@@ -46,7 +46,7 @@ module Admin
 
     def pricelist_item_params
       params.require(:pricelist_item).permit(:category, :item_name, :details,
-                                             :subcategory, :price, :price_de, :available, :availability, :hardness)
+                                             :subcategory, :price, :price_de, :available, :hardness)
     end
 
     # Renumbers the whole category while swapping, so items that share a

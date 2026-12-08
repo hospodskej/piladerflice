@@ -164,7 +164,7 @@ prkna = CatalogProduct.create!(
 attach_seed_image!(prkna, "eshop/prkna.webp")
 [[class_i, 7_000], [class_ii, 5_000]].each_with_index do |(grade_class, price), row|
   ["3 000 mm", "4 000 mm", "5 000 mm"].each_with_index do |len, col|
-    prkna.catalog_variants.create!(key: "#{grade_class[:grade].parameterize}-#{len.parameterize}", length_label: len, price_czk: price, position: row * 3 + col, **grade_class)
+    prkna.catalog_variants.create!(key: "#{grade_class[:grade].parameterize}-#{len.parameterize}", length_label: len, price_czk: price, position: row * 3 + col, width_mm: 100, height_mm: 24, **grade_class)
   end
 end
 

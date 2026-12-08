@@ -43,4 +43,20 @@ class PricelistPriceTest < ActiveSupport::TestCase
     pricelist_items(:tramy).update!(price: "10 000 Kč / m<sup>3</sup>")
     assert_equal 400, variant.reload.price_czk
   end
+
+  test "a grade with its own ceník row uses it, other grades use the product's row" do
+    product = CatalogProduct.create!(key: "prkna-test", title: "Prkna", template: "lumber", category: "rezivo")
+    PricelistItem.create!(category: "stavebni", item_name: "Prkna (24mm)", price: "7 000 Kč / m<sup>3</sup>")
+    PricelistItem.create!(category: "stavebni", item_name: "Prkna II. třída (24mm)", price: "5 000 Kč / m<sup>3</sup>")
+    first = product.catalog_variants.create!(key: "i-4m", grade: "I. jakostní třída", width_mm: 100, height_mm: 24, length_label: "4 000 mm", price_czk: 1)
+    second = product.catalog_variants.create!(key: "ii-4m", grade: "II. jakostní třída", width_mm: 100, height_mm: 24, length_label: "4 000 mm", price_czk: 1)
+
+    assert_equal 67, first.price_czk  # 0,0096 m³ × 7 000 Kč
+    assert_equal 48, second.price_czk # 0,0096 m³ × 5 000 Kč
+
+    second.update!(in_stock: false)
+    assert_equal false, PricelistEshopStock.new.available?(PricelistItem.new(category: "stavebni", item_name: "Prkna II. třída (24mm)", price: "1"))
+    assert_equal true, PricelistEshopStock.new.available?(PricelistItem.new(category: "stavebni", item_name: "Prkna (24mm)", price: "1"))
+    assert_nil PricelistEshopStock.row_grade("Prkna hoblovaná", "Prkna")
+  end
 end

@@ -32,6 +32,7 @@ puts "Creating new price list..."
 PricelistItem.create!([
                         { category: "stavebni", item_name: "Fošny", details: "4m, 5m", price: "9 800 Kč / m<sup>3</sup>", item_name_de: "Bohlen" },
                         { category: "stavebni", item_name: "Prkna (24mm)", details: "4m, 5m", price: "7 000 Kč / m<sup>3</sup>", item_name_de: "Bretter (24mm)" },
+                        { category: "stavebni", item_name: "Prkna II. třída (24mm)", details: "4m, 5m", price: "5 000 Kč / m<sup>3</sup>", item_name_de: "Bretter Güteklasse II (24mm)" },
                         { category: "stavebni", item_name: "Střešní latě", details: "4m, 5m", price: "9 800 Kč / m<sup>3</sup>", item_name_de: "Dachlatten" },
                         { category: "stavebni", item_name: "Trámy", details: "4m, 5m", price: "9 800 Kč / m<sup>3</sup>", item_name_de: "Balken" }
                       ])

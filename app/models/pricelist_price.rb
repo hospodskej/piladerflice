@@ -5,7 +5,8 @@
 #   and kind (kontejner = "volně ložené", bedny = "skládané"); the € price
 #   likewise from the ceník's € column,
 # - lumber with dimensions: width × height × length (m³) × the ceník price
-#   per m³ of the row of the same name ("Fošny", "Trámy", ...).
+#   per m³ of the row of the same name ("Fošny", "Trámy", ...), or of its
+#   grade when the ceník has a row for it ("Prkna II. třída").
 #
 # The ceník prices follow the same VAT rule as the e-shop (Admin > DPH):
 # firewood with VAT, lumber without. Variants with no matching row, or a row
@@ -87,8 +88,11 @@ class PricelistPrice
     length = self.class.length_mm(variant.length_label)
     return nil unless variant.width_mm.to_i.positive? && variant.height_mm.to_i.positive? && length&.positive?
 
-    name = PricelistEshopStock.normalize(product.title)
-    item = @items.find { |candidate| candidate.category == "stavebni" && PricelistEshopStock.normalize(candidate.item_name) == name }
+    # A row for the variant's grade ("Prkna II. třída") wins over the product's row ("Prkna").
+    rows = @items.select { |candidate| candidate.category == "stavebni" }
+    grades = rows.to_h { |candidate| [candidate, PricelistEshopStock.row_grade(candidate.item_name, product.title)] }
+    grade = PricelistEshopStock.variant_grade(variant)
+    item = (grade && rows.find { |candidate| grades[candidate] == grade }) || rows.find { |candidate| grades[candidate] == "" }
     czk = self.class.amount(item&.price)
     return nil unless czk
 

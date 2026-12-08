@@ -42,9 +42,15 @@ class PricelistEshopStock
   private
 
   def variants_for(item, products = products_for(item))
-    variants = products.flat_map(&:catalog_variants)
     group = SECTION_GROUPS[item.category]
-    return variants unless group
+    unless group
+      # "Prkna II. třída" follows only the boards of that grade.
+      return products.flat_map do |product|
+        product.catalog_variants.select { |variant| self.class.grade_matches?(item.item_name, product.title, variant) }
+      end
+    end
+
+    variants = products.flat_map(&:catalog_variants)
 
     length = self.class.length_cm(item.item_name)
     return [] unless length
@@ -62,11 +68,32 @@ class PricelistEshopStock
       # The single stone row stands for all the stone; other rows for the product of their name.
       return products if item.category == "kamenivo"
 
-      name = self.class.normalize(item.item_name)
-      products.select { |product| self.class.normalize(product.title) == name }
+      products.reject { |product| self.class.row_grade(item.item_name, product.title).nil? }
     else
       []
     end
+  end
+
+  # How a ceník row's name relates to a product: "" when it is the product's
+  # name ("Prkna (24mm)" for Prkna), the grade when it names one ("Prkna II.
+  # třída" -> "ii"), nil when it is about something else.
+  def self.row_grade(row_name, product_title)
+    name = normalize(row_name)
+    title = normalize(product_title)
+    return "" if name == title
+    return nil unless name.start_with?("#{title} ")
+
+    name.delete_prefix(title).strip[/\A(i{1,3}|iv|v)\b/, 1]
+  end
+
+  # "II. jakostní třída" -> "ii"; nil without a grade.
+  def self.variant_grade(variant)
+    variant.grade.to_s.strip[/\A(I{1,3}|IV|V)\b/i, 1]&.downcase
+  end
+
+  def self.grade_matches?(row_name, product_title, variant)
+    grade = row_grade(row_name, product_title)
+    grade.nil? ? false : (grade.empty? || grade == variant_grade(variant))
   end
 
   # "Prkna (24mm)" -> "prkna": lowercase, no accents, no note in brackets.

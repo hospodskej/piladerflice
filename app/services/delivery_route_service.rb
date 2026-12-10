@@ -6,7 +6,7 @@ require "json"
 # per address. Any problem (no key, address not found, service down) returns
 # nil, and checkout falls back to "delivery price on request".
 class DeliveryRouteService
-  # api.openrouteservice.org was shut down in November 2026; the same API and
+  # The old openrouteservice address was shut down in November 2026; the same API and
   # keys live on api.heigit.org (geocoding under pelias/v1, routing under
   # openrouteservice/v2).
   GEOCODE_URL = "https://api.heigit.org/pelias/v1".freeze

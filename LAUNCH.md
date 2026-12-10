@@ -132,6 +132,7 @@ This needs Štěpán to be the domain's owner ("Držitel") at WEDOS first.
 ## Everyday
 
 - **Deploy a change:** merge it into `main`, then **Actions → Deploy → Run workflow**.
+- **Health check:** every morning **Actions → Health check** checks the live site, openrouteservice (delivery prices), the exchange rate, DeepL and the e-mail login with the real keys. If something stops working, GitHub e-mails you that the run failed; its log says which service. Run it by hand any time with **Run workflow**.
 - **Restore a backup:** each night is a folder in `/var/backups/piladerflice/`
   holding `production.sqlite3.gz` (the database) and `uploads.tar.gz` (photos).
   1. Stop the app: `kamal app stop`.

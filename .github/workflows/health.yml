@@ -1,0 +1,35 @@
+# Every morning: is the live site up, and do the outside services it relies
+# on still answer (openrouteservice for delivery prices, the exchange rate,
+# DeepL, the e-mail login)? The test suite uses fakes for them, so this is
+# what notices when one changes or stops working. A failed run e-mails the
+# repository owner (GitHub's notification for failed workflows).
+name: Health check
+
+on:
+  schedule:
+    - cron: "17 5 * * *" # 06:17 / 07:17 Czech time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    env:
+      RAILS_ENV: development
+      APP_HOSTS: ${{ vars.APP_HOSTS }}
+      SMTP_ADDRESS: ${{ vars.SMTP_ADDRESS }}
+      SMTP_PORT: ${{ vars.SMTP_PORT }}
+      SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      ORS_API_KEY: ${{ secrets.ORS_API_KEY }}
+      DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3.6"
+          bundler-cache: true
+      - name: Check the site and its services
+        run: ruby bin/rails health:external

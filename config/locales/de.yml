@@ -818,7 +818,7 @@ de:
 
       <h2>7. Datenschutz</h2>
       <p>Der Verkäufer verarbeitet personenbezogene Daten des Käufers (Name, Adresse, Telefonnummer, E-Mail, ggf. Steuernummer/USt-IdNr. bei Firmenkäufen) ausschließlich zum Zweck der Bestellabwicklung, der Erfüllung des Kaufvertrags sowie der Erfüllung gesetzlicher Pflichten (z. B. Buchhaltung). Verantwortlicher für die Datenverarbeitung ist Štěpán Merta, IČ: 45665451.</p>
-      <p>Die Daten werden nicht an Dritte weitergegeben, mit Ausnahme der für die Zustellung notwendigen Personen (Transportunternehmen), des Dienstes zur Entfernungsberechnung der Lieferadresse (openrouteservice, HeiGIT gGmbH, Deutschland) sowie gesetzlich vorgeschriebener Stellen (z. B. Finanzbehörden).</p>
+      <p>Die Daten werden nicht an Dritte weitergegeben, mit Ausnahme der für die Zustellung notwendigen Personen (Transportunternehmen), der Dienste zur Entfernungsberechnung der Lieferadresse (openrouteservice, HeiGIT gGmbH, Deutschland; bei einer bloßen PLZ OpenStreetMap Foundation, Vereinigtes Königreich) sowie gesetzlich vorgeschriebener Stellen (z. B. Finanzbehörden).</p>
       <p>Der Käufer hat das Recht auf Auskunft über seine personenbezogenen Daten, deren Berichtigung oder Löschung sowie auf Einschränkung der Verarbeitung, das Recht, der Verarbeitung zu widersprechen, sowie das Recht, Beschwerde bei der zuständigen Datenschutzbehörde einzureichen.</p>
 
       <h2>8. Außergerichtliche Streitbeilegung</h2>
@@ -927,6 +927,7 @@ de:
         <li><strong>IT-Dienstleister</strong> (Betrieb und Verwaltung des Servers, E-Mail-Dienste für den Versand von Bestellbestätigungen und die Kommunikation), die Daten als Auftragsverarbeiter für uns verarbeiten und sie nur nach unseren Weisungen verwenden dürfen.</li>
         <li><strong>Google Ireland Limited</strong> (Besuchermessung und Karte, siehe Punkte 2.6 und 2.7).</li>
         <li><strong>HeiGIT gGmbH</strong>, Schloss-Wolfsbrunnenweg 33, 69118 Heidelberg, Deutschland (Dienst openrouteservice) – bei Lieferung an die Adresse übermitteln wir ausschließlich die Lieferadresse (Straße, Ort, PLZ, Land), um die Entfernung vom Betrieb und den ungefähren Lieferpreis zu berechnen. Name und Kontaktdaten übermitteln wir nicht.</li>
+        <li><strong>OpenStreetMap Foundation</strong>, St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Vereinigtes Königreich (Dienst Nominatim) – gibt der Kunde bei der Schätzung des Lieferpreises nur eine PLZ ein, übermitteln wir ausschließlich diese PLZ und das Land, um festzustellen, wo sie liegt. Für das Vereinigte Königreich besteht ein Angemessenheitsbeschluss der Europäischen Kommission.</li>
         <li><strong>Transportunternehmen</strong>, sofern die Lieferung durch einen Dritten erfolgt; wir geben ihm nur die für die Lieferung erforderlichen Daten (Name, Adresse, Telefon) weiter.</li>
         <li><strong>Behörden</strong> (z. B. die Finanzverwaltung), wenn uns das Gesetz dazu verpflichtet.</li>
       </ul>

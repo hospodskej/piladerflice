@@ -5,6 +5,12 @@ module FakeRouteService
     @fake_route_urls = []
     @original_route_fetcher = DeliveryRouteService.fetcher
     @original_ors_api_key = Rails.application.config.x.ors_api_key
+    @original_postcode_fetcher = DeliveryRouteService.postcode_fetcher
+    @fake_postcode_urls = []
+    DeliveryRouteService.postcode_fetcher = lambda { |url|
+      @fake_postcode_urls << url
+      coordinates ? [ { "lat" => coordinates[1].to_s, "lon" => coordinates[0].to_s, "address" => { "postcode" => "671 25", "municipality" => "Tasovice" } } ] : []
+    }
     Rails.application.config.x.ors_api_key = "test-key"
     Rails.cache.delete_matched(/\Adelivery_(route_km|estimate)/)
     DeliveryRouteService.fetcher = block || lambda { |url|
@@ -22,6 +28,7 @@ module FakeRouteService
     return unless defined?(@original_route_fetcher)
 
     DeliveryRouteService.fetcher = @original_route_fetcher
+    DeliveryRouteService.postcode_fetcher = @original_postcode_fetcher
     Rails.application.config.x.ors_api_key = @original_ors_api_key
     Rails.cache.delete_matched(/\Adelivery_(route_km|estimate)/)
   end

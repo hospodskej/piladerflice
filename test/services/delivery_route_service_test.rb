@@ -91,6 +91,26 @@ class DeliveryRouteServiceTest < ActiveSupport::TestCase
     assert_not_includes urls.second, "layers="
   end
 
+  test "a postcode on its own is looked up at Nominatim, sending only the postcode" do
+    fake_route(meters: 9_600)
+
+    result = DeliveryRouteService.estimate(query: "671 25", country: "cz")
+    assert_equal({ km: 10, place: "671 25 (Tasovice)", zip: "671 25" }, result)
+
+    url = @fake_postcode_urls.sole
+    assert url.start_with?("https://nominatim.openstreetmap.org/search?")
+    assert_includes url, "postalcode=67125"
+    assert_includes url, "countrycodes=cz"
+    assert @fake_route_urls.none? { |sent| sent.include?("/pelias/") }, "openrouteservice isn't asked for a bare postcode"
+    assert @fake_route_urls.one? { |sent| sent.include?("/directions/") }
+  end
+
+  test "a town with its postcode still goes to openrouteservice" do
+    fake_route
+    DeliveryRouteService.estimate(query: "Hodonice 67125", country: "cz")
+    assert_empty @fake_postcode_urls
+  end
+
   test "an estimate is cached per place, whatever the spelling of spaces and case" do
     fake_route
 

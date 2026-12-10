@@ -6,7 +6,11 @@ require "json"
 # per address. Any problem (no key, address not found, service down) returns
 # nil, and checkout falls back to "delivery price on request".
 class DeliveryRouteService
-  BASE_URL = "https://api.openrouteservice.org".freeze
+  # api.openrouteservice.org was shut down in November 2026; the same API and
+  # keys live on api.heigit.org (geocoding under pelias/v1, routing under
+  # openrouteservice/v2).
+  GEOCODE_URL = "https://api.heigit.org/pelias/v1".freeze
+  ROUTING_URL = "https://api.heigit.org/openrouteservice/v2".freeze
   ORIGIN = [16.12111, 48.80958].freeze # Pila Derflice, Derflice 66 (lon, lat)
   COUNTRIES = %w[cz at].freeze
   TIMEOUT = 4
@@ -88,7 +92,7 @@ class DeliveryRouteService
       Rails.cache.fetch(["delivery_suggest", kind, country, text.downcase].join("|"), expires_in: 1.day) do
         params = { :api_key => api_key, :text => text, "boundary.country" => country.upcase, :layers => layers,
                    "focus.point.lon" => ORIGIN[0], "focus.point.lat" => ORIGIN[1] }
-        features = fetcher.call("#{BASE_URL}/geocode/autocomplete?#{params.to_query}").fetch("features", [])
+        features = fetcher.call("#{GEOCODE_URL}/autocomplete?#{params.to_query}").fetch("features", [])
         features.first(8).filter_map { |feature| suggestion(feature["properties"] || {}, country) }.uniq { |found| found[:label] }
       end
     rescue StandardError => e
@@ -106,14 +110,24 @@ class DeliveryRouteService
       { label: properties["label"].presence || city, street: street, city: city, zip: properties["postalcode"], country: country }
     end
 
+    # A town or PSČ first; when that finds nothing (Czech postcodes are not
+    # always in the map data, and people type a whole address), the same text
+    # as any place or address.
     def geocode_place(query, country)
-      params = { :api_key => api_key, :text => query, "boundary.country" => country.upcase, :layers => PLACE_LAYERS, :size => 1 }
-      feature = fetcher.call("#{BASE_URL}/geocode/search?#{params.to_query}").dig("features", 0)
+      query = query.sub(/\b(\d{3})\s(\d{2})\b/, "\\1\\2") # "671 25" -> "67125"
+      feature = place_search(query, country, layers: PLACE_LAYERS) || place_search(query, country)
       coordinates = feature&.dig("geometry", "coordinates")
       return nil unless coordinates.is_a?(Array) && coordinates.size == 2
 
       properties = feature["properties"] || {}
       { coordinates: coordinates, name: properties["locality"].presence || properties["name"].presence || query, zip: properties["postalcode"] }
+    end
+
+    def place_search(query, country, layers: nil)
+      params = { :api_key => api_key, :text => query, "boundary.country" => country.upcase, :layers => layers, :size => 1,
+                 "focus.point.lon" => ORIGIN[0], "focus.point.lat" => ORIGIN[1] }
+      feature = fetcher.call("#{GEOCODE_URL}/search?#{params.compact.to_query}").dig("features", 0)
+      feature if feature&.dig("geometry", "coordinates").is_a?(Array)
     end
 
     def api_key
@@ -123,14 +137,14 @@ class DeliveryRouteService
     # [lon, lat] of the address, or nil.
     def geocode(street:, city:, zip:, country:)
       query = { api_key: api_key, address: street, locality: city, postalcode: zip, country: country.upcase, size: 1 }
-      data = fetcher.call("#{BASE_URL}/geocode/search/structured?#{query.compact_blank.to_query}")
+      data = fetcher.call("#{GEOCODE_URL}/search/structured?#{query.compact_blank.to_query}")
       coordinates = data.dig("features", 0, "geometry", "coordinates")
       coordinates if coordinates.is_a?(Array) && coordinates.size == 2
     end
 
     def route_meters(destination)
       query = { api_key: api_key, start: ORIGIN.join(","), end: destination.join(",") }
-      data = fetcher.call("#{BASE_URL}/v2/directions/driving-car?#{query.to_query}")
+      data = fetcher.call("#{ROUTING_URL}/directions/driving-car?#{query.to_query}")
       data.dig("features", 0, "properties", "summary", "distance")
     end
   end

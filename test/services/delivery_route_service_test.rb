@@ -11,10 +11,10 @@ class DeliveryRouteServiceTest < ActiveSupport::TestCase
     assert_equal 50, lookup
 
     geocode_url, route_url = @fake_route_urls
-    assert_includes geocode_url, "/geocode/search/structured?"
+    assert_includes geocode_url, "/pelias/v1/search/structured?"
     assert_includes geocode_url, "locality=Brno"
     assert_includes geocode_url, "country=CZ"
-    assert_includes route_url, "/v2/directions/driving-car?"
+    assert_includes route_url, "/openrouteservice/v2/directions/driving-car?"
     assert_includes route_url, "start=#{CGI.escape('16.12111,48.80958')}"
     assert_includes route_url, "end=#{CGI.escape('16.6,49.2')}"
     assert_includes route_url, "api_key=test-key"
@@ -66,10 +66,29 @@ class DeliveryRouteServiceTest < ActiveSupport::TestCase
     assert_equal({ km: 23, place: "Znojmo", zip: "669 02" }, DeliveryRouteService.estimate(query: " Znojmo ", country: "cz"))
 
     geocode_url = @fake_route_urls.first
-    assert_includes geocode_url, "/geocode/search?"
+    assert_includes geocode_url, "/pelias/v1/search?"
     assert_includes geocode_url, "text=Znojmo"
     assert_includes geocode_url, "boundary.country=CZ"
     assert_includes geocode_url, "layers=locality"
+  end
+
+  test "an address or a PSČ the place search misses is found by a search of any kind" do
+    urls = []
+    fake_route do |url|
+      urls << url
+      if url.include?("/pelias/v1/search?") && url.include?("layers=")
+        { "features" => [] }
+      elsif url.include?("/pelias/")
+        { "features" => [ { "geometry" => { "coordinates" => [16.2, 48.8] }, "properties" => { "locality" => "Hodonice" } } ] }
+      else
+        { "features" => [ { "properties" => { "summary" => { "distance" => 9_600 } } } ] }
+      end
+    end
+
+    result = DeliveryRouteService.estimate(query: "Krhovická 43, Hodonice 671 25", country: "cz")
+    assert_equal({ km: 10, place: "Hodonice", zip: nil }, result)
+    assert_includes urls.first, "text=Krhovick%C3%A1+43%2C+Hodonice+67125"
+    assert_not_includes urls.second, "layers="
   end
 
   test "an estimate is cached per place, whatever the spelling of spaces and case" do
@@ -107,7 +126,7 @@ class DeliveryRouteServiceTest < ActiveSupport::TestCase
     assert_equal({ label: "Hlavní 12, Znojmo, Czechia", street: "Hlavní 12", city: "Znojmo", zip: "669 02", country: "cz" }, found.first)
     assert_equal "Hlavní", found.second[:street]
     url = @fake_route_urls.first
-    assert_includes url, "/geocode/autocomplete?"
+    assert_includes url, "/pelias/v1/autocomplete?"
     assert_includes url, "layers=address%2Cstreet"
     assert_includes url, "boundary.country=CZ"
     assert_includes url, "focus.point.lat=48.80958"

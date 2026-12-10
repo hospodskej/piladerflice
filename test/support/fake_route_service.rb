@@ -1,4 +1,4 @@
-# Stands in for openrouteservice: geocodes any address to a fixed point and
+# Stands in for openrouteservice (api.heigit.org): geocodes any address to a fixed point and
 # answers the route with the given distance. Records the URLs it was asked for.
 module FakeRouteService
   def fake_route(meters: 50_000, coordinates: [16.6, 49.2], place: "Znojmo", &block)
@@ -9,7 +9,7 @@ module FakeRouteService
     Rails.cache.delete_matched(/\Adelivery_(route_km|estimate)/)
     DeliveryRouteService.fetcher = block || lambda { |url|
       @fake_route_urls << url
-      if url.include?("/geocode/")
+      if url.include?("/pelias/")
         properties = { "locality" => place, "postalcode" => "669 02" }
         { "features" => coordinates ? [ { "geometry" => { "coordinates" => coordinates }, "properties" => properties } ] : [] }
       else

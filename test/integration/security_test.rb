@@ -43,7 +43,7 @@ class SecurityTest < ActionDispatch::IntegrationTest
 
     fake_route
     21.times { |i| post delivery_estimate_path, params: { query: "Obec #{i}", country: "cz" } }
-    assert_equal 20, @fake_route_urls.count { |url| url.include?("/geocode/") }
+    assert_equal 20, @fake_route_urls.count { |url| url.include?("/pelias/") }
   end
 
   # --- Authentication ------------------------------------------------------

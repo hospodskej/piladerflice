@@ -81,8 +81,6 @@
       <%= render "carts/page_totals" %>
     </div>
 
-    <%= render "shared/delivery_note" %>
-
     <div class="checkout-nav">
       <%= link_to t("cart.back_to_shopping"), eshop_path, class: "btn-outline-dark", data: { turbo: false } %>
       <%= link_to t("checkout.continue"), checkout_shipping_path, class: "btn-primary" %>

@@ -27,7 +27,7 @@ Delivery to an address costs a price per km (incl. VAT; 40 Kč to start with), c
 Before checkout, "Kam vozíme?" (the delivery note on the e-shop, product pages and cart; `shared/_delivery_note`) asks for a town or PSČ and shows the approximate delivery price straight away. `DeliveryRouteService.estimate` finds the town (places only, in the chosen country) and routes to it; the result is cached for 30 days per place. `DeliveryEstimate` keeps the distance (not the price, so a new price per km applies at once) in the session for the visit. The cart and the cart dropdown add it to the total, the shipping step shows it, and the details step pre-fills the town and PSČ. Checkout still recalculates with the full address, and that price is the one on the order.
 
 - Set the `ORS_API_KEY` environment variable (locally in the git-ignored `.env`; never commit the key). Without it, or if the lookup fails, the checkout falls back to "delivery price calculated individually" and the total contains the goods only.
-- The server must be allowed to reach `api.openrouteservice.org` over HTTPS.
+- The server must be allowed to reach `api.heigit.org` over HTTPS (openrouteservice moved there from `api.openrouteservice.org`, which was shut down in November 2026).
 - The free plan allows 1,000 geocoding and 2,000 route requests a day, which is plenty for one order per lookup.
 
 ### Languages and URLs

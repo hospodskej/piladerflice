@@ -56,6 +56,22 @@ class DeliveryEstimatesControllerTest < ActionDispatch::IntegrationTest
     assert_nil session[:delivery_estimate]
   end
 
+  test "after a failed lookup the box keeps what was typed" do
+    fake_route(coordinates: nil)
+    post delivery_estimate_path, params: { query: "Krhovická 43", country: "cz" }, as: :turbo_stream
+    assert_select "#delivery-estimate input[name=query][value=?]", "Krhovická 43"
+
+    post delivery_estimate_path, params: { query: "Krhovická 43", country: "cz" }, headers: { "HTTP_REFERER" => eshop_url }
+    follow_redirect!
+    assert_select "#delivery-estimate input[name=query][value=?]", "Krhovická 43"
+  end
+
+  test "the cart page has no delivery box of its own" do
+    post cart_items_path, params: { catalog_variant_id: catalog_variants(:tramy_variant).id }
+    get cart_path
+    assert_select "#delivery-estimate", count: 0
+  end
+
   test "an empty box asks for a place" do
     post delivery_estimate_path, params: { query: " " }, as: :turbo_stream
     assert_select ".delivery-estimate-error", text: "Zadejte obec nebo PSČ."

@@ -876,7 +876,7 @@ cs:
 
       <h2>7. Ochrana osobních údajů</h2>
       <p>Prodávající zpracovává osobní údaje kupujícího (jméno, příjmení, adresa, telefon, e-mail, popř. IČ/DIČ při nákupu na firmu) výhradně za účelem vyřízení objednávky, plnění kupní smlouvy a plnění zákonných povinností (např. účetních). Správcem osobních údajů je Štěpán Merta, IČ: 45665451.</p>
-      <p>Osobní údaje nejsou předávány třetím osobám s výjimkou subjektů nezbytných pro doručení zboží (dopravce), poskytovatele služby pro výpočet vzdálenosti doručovací adresy (openrouteservice, HeiGIT gGmbH, Německo) a subjektů vyžadovaných zákonem (např. finanční správa).</p>
+      <p>Osobní údaje nejsou předávány třetím osobám s výjimkou subjektů nezbytných pro doručení zboží (dopravce), poskytovatelů služeb pro výpočet vzdálenosti doručovací adresy (openrouteservice, HeiGIT gGmbH, Německo; u samotného PSČ OpenStreetMap Foundation, Spojené království) a subjektů vyžadovaných zákonem (např. finanční správa).</p>
       <p>Kupující má právo na přístup ke svým osobním údajům, jejich opravu či výmaz, popřípadě omezení zpracování, a právo vznést námitku proti zpracování, jakož i právo podat stížnost u Úřadu pro ochranu osobních údajů.</p>
 
       <h2>8. Mimosoudní řešení sporů</h2>
@@ -985,6 +985,7 @@ cs:
         <li><strong>Poskytovatelé IT služeb</strong> (provoz a správa serveru, e-mailové služby pro odesílání potvrzení objednávek a komunikaci), kteří údaje zpracovávají pro nás jako zpracovatelé a smějí je používat pouze podle našich pokynů.</li>
         <li><strong>Google Ireland Limited</strong> (měření návštěvnosti a mapa, viz body 2.6 a 2.7).</li>
         <li><strong>HeiGIT gGmbH</strong>, Schloss-Wolfsbrunnenweg 33, 69118 Heidelberg, Německo (služba openrouteservice) – při volbě doručení na adresu jí předáváme pouze doručovací adresu (ulice, město, PSČ, země), abychom spočítali vzdálenost od provozovny a orientační cenu dopravy. Jméno ani kontaktní údaje jí nepředáváme.</li>
+        <li><strong>OpenStreetMap Foundation</strong>, St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Spojené království (služba Nominatim) – když zákazník při odhadu ceny dopravy zadá jen PSČ, předáváme jí pouze toto PSČ a zemi, abychom zjistili, kam PSČ patří. Spojené království má rozhodnutí Evropské komise o odpovídající ochraně osobních údajů.</li>
         <li><strong>Dopravce</strong>, je-li doručení zajišťováno třetí stranou; předáváme mu pouze údaje nutné k doručení (jméno, adresa, telefon).</li>
         <li><strong>Orgány veřejné moci</strong> (např. finanční správa), pokud nám to ukládá zákon.</li>
       </ul>

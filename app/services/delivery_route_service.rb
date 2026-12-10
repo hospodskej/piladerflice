@@ -11,6 +11,14 @@ class DeliveryRouteService
   # openrouteservice/v2).
   GEOCODE_URL = "https://api.heigit.org/pelias/v1".freeze
   ROUTING_URL = "https://api.heigit.org/openrouteservice/v2".freeze
+  # openrouteservice has no Czech postcodes ("67125" finds nothing, "671 25"
+  # finds house numbers 671/25 elsewhere), so a postcode on its own is looked
+  # up at OpenStreetMap's Nominatim instead (only the postcode is sent). Its
+  # usage policy asks for an identifying User-Agent and few requests; results
+  # are cached like every estimate.
+  NOMINATIM_URL = "https://nominatim.openstreetmap.org/search".freeze
+  NOMINATIM_USER_AGENT = "PilaDerflice-eshop/1.0 (+https://piladerflice.cz)".freeze
+  POSTCODE_FORMATS = { "cz" => /\A\d{5}\z/, "at" => /\A\d{4}\z/ }.freeze
   ORIGIN = [16.12111, 48.80958].freeze # Pila Derflice, Derflice 66 (lon, lat)
   COUNTRIES = %w[cz at].freeze
   TIMEOUT = 4
@@ -28,6 +36,19 @@ class DeliveryRouteService
     http.read_timeout = TIMEOUT
     response = http.get(uri.request_uri, "Accept" => "application/json, application/geo+json")
     raise "openrouteservice answered #{response.code}" unless response.is_a?(Net::HTTPSuccess)
+
+    JSON.parse(response.body)
+  }
+
+  # Fetches a Nominatim result list; swapped out in tests.
+  class_attribute :postcode_fetcher, default: lambda { |url|
+    uri = URI(url)
+    http = Net::HTTP.new(uri.host, uri.port)
+    http.use_ssl = true
+    http.open_timeout = TIMEOUT
+    http.read_timeout = TIMEOUT
+    response = http.get(uri.request_uri, "Accept" => "application/json", "User-Agent" => NOMINATIM_USER_AGENT)
+    raise "Nominatim answered #{response.code}" unless response.is_a?(Net::HTTPSuccess)
 
     JSON.parse(response.body)
   }
@@ -115,12 +136,26 @@ class DeliveryRouteService
     # as any place or address.
     def geocode_place(query, country)
       query = query.sub(/\b(\d{3})\s(\d{2})\b/, "\\1\\2") # "671 25" -> "67125"
+      return postcode_place(query, country) if POSTCODE_FORMATS[country]&.match?(query)
+
       feature = place_search(query, country, layers: PLACE_LAYERS) || place_search(query, country)
       coordinates = feature&.dig("geometry", "coordinates")
       return nil unless coordinates.is_a?(Array) && coordinates.size == 2
 
       properties = feature["properties"] || {}
       { coordinates: coordinates, name: properties["locality"].presence || properties["name"].presence || query, zip: properties["postalcode"] }
+    end
+
+    # A postcode alone: the centre of its area, named "671 25 (Tasovice)".
+    def postcode_place(postcode, country)
+      params = { postalcode: postcode, countrycodes: country, format: "jsonv2", addressdetails: 1, limit: 1 }
+      result = postcode_fetcher.call("#{NOMINATIM_URL}?#{params.to_query}").first
+      return nil unless result
+
+      address = result["address"] || {}
+      zip = address["postcode"].presence || postcode
+      town = address.values_at("village", "town", "city", "municipality").compact_blank.first
+      { coordinates: [result["lon"].to_f, result["lat"].to_f], name: [zip, ("(#{town})" if town)].compact.join(" "), zip: zip }
     end
 
     def place_search(query, country, layers: nil)

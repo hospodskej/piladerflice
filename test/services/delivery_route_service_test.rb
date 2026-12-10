@@ -149,4 +149,14 @@ class DeliveryRouteServiceTest < ActiveSupport::TestCase
     fake_route { |_url| raise "openrouteservice answered 503" }
     assert_empty DeliveryRouteService.suggest(text: "Brno", country: "cz", kind: "place")
   end
+
+  # api.openrouteservice.org was shut down in November 2026 and every lookup
+  # failed until the shop moved; nothing may call it again. (Whether the live
+  # service answers is checked every morning by .github/workflows/health.yml.)
+  test "uses the current openrouteservice address" do
+    assert DeliveryRouteService::GEOCODE_URL.start_with?("https://api.heigit.org/")
+    assert DeliveryRouteService::ROUTING_URL.start_with?("https://api.heigit.org/")
+    deprecated = Dir[Rails.root.join("{app,config,lib}/**/*.{rb,erb,yml,js}")].select { |file| File.read(file).include?("api.openrouteservice.org") }
+    assert_empty deprecated
+  end
 end

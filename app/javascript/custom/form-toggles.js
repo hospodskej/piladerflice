@@ -209,6 +209,9 @@ function createCustomDropdown(select) {
         document.querySelectorAll('.custom-select-menu').forEach(m => {
             if (m !== menu) m.classList.remove('open');
         });
+        document.querySelectorAll('.custom-select-display').forEach(d => {
+            if (d !== display) d.classList.remove('open');
+        });
         menu.classList.toggle('open');
         display.classList.toggle('open');
     };
@@ -219,6 +222,5 @@ document.addEventListener('click', () => {
     document.querySelectorAll('.custom-select-display').forEach(d => d.classList.remove('open'));
 });
 
-document.addEventListener("DOMContentLoaded", initFormLogic);
+// turbo:load also fires on the first page load.
 document.addEventListener("turbo:load", initFormLogic);
-document.addEventListener("turbolinks:load", initFormLogic);

@@ -21,7 +21,9 @@ function hideBanner() {
   if (banner) banner.hidden = true;
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+// turbo:load fires on the first load and after every Turbo visit, which
+// renders the banner hidden again.
+document.addEventListener("turbo:load", () => {
   if (!getConsentCookie()) showBanner();
 });
 

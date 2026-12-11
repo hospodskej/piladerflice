@@ -62,12 +62,6 @@ class CatalogVariant < ApplicationRecord
     customer_price / units
   end
 
-  def dimension_filter_key
-    return nil unless width_mm.present? && height_mm.present?
-
-    "#{width_mm}x#{height_mm}"
-  end
-
   def grade_filter_key
     grade.presence && grade.parameterize
   end

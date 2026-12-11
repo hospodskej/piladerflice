@@ -26,7 +26,6 @@ class AvatarSanitizer
     def byte_at(offset) = bytes_at(offset, 1).getbyte(0)
     def u16be(offset) = bytes_at(offset, 2).unpack1("n")
     def u32be(offset) = bytes_at(offset, 4).unpack1("N")
-    def u16le(offset) = bytes_at(offset, 2).unpack1("v")
     def u32le(offset) = bytes_at(offset, 4).unpack1("V")
 
     # Refuses an empty image or one too big to decode safely.

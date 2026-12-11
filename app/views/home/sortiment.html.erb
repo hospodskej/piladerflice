@@ -8,7 +8,7 @@
         <%= link_to localized_path(kat.link), class: "sortiment-card" do %>
 
           <div class="sortiment-card-img">
-            <%= image_tag kat.image, alt: kat.title_i18n, loading: (index < 5 ? "eager" : "lazy") %>
+            <%= image_tag site_image(kat.image), alt: kat.title_i18n, loading: (index < 5 ? "eager" : "lazy") %>
           </div>
           <div class="sortiment-card-text">
             <h3><%= kat.title_i18n %></h3>

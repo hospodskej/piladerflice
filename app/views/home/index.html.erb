@@ -95,7 +95,7 @@
         <% categories.each do |category| %>
           <div class="top-categories-item">
             <%= link_to category[:url], class: "top-categories-image-link" do %>
-              <%= image_tag "top-kategorie/#{category[:img]}", alt: category[:name], class: "top-categories-image" %>
+              <%= image_tag site_image("top-kategorie/#{category[:img]}"), alt: category[:name], class: "top-categories-image" %>
             <% end %>
             <%= link_to category[:name], category[:url], class: "top-categories-button" %>
           </div>
@@ -146,7 +146,7 @@
       <div class="akcni-nabidka-decoration">
         <div class="product-image-wrapper">
           <div class="akcni-badge"><%= t("home.index.akcni_badge") %></div>
-          <%= image_tag "akcni-nabidka.webp", alt: t("home.index.akcni_image_alt"), class: "akcni-nabidka-image" %>
+          <%= image_tag site_image("akcni-nabidka.webp"), alt: t("home.index.akcni_image_alt"), class: "akcni-nabidka-image" %>
         </div>
       </div>
     </div>
@@ -213,7 +213,7 @@
 
     <div class="dorucujeme-map">
       <div class="dorucujeme-map-inner">
-        <%= image_tag "mapa-doruceni.webp", alt: t("home.index.dorucujeme_map_alt") %>
+        <%= image_tag site_image("mapa-doruceni.webp"), alt: t("home.index.dorucujeme_map_alt") %>
         <div class="dorucujeme-pin" tabindex="0" aria-label="<%= t('home.index.dorucujeme_pin_label') %>: <%= t('home.index.dorucujeme_pin_address') %>">
           <span class="dorucujeme-pin-tooltip">
             <strong><%= t("home.index.dorucujeme_pin_label") %></strong>
@@ -225,9 +225,9 @@
   </section>
   <section class="co-je-noveho-section">
     <div class="co-je-noveho-gallery">
-      <%= image_tag "co-je-noveho-pic1.webp", alt: t("home.index.co_je_noveho_pic1_alt"), class: "co-je-noveho-img co-je-noveho-img-main" %>
-      <%= image_tag "co-je-noveho-pic2.webp", alt: t("home.index.co_je_noveho_pic2_alt"), class: "co-je-noveho-img" %>
-      <%= image_tag "co-je-noveho-pic3.webp", alt: t("home.index.co_je_noveho_pic3_alt"), class: "co-je-noveho-img" %>
+      <%= image_tag site_image("co-je-noveho-pic1.webp"), alt: t("home.index.co_je_noveho_pic1_alt"), class: "co-je-noveho-img co-je-noveho-img-main" %>
+      <%= image_tag site_image("co-je-noveho-pic2.webp"), alt: t("home.index.co_je_noveho_pic2_alt"), class: "co-je-noveho-img" %>
+      <%= image_tag site_image("co-je-noveho-pic3.webp"), alt: t("home.index.co_je_noveho_pic3_alt"), class: "co-je-noveho-img" %>
     </div>
 
     <div class="co-je-noveho-text">
@@ -318,7 +318,7 @@
     <div class="o-sobe-card">
       <div class="o-sobe-image-wrapper">
         <%# TODO: A real photo of Štěpán Merta / the team for "O nás", instead of this one. %>
-        <%= image_tag "o-sobe/nakladak.webp", alt: t("home.index.o_sobe_image_alt"), class: "o-sobe-image" %>
+        <%= image_tag site_image("o-sobe/nakladak.webp"), alt: t("home.index.o_sobe_image_alt"), class: "o-sobe-image" %>
       </div>
 
       <div class="o-sobe-text">

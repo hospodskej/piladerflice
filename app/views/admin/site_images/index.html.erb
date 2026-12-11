@@ -1,0 +1,37 @@
+<h1 class="admin-page-title">Obrázky na webu</h1>
+<p class="admin-form-hint">
+  Fotky, které jsou pevně na stránkách webu. Nahráním nové fotky ji na webu hned vyměníte; „Vrátit původní“ ukáže zase tu původní.
+  Fotky produktů v e-shopu, doporučení a karuselu „Doprava a vozový park“ se mění u nich (Katalog a ceny, Doporučujeme, Doprava a vozový park).
+</p>
+
+<% SiteImage::GROUPS.each do |group, labels| %>
+  <h2 class="admin-section-title"><%= group %></h2>
+  <div class="admin-site-images">
+    <% labels.each do |key, label| %>
+      <% replacement = @replacements[key] %>
+      <% replaced = replacement&.image&.attached? %>
+      <div class="admin-site-image" id="img-<%= key.parameterize %>">
+        <div class="admin-site-image-preview">
+          <% if replaced %>
+            <%= image_tag_if_attached replacement.image, alt: label %>
+          <% else %>
+            <%= image_tag key, alt: label %>
+          <% end %>
+        </div>
+        <div class="admin-site-image-body">
+          <strong><%= label %></strong>
+          <span class="admin-form-hint"><%= replaced ? "Vlastní fotka" : "Původní fotka" %></span>
+          <%= form_with url: admin_site_image_path(key: key), method: :patch, multipart: true, class: "admin-site-image-form" do |f| %>
+            <%= f.file_field "site_image[image]", accept: "image/*", required: true, id: "site-image-#{key.parameterize}",
+                  data: { controller: "image-shrink", action: "change->image-shrink#shrink" } %>
+            <%= f.submit "Nahrát", class: "btn-primary" %>
+          <% end %>
+          <% if replaced %>
+            <%= button_to "Vrátit původní", admin_site_image_path(key: key), method: :delete, class: "admin-danger-btn",
+                  data: { turbo_confirm: "Vrátit původní fotku „#{label}“?" } %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

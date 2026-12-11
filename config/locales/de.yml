@@ -748,6 +748,18 @@ de:
         password: "Passwort"
         password_confirmation: "Passwort-Bestätigung"
 
+  inquiry_mailer:
+    subject: "Bestätigung Ihrer Anfrage Nr. %{id} – Pila Derflice"
+    greeting: "Guten Tag %{name},"
+    thank_you: "vielen Dank für Ihre Anfrage. Wir haben sie erhalten und melden uns so bald wie möglich mit Preis und Termin."
+    inquiry_number: "Anfragenummer"
+    items_title: "Ihre Anfrage"
+    categories:
+      palivove: "Brennholz"
+      stavebni: "Bauschnittholz"
+    notes_title: "Ihre Anmerkung"
+    nothing_to_pay: "Bitte noch nichts bezahlen – zuerst schicken wir Ihnen ein Angebot."
+
   order_mailer:
     greeting: "Guten Tag %{name},"
     thank_you: "vielen Dank für Ihre Bestellung. Hier ist eine Zusammenfassung:"

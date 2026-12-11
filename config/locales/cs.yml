@@ -806,6 +806,18 @@ cs:
         password: "Heslo"
         password_confirmation: "Heslo znovu"
 
+  inquiry_mailer:
+    subject: "Potvrzení poptávky č. %{id} – Pila Derflice"
+    greeting: "Dobrý den, %{name},"
+    thank_you: "děkujeme za Vaši poptávku. Přijali jsme ji a co nejdříve se Vám ozveme s cenou a termínem."
+    inquiry_number: "Číslo poptávky"
+    items_title: "Poptáváte"
+    categories:
+      palivove: "Palivové dřevo"
+      stavebni: "Stavební řezivo"
+    notes_title: "Vaše poznámka"
+    nothing_to_pay: "Zatím nic neplaťte – nejdřív Vám pošleme nabídku."
+
   order_mailer:
     greeting: "Dobrý den, %{name},"
     thank_you: "děkujeme za Vaši objednávku. Zde je její shrnutí:"

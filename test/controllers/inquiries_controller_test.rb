@@ -14,7 +14,7 @@ class InquiriesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "create saves an inquiry and emails a notification" do
-    assert_emails 1 do
+    assert_emails 2 do
       assert_difference -> { Inquiry.count }, 1 do
         post inquiries_path, params: valid_params
       end
@@ -41,7 +41,7 @@ class InquiriesControllerTest < ActionDispatch::IntegrationTest
   test "one inquiry can ask for firewood and lumber together" do
     params = valid_params.deep_merge(items: { stavebni: stavebni_items })
 
-    assert_emails 1 do
+    assert_emails 2 do
       post inquiries_path, params: params
     end
 
@@ -51,7 +51,7 @@ class InquiriesControllerTest < ActionDispatch::IntegrationTest
     assert_equal "Dub", inquiry.items_by_category["palivove"].first["druh"]
     assert_equal "Trám", inquiry.items_by_category["stavebni"].first["polozka"]
 
-    mail = ActionMailer::Base.deliveries.last.text_part.body.to_s
+    mail = ActionMailer::Base.deliveries.find { |sent| sent.subject.start_with?("Nová poptávka") }.text_part.body.to_s
     assert_includes mail, "POŽADOVANÉ POLOŽKY – PALIVOVÉ DŘEVO"
     assert_includes mail, "POŽADOVANÉ POLOŽKY – STAVEBNÍ ŘEZIVO"
     assert_includes mail, "Trám | 6 m | 33 cm | 33 cm | 25"
@@ -90,5 +90,37 @@ class InquiriesControllerTest < ActionDispatch::IntegrationTest
     assert_select "fieldset[data-category=palivove] select[name='items[palivove][druh][]']"
     assert_select "fieldset[data-category=stavebni][disabled] input[name='items[stavebni][mnozstvi][]']"
     assert_select "input[name=kalkulace_category]", count: 0
+  end
+
+  test "the customer gets a confirmation with what they asked for" do
+    post inquiries_path, params: valid_params
+
+    mail = ActionMailer::Base.deliveries.find { |sent| sent.to == [ "jana@example.com" ] }
+    assert_equal "Potvrzení poptávky č. #{Inquiry.last.id} – Pila Derflice", mail.subject
+    html = mail.html_part.body.to_s
+    assert_includes html, "Dobrý den, Jana,"
+    assert_includes html, "Poptáváte – Palivové dřevo"
+    assert_includes html, "Dub"
+    assert_includes html, "Prosím zavolat předem"
+  end
+
+  test "an inquiry from the Austrian site is confirmed in German" do
+    post inquiries_path(locale: "at"), params: valid_params
+
+    mail = ActionMailer::Base.deliveries.find { |sent| sent.to == [ "jana@example.com" ] }
+    assert_equal "Bestätigung Ihrer Anfrage Nr. #{Inquiry.last.id} – Pila Derflice", mail.subject
+    assert_includes mail.html_part.body.to_s, "Ihre Anfrage – Brennholz"
+    assert_includes mail.text_part.body.to_s, "Holzart: Dub"
+  end
+
+  test "the inquiry is saved even when the confirmation can't be sent" do
+    # Mailer actions are reached through method_missing; a singleton method takes over until removed.
+    InquiryMailer.define_singleton_method(:customer_confirmation) { |*| raise Net::SMTPFatalError, "nope" }
+    assert_difference -> { Inquiry.count }, 1 do
+      post inquiries_path, params: valid_params
+    end
+    assert_redirected_to kontakt_path(anchor: "kalkulace")
+  ensure
+    InquiryMailer.singleton_class.remove_method(:customer_confirmation) if InquiryMailer.singleton_class.method_defined?(:customer_confirmation, false)
   end
 end

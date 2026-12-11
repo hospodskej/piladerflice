@@ -57,10 +57,22 @@ end
   "/de/fotogalerie" => "/at/sortiment",
   "/de/kontakt" => "/at/kontakt",
   "/de/warenkorb" => "/at/kosik",
-  "/de/zur-kasse" => "/at/kosik"
+  "/de/zur-kasse" => "/at/kosik",
+  "/uber-uns" => "/at",
+  "/de/uber-uns" => "/at",
+  "/o-nas" => "/"
 }.each do |old_path, new_path|
   get old_path, to: redirect(new_path)
 end
+
+# WordPress's own machinery (its JSON API, uploads, login) is gone for good:
+# "410 Gone" tells search engines to drop those addresses rather than retry.
+gone = ->(_env) { [410, { "content-type" => "text/plain" }, ["Gone"]] }
+%w[/wp-json /de/wp-json /wp-content /wp-includes /wp-admin].each do |prefix|
+  match prefix, to: gone, via: :all
+  match "#{prefix}/*rest", to: gone, via: :all, format: false
+end
+%w[/wp-login.php /xmlrpc.php].each { |path| match path, to: gone, via: :all }
 
 # Anything else the old site had under these goes to the closest listing.
 get "/produkt/*rest", to: redirect("/eshop"), format: false

@@ -49,6 +49,19 @@ class LegacyRedirectsTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "the old German about page goes to the German site" do
+    get "/uber-uns/"
+    assert_redirected_to "/at"
+  end
+
+  test "WordPress addresses answer 410 Gone so search engines drop them" do
+    ["/wp-json/wpgb/v2/filter/?action=action&lang=cs", "/de/wp-json/wpgb/v2/filter/?action=action&lang=de",
+     "/wp-content/uploads/2024/01/x.jpg", "/wp-login.php", "/xmlrpc.php"].each do |path|
+      get path
+      assert_response :gone, path
+    end
+  end
+
   private
 
   # The www redirect is only drawn when APP_HOST is set, as in production.

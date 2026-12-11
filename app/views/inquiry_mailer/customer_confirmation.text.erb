@@ -1,0 +1,24 @@
+<%= t("inquiry_mailer.greeting", name: @inquiry.first_name) %>
+
+<%= t("inquiry_mailer.thank_you") %>
+
+<%= t("inquiry_mailer.inquiry_number") %>: #<%= @inquiry.id %>
+
+<% @inquiry.items_by_category.each do |category, rows| %>
+<%= t("inquiry_mailer.items_title").upcase %> – <%= t("inquiry_mailer.categories.#{category}", default: category).upcase %>
+<% rows.each do |item| %>
+- <%= InquiryFormOption::ROW_FIELDS.fetch(category).map { |field| "#{t("kontakt.grid_#{field}")}: #{item[field].presence || '–'}" }.join(", ") %>
+<% end %>
+
+<% end %>
+<% if @inquiry.notes.present? %>
+<%= t("inquiry_mailer.notes_title").upcase %>
+<%= @inquiry.notes %>
+
+<% end %>
+<%= t("inquiry_mailer.nothing_to_pay") %>
+
+<%= t("order_mailer.questions_text") %>
+
+<%= t("order_mailer.sign_off") %>
+<%= t("order_mailer.signature") %>

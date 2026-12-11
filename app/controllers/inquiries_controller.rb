@@ -52,5 +52,13 @@ class InquiriesController < ApplicationController
     I18n.with_locale(:cs) { InquiryMailer.new_inquiry(inquiry).deliver_now }
   rescue StandardError => e
     Rails.logger.error("[InquiryMailer] failed to send notification for inquiry ##{inquiry.id}: #{e.class}: #{e.message}")
+  ensure
+    deliver_inquiry_confirmation(inquiry)
+  end
+
+  def deliver_inquiry_confirmation(inquiry)
+    InquiryMailer.customer_confirmation(inquiry).deliver_now
+  rescue StandardError => e
+    Rails.logger.error("[InquiryMailer] failed to send confirmation for inquiry ##{inquiry.id}: #{e.class}: #{e.message}")
   end
 end

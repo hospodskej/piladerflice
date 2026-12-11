@@ -1,7 +1,7 @@
 require "test_helper"
 
 class Admin::SiteImagesControllerTest < ActionDispatch::IntegrationTest
-  KEY = "top-kategorie/top-vyrobni-zbytky.webp".freeze
+  KEY = "sortiment/vyrobni-zbytky.webp".freeze
 
   setup do
     post session_path, params: { email_address: "admin@piladerflice.cz", password: "correct-horse-battery" }
@@ -11,7 +11,7 @@ class Admin::SiteImagesControllerTest < ActionDispatch::IntegrationTest
     get admin_site_images_path
     assert_response :success
     assert_select ".admin-site-image", count: SiteImage::KEYS.size
-    assert_select "#img-#{KEY.parameterize} strong", "Top kategorie – Výrobní zbytky"
+    assert_select "#img-#{KEY.parameterize} strong", "Výrobní zbytky (i dlaždice na hlavní stránce)"
   end
 
   test "an uploaded picture replaces the built-in one on the site, and can be undone" do
@@ -28,7 +28,7 @@ class Admin::SiteImagesControllerTest < ActionDispatch::IntegrationTest
     assert_not SiteImage.exists?(key: KEY)
     get root_path
     assert_select ".top-categories-image[alt=?]", "Výrobní zbytky" do |images|
-      assert_match "top-vyrobni-zbytky", images.first["src"]
+      assert_match "vyrobni-zbytky", images.first["src"]
     end
   end
 

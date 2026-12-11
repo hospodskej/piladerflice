@@ -12,7 +12,6 @@ class SiteImage < ApplicationRecord
     "Hlavní stránka" => {
       "top-kategorie/top-palivove-drevo.webp" => "Top kategorie – Palivové dřevo",
       "top-kategorie/top-stavebni-drevo.webp" => "Top kategorie – Stavební dřevo",
-      "top-kategorie/top-vyrobni-zbytky.webp" => "Top kategorie – Výrobní zbytky",
       "akcni-nabidka.webp" => "Akční nabídka",
       "mapa-doruceni.webp" => "Mapa doručení",
       "co-je-noveho-pic1.webp" => "Co je nového – velká fotka",
@@ -24,7 +23,7 @@ class SiteImage < ApplicationRecord
       "sortiment/palivove-drevo.webp" => "Palivové dřevo",
       "sortiment/stavebni-rezivo.webp" => "Stavební řezivo",
       "sortiment/truhlarske-rezivo.webp" => "Truhlářské řezivo (i na jeho stránce)",
-      "sortiment/vyrobni-zbytky.webp" => "Výrobní zbytky",
+      "sortiment/vyrobni-zbytky.webp" => "Výrobní zbytky (i dlaždice na hlavní stránce)",
       "sortiment/okrasne-kamenivo.webp" => "Okrasné kamenivo"
     },
     "Sortiment – Palivové dřevo" => {

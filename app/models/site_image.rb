@@ -1,6 +1,6 @@
 # A replacement, uploaded in Admin > Obrázky na webu, for a picture that is
 # built into the pages. The key is the built-in picture's asset path
-# ("top-kategorie/top-vyrobni-zbytky.webp"); the views ask for pictures by that
+# ("sortiment/vyrobni-zbytky.webp"); the views ask for pictures by that
 # path (ApplicationHelper#site_image) and get the upload when there is one.
 class SiteImage < ApplicationRecord
   has_one_attached :image
@@ -10,8 +10,6 @@ class SiteImage < ApplicationRecord
   # A path used in several places (the Truhlářské řezivo photo) changes everywhere.
   GROUPS = {
     "Hlavní stránka" => {
-      "top-kategorie/top-palivove-drevo.webp" => "Top kategorie – Palivové dřevo",
-      "top-kategorie/top-stavebni-drevo.webp" => "Top kategorie – Stavební dřevo",
       "akcni-nabidka.webp" => "Akční nabídka",
       "mapa-doruceni.webp" => "Mapa doručení",
       "co-je-noveho-pic1.webp" => "Co je nového – velká fotka",
@@ -20,8 +18,8 @@ class SiteImage < ApplicationRecord
       "o-sobe/nakladak.webp" => "O nás"
     },
     "Sortiment – dlaždice kategorií" => {
-      "sortiment/palivove-drevo.webp" => "Palivové dřevo",
-      "sortiment/stavebni-rezivo.webp" => "Stavební řezivo",
+      "sortiment/palivove-drevo.webp" => "Palivové dřevo (i dlaždice na hlavní stránce)",
+      "sortiment/stavebni-rezivo.webp" => "Stavební řezivo (i dlaždice na hlavní stránce)",
       "sortiment/truhlarske-rezivo.webp" => "Truhlářské řezivo (i na jeho stránce)",
       "sortiment/vyrobni-zbytky.webp" => "Výrobní zbytky (i dlaždice na hlavní stránce)",
       "sortiment/okrasne-kamenivo.webp" => "Okrasné kamenivo"

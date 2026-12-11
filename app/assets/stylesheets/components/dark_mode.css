@@ -79,10 +79,15 @@ html.dark-mode .theme-toggle-thumb {
    can only preserve or mangle whatever the light-mode color already was. */
 html.dark-mode .page-wrapper,
 html.dark-mode .mobile-sidebar,
-html.dark-mode .sidebar-overlay,
 html.dark-mode .cookie-consent-banner,
 html.dark-mode .sticky-logo-bar {
     filter: invert(1) hue-rotate(180deg);
+}
+
+/* The dimming behind the open mobile menu stays black: inverted, it washed
+   the page out white. */
+html.dark-mode .sidebar-overlay {
+    background-color: rgba(0, 0, 0, 0.6);
 }
 
 html.dark-mode .mobile-sidebar img:not(.logo):not(.sidebar-logo):not(.footer-logo),

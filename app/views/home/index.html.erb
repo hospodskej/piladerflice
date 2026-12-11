@@ -88,14 +88,14 @@
       <% categories = [
         { name: t("home.index.categories.palivove_drevo"), img: "top-palivove-drevo.webp", url: localized_path("/sortiment/palivove-drevo") },
         { name: t("home.index.categories.stavebni_drevo"), img: "top-stavebni-drevo.webp", url: localized_path("/sortiment/stavebni-rezivo") },
-        { name: t("home.index.categories.vyrobni_zbytky"), img: "top-vyrobni-zbytky.webp", url: localized_path("/sortiment/vyrobni-zbytky") },
+        { name: t("home.index.categories.vyrobni_zbytky"), img: "sortiment/vyrobni-zbytky.webp", url: localized_path("/sortiment/vyrobni-zbytky") },
       ] %>
 
       <div class="top-categories-grid">
         <% categories.each do |category| %>
           <div class="top-categories-item">
             <%= link_to category[:url], class: "top-categories-image-link" do %>
-              <%= image_tag site_image("top-kategorie/#{category[:img]}"), alt: category[:name], class: "top-categories-image" %>
+              <%= image_tag site_image(category[:img].include?("/") ? category[:img] : "top-kategorie/#{category[:img]}"), alt: category[:name], class: "top-categories-image" %>
             <% end %>
             <%= link_to category[:name], category[:url], class: "top-categories-button" %>
           </div>

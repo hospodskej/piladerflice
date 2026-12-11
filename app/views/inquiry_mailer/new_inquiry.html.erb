@@ -16,16 +16,19 @@
 <% @inquiry.items_by_category.each do |category, rows| %>
   <% fields = InquiryFormOption::ROW_FIELDS.fetch(category) %>
   <h2 style="font-size:15px; margin:0 0 8px 0; border-bottom:1px solid #eee; padding-bottom:6px;">Požadované položky – <%= InquiryFormOption::CATEGORY_LABELS.fetch(category, category) %></h2>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px; margin-bottom:20px; border-collapse:collapse;">
-    <tr style="border-bottom:1px solid #ddd;">
+  <%# Borders on the cells (mail apps ignore them on rows), room between the
+      columns, and equal column widths so the table fills the mail. %>
+  <% width = "#{(100.0 / fields.size).floor}%" %>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%; font-size:14px; margin-bottom:20px; border-collapse:collapse;">
+    <tr>
       <% fields.each do |field| %>
-        <td style="padding:6px 0; color:#666; font-size:12px;"><%= InquiryFormOption::FIELD_LABELS[field] %></td>
+        <td width="<%= width %>" style="padding:6px 12px 6px 0; color:#666; font-size:12px; border-bottom:1px solid #ddd;"><%= InquiryFormOption::FIELD_LABELS[field] %></td>
       <% end %>
     </tr>
     <% rows.each do |item| %>
-      <tr style="border-bottom:1px solid #f0f0f0;">
+      <tr>
         <% fields.each do |field| %>
-          <td style="padding:8px 0;"><%= item[field] %></td>
+          <td width="<%= width %>" style="padding:8px 12px 8px 0; border-bottom:1px solid #eee;"><%= item[field].presence || "–" %></td>
         <% end %>
       </tr>
     <% end %>

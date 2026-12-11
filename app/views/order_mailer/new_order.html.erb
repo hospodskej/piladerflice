@@ -52,18 +52,18 @@
 
 <h2 style="font-size:15px; margin:0 0 8px 0; border-bottom:1px solid #eee; padding-bottom:6px;">Obsah objednávky</h2>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px; margin-bottom:20px; border-collapse:collapse;">
-  <tr style="border-bottom:1px solid #ddd;">
-    <td style="padding:6px 0; color:#666; font-size:12px;">Položka</td>
-    <td style="padding:6px 0; color:#666; font-size:12px; text-align:center;">Množství</td>
-    <td style="padding:6px 0; color:#666; font-size:12px; text-align:right;">Jedn. cena</td>
-    <td style="padding:6px 0; color:#666; font-size:12px; text-align:right;">Celkem</td>
+  <tr>
+    <td style="padding:6px 10px 6px 0; color:#666; font-size:12px; border-bottom:1px solid #ddd;">Položka</td>
+    <td style="padding:6px 10px 6px 0; color:#666; font-size:12px; border-bottom:1px solid #ddd; text-align:center;">Množství</td>
+    <td style="padding:6px 10px 6px 0; color:#666; font-size:12px; border-bottom:1px solid #ddd; text-align:right;">Jedn. cena</td>
+    <td style="padding:6px 10px 6px 0; color:#666; font-size:12px; border-bottom:1px solid #ddd; text-align:right;">Celkem</td>
   </tr>
   <% @lines.each do |line| %>
-    <tr style="border-bottom:1px solid #f0f0f0;">
-      <td style="padding:8px 0;"><%= line[:description] %></td>
-      <td style="padding:8px 0; text-align:center;"><%= line[:quantity] %></td>
-      <td style="padding:8px 0; text-align:right; white-space:nowrap;"><%= line[:unit_price] %></td>
-      <td style="padding:8px 0; text-align:right; white-space:nowrap;"><%= line[:line_total] %></td>
+    <tr>
+      <td style="padding:8px 10px 8px 0; border-bottom:1px solid #eee;"><%= line[:description] %></td>
+      <td style="padding:8px 10px 8px 0; border-bottom:1px solid #eee; text-align:center;"><%= line[:quantity] %></td>
+      <td style="padding:8px 10px 8px 0; border-bottom:1px solid #eee; text-align:right; white-space:nowrap;"><%= line[:unit_price] %></td>
+      <td style="padding:8px 0 8px 0; border-bottom:1px solid #eee; text-align:right; white-space:nowrap;"><%= line[:line_total] %></td>
     </tr>
   <% end %>
 </table>

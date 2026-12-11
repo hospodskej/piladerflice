@@ -67,7 +67,13 @@
   <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
   <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
-  <%= favicon_link_tag 'icon.svg' %>
+  <%# The site icon: SVG for browsers, PNG and /favicon.ico (48 px multiples,
+      what Google's results show next to the site) and an Apple touch icon. %>
+  <%= favicon_link_tag "icon.svg", type: "image/svg+xml" %>
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
   <%# Includes all stylesheet files in app/assets/stylesheets %>
   <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>

@@ -353,15 +353,8 @@ html.dark-mode .product-type {
 }
 
 /* === Product detail page (habr template + variants) === */
-html.dark-mode .filter-label,
 html.dark-mode .spec-value {
     color: #f2f3f5;
-}
-
-html.dark-mode .filter-btn:not(.active) {
-    background-color: #3e3e42;
-    color: #e8eaed;
-    border-color: #4a4a50;
 }
 
 html.dark-mode .inventory-separator {

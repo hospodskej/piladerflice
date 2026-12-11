@@ -53,12 +53,7 @@ class CatalogProduct < ApplicationRecord
     self.class.where(id: id).pick(Arel.sql(STARTING_PRICE_SQL))
   end
 
-  # The "from" price the customer sees, with VAT.
-  def customer_starting_price_czk
-    vat_rule.customer_price(starting_price_czk)
-  end
-
-  # The same in Kč and € (Money): the variant behind the "from" price - the
+  # The "from" price the customer sees, with VAT, in Kč and € (Money): the variant behind it - the
   # cheapest in stock, or the cheapest of all, per PRM for firewood - or nil
   # without variants.
   def customer_starting_price

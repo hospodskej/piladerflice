@@ -15,54 +15,6 @@
     margin-bottom: 60px;
 }
 
-.inventory-filter {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 25px;
-}
-
-.filter-label {
-    font-weight: 700;
-    font-size: 0.95rem;
-    margin-bottom: 12px;
-    color: #000000;
-}
-
-.filter-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-}
-
-.filter-btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-width: 140px;
-    padding: 0 18px;
-    white-space: nowrap;
-    height: 40px;
-    font-size: 0.95rem;
-    font-weight: 700;
-    text-decoration: none;
-    border-radius: 4px;
-    box-sizing: border-box;
-}
-
-.filter-btn.active {
-    background-color: #3B82F6;
-    color: #FFFFFF;
-    border: 1px solid #3B82F6;
-}
-
-.filter-btn:not(.active) {
-    background-color: #FFFFFF;
-    color: #000000;
-    border: 1px solid #000000;
-}
-
 .inventory-separator {
     border: none;
     border-top: 1px solid #000000;
@@ -276,40 +228,9 @@
     padding-bottom: 0;
 }
 
-.filter-btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-width: 140px;
-    padding: 0 18px;
-    white-space: nowrap;
-    height: 40px;
-    font-size: 0.95rem;
-    font-weight: 700;
-    text-decoration: none;
-    border-radius: 4px;
-    box-sizing: border-box;
-    cursor: pointer;
-    font-family: inherit;
-}
-
 .matrix-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 40px;
-}
-
-.matrix-grid-3 {
-    display: grid;
-    grid-template-columns: 90px repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 40px;
-}
-
-.matrix-grid-2 {
-    display: grid;
-    grid-template-columns: 90px repeat(2, minmax(0, 1fr));
     gap: 16px;
     margin-bottom: 40px;
 }
@@ -365,20 +286,7 @@
         grid-template-columns: 1fr;
     }
 
-    .filter-buttons {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-    }
-
-    .filter-btn {
-        width: auto;
-        padding: 0 18px;
-    }
-
     .matrix-grid,
-    .matrix-grid-2,
-    .matrix-grid-3,
     .matrix-grid-bedny,
     .simple-grid-2,
     .simple-grid-3 {
@@ -394,8 +302,6 @@
     }
 
     .matrix-grid::-webkit-scrollbar,
-    .matrix-grid-2::-webkit-scrollbar,
-    .matrix-grid-3::-webkit-scrollbar,
     .matrix-grid-bedny::-webkit-scrollbar,
     .simple-grid-2::-webkit-scrollbar,
     .simple-grid-3::-webkit-scrollbar {
@@ -403,15 +309,11 @@
     }
 
     .matrix-grid .matrix-cell:not(:has(.inventory-card)),
-    .matrix-grid-2 .matrix-cell:not(:has(.inventory-card)),
-    .matrix-grid-3 .matrix-cell:not(:has(.inventory-card)),
     .matrix-grid-bedny .matrix-cell:not(:has(.inventory-card)) {
         display: none;
     }
 
     .matrix-grid .matrix-cell,
-    .matrix-grid-2 .matrix-cell,
-    .matrix-grid-3 .matrix-cell,
     .matrix-grid-bedny .matrix-cell,
     .simple-grid-2 .inventory-card,
     .simple-grid-3 .inventory-card {

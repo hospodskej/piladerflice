@@ -1,4 +1,12 @@
+// Auto-advance timers of the carousels on the current page. They are stopped
+// before the next page is set up, so a timer never keeps running for a
+// carousel that is gone after a Turbo visit.
+let timers = [];
+
 document.addEventListener("turbo:load", function() {
+    timers.forEach(clearInterval);
+    timers = [];
+
     const carousels = document.querySelectorAll("#zajimatCarousel, .sluzba-carousel-wrapper");
 
     if (carousels.length === 0) return;
@@ -15,7 +23,7 @@ document.addEventListener("turbo:load", function() {
         if (slides.length === 0 || !nextBtn || !prevBtn) return;
 
         let currentIndex = 0;
-        let timer;
+        let timer = null;
         const intervalTime = 15000;
 
         function goToSlide(index) {
@@ -38,7 +46,9 @@ document.addEventListener("turbo:load", function() {
 
         function resetTimer() {
             clearInterval(timer);
+            timers = timers.filter(t => t !== timer);
             timer = setInterval(nextSlide, intervalTime);
+            timers.push(timer);
         }
 
         nextBtn.addEventListener("click", () => {

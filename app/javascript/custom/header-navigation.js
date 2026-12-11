@@ -1,27 +1,16 @@
-const initNavHighlight = () => {
-    if (/^\/(at\/)?kontakt\/?$/.test(window.location.pathname)) {
+// On the Kontakt page the "Ceník" nav item is active while the URL ends in
+// #cenik, "Kontakt" otherwise.
+const updateNavHighlight = () => {
+    const cenikLink = document.getElementById('nav-cenik');
+    const kontaktLink = document.getElementById('nav-kontakt');
+    if (!/^\/(at\/)?kontakt\/?$/.test(window.location.pathname)) return;
 
-        const cenikLink = document.getElementById('nav-cenik');
-        const kontaktLink = document.getElementById('nav-kontakt');
-        const activeClassName = 'active';
-
-        const updateNavHighlight = () => {
-            if (cenikLink) cenikLink.classList.remove(activeClassName);
-            if (kontaktLink) kontaktLink.classList.remove(activeClassName);
-
-            if (window.location.hash === '#cenik') {
-                if (cenikLink) cenikLink.classList.add(activeClassName);
-            } else {
-                if (kontaktLink) kontaktLink.classList.add(activeClassName);
-            }
-        };
-
-        updateNavHighlight();
-
-        window.addEventListener('hashchange', updateNavHighlight);
-    }
+    const onCenik = window.location.hash === '#cenik';
+    cenikLink?.classList.toggle('active', onCenik);
+    kontaktLink?.classList.toggle('active', !onCenik);
 };
 
-document.addEventListener("DOMContentLoaded", initNavHighlight);
-document.addEventListener("turbo:load", initNavHighlight);
-document.addEventListener("turbolinks:load", initNavHighlight);
+// turbo:load also fires on the first page load; the hashchange listener is
+// added once, not on every visit.
+document.addEventListener("turbo:load", updateNavHighlight);
+window.addEventListener("hashchange", updateNavHighlight);

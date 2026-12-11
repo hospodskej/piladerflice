@@ -14,15 +14,15 @@
   <tr>
     <td style="padding:6px 10px 6px 0; color:#666; font-size:12px; border-bottom:1px solid #ddd;"><%= t("order_mailer.item") %></td>
     <td style="padding:6px 10px 6px 0; color:#666; font-size:12px; border-bottom:1px solid #ddd; text-align:center;"><%= t("order_mailer.quantity") %></td>
-    <td style="padding:6px 10px 6px 0; color:#666; font-size:12px; border-bottom:1px solid #ddd; text-align:right;"><%= t("order_mailer.unit_price") %></td>
-    <td style="padding:6px 10px 6px 0; color:#666; font-size:12px; border-bottom:1px solid #ddd; text-align:right;"><%= t("order_mailer.total") %></td>
+    <td style="padding:6px 0 6px 16px; color:#666; font-size:12px; border-bottom:1px solid #ddd; text-align:right;"><%= t("order_mailer.unit_price") %></td>
+    <td style="padding:6px 0 6px 16px; color:#666; font-size:12px; border-bottom:1px solid #ddd; text-align:right;"><%= t("order_mailer.total") %></td>
   </tr>
   <% @lines.each do |line| %>
     <tr>
       <td style="padding:8px 10px 8px 0; border-bottom:1px solid #eee;"><%= line[:description] %></td>
       <td style="padding:8px 10px 8px 0; border-bottom:1px solid #eee; text-align:center;"><%= line[:quantity] %></td>
-      <td style="padding:8px 10px 8px 0; border-bottom:1px solid #eee; text-align:right; white-space:nowrap;"><%= line[:unit_price] %></td>
-      <td style="padding:8px 0 8px 0; border-bottom:1px solid #eee; text-align:right; white-space:nowrap;"><%= line[:line_total] %></td>
+      <td style="padding:8px 0 8px 16px; border-bottom:1px solid #eee; text-align:right; white-space:nowrap;"><%= line[:unit_price] %></td>
+      <td style="padding:8px 0 8px 16px; border-bottom:1px solid #eee; text-align:right; white-space:nowrap;"><%= line[:line_total] %></td>
     </tr>
   <% end %>
 </table>

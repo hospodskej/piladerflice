@@ -621,3 +621,51 @@
 .admin-stock-actions .btn-primary {
     white-space: nowrap;
 }
+
+/* Admin > Obrázky na webu */
+.admin-site-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.admin-site-image {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-site-image-preview {
+    height: 180px;
+    background: #f3f4f6;
+    overflow: hidden;
+}
+
+.admin-site-image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.admin-site-image-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-site-image-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-site-image-form input[type=file] {
+    font-size: 0.85rem;
+    max-width: 100%;
+}

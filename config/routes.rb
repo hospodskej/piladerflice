@@ -54,6 +54,9 @@ Rails.application.routes.draw do
         patch :move_down
       end
     end
+    get "obrazky", to: "site_images#index", as: :site_images
+    patch "obrazky/:key", to: "site_images#update", as: :site_image, constraints: { key: /.+/ }, format: false
+    delete "obrazky/:key", to: "site_images#destroy", constraints: { key: /.+/ }, format: false
     resources :faq_categories, except: [:show], path: "caste-dotazy" do
       member do
         patch :move_up

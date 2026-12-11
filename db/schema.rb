@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_120000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -286,6 +286,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_090000) do
     t.datetime "updated_at", null: false
     t.string "value", null: false
     t.index ["key"], name: "index_settings_on_key", unique: true
+  end
+
+  create_table "site_images", force: :cascade do |t|
+    t.string "key", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["key"], name: "index_site_images_on_key", unique: true
   end
 
   create_table "users", force: :cascade do |t|

@@ -46,6 +46,13 @@ module ApplicationHelper
                 class: [css_class, ("is-out-of-stock" unless in_stock)])
   end
 
+  # A picture built into the pages, or its replacement uploaded in Admin >
+  # Obrázky na webu (SiteImage): pass the result to image_tag.
+  def site_image(path)
+    replacement = SiteImage.replacements[path.to_s]
+    replacement ? rails_storage_proxy_path(replacement.image.blob, locale: nil) : path
+  end
+
   def image_tag_with_fallback(attachment, fallback, **options)
     tag = image_tag_if_attached(attachment, **options)
     return tag if tag

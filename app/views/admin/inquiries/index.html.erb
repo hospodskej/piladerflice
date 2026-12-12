@@ -11,6 +11,7 @@
         <th>Kategorie</th>
         <th>Položek</th>
         <th>Datum</th>
+        <th></th>
       </tr>
     </thead>
     <tbody>
@@ -23,6 +24,7 @@
           <td><%= inquiry.category_labels %></td>
           <td><%= inquiry.item_count %></td>
           <td><%= inquiry.created_at.strftime("%d.%m.%Y %H:%M") %></td>
+          <td><%= button_to "Smazat", admin_inquiry_path(inquiry), method: :delete, class: "admin-danger-btn", form: { data: { turbo_confirm: "Opravdu smazat poptávku ##{inquiry.id} (#{inquiry.full_name})?" } } %></td>
         </tr>
       <% end %>
     </tbody>

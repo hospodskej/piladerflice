@@ -24,4 +24,13 @@ class Admin::InquiriesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h1", "Poptávka ##{@inquiry.id}"
   end
+
+  test "an inquiry can be deleted" do
+    assert_difference -> { Inquiry.count }, -1 do
+      delete admin_inquiry_path(@inquiry)
+    end
+    assert_redirected_to admin_inquiries_path
+    follow_redirect!
+    assert_select "td", { text: "Lukáš Novák", count: 0 }
+  end
 end

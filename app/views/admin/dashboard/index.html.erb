@@ -13,7 +13,7 @@
   <% end %>
 </div>
 
-<div class="admin-dashboard-cards">
+<div class="admin-dashboard-cards admin-dashboard-cards-offset">
   <% [[:total, "poptávek celkem"], [:this_month, "poptávky tento měsíc"], [:last_month, "poptávky minulý měsíc"]].each do |key, label| %>
     <%= link_to admin_inquiries_path, class: "admin-dashboard-card" do %>
       <span class="admin-dashboard-card-number"><%= @inquiry_counts[key] %></span>

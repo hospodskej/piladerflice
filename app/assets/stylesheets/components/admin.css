@@ -158,11 +158,28 @@
     border: 1px solid #E88;
 }
 
+/* Equal cards in four columns; the inquiry row starts in the second column,
+   so its cards sit right under the matching order cards. */
 .admin-dashboard-cards {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
+    margin-bottom: 16px;
+    max-width: 960px;
+}
+
+.admin-dashboard-cards-offset > :first-child {
+    grid-column-start: 2;
+}
+
+@media (max-width: 800px) {
+    .admin-dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-dashboard-cards-offset > :first-child {
+        grid-column-start: auto;
+    }
 }
 
 .admin-dashboard-card {
@@ -172,7 +189,6 @@
     text-decoration: none;
     color: #1a1a1a;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    min-width: 160px;
 }
 
 .admin-dashboard-card-number {

@@ -1,11 +1,23 @@
 module Admin
   class DashboardController < BaseController
     def index
-      @recent_orders = Order.order(created_at: :desc).limit(5)
       @catalog_product_count = CatalogProduct.count
-      @order_count = Order.count
-      @orders_this_month = Order.where(created_at: Time.current.beginning_of_month..).count
-      @orders_last_month = Order.where(created_at: 1.month.ago.beginning_of_month..1.month.ago.end_of_month).count
+      @recent_orders = Order.order(created_at: :desc).limit(5)
+      @order_counts = counts(Order)
+      @recent_inquiries = Inquiry.order(created_at: :desc).limit(5)
+      @inquiry_counts = counts(Inquiry)
+    end
+
+    private
+
+    # Total, this month and last month.
+    def counts(model)
+      last_month = 1.month.ago
+      {
+        total: model.count,
+        this_month: model.where(created_at: Time.current.beginning_of_month..).count,
+        last_month: model.where(created_at: last_month.beginning_of_month..last_month.end_of_month).count
+      }
     end
   end
 end

@@ -5,17 +5,20 @@
     <span class="admin-dashboard-card-number"><%= @catalog_product_count %></span>
     <span class="admin-dashboard-card-label">produktů v katalogu</span>
   <% end %>
-  <%= link_to admin_orders_path, class: "admin-dashboard-card" do %>
-    <span class="admin-dashboard-card-number"><%= @order_count %></span>
-    <span class="admin-dashboard-card-label">objednávek celkem</span>
+  <% [[:total, "objednávek celkem"], [:this_month, "objednávky tento měsíc"], [:last_month, "objednávky minulý měsíc"]].each do |key, label| %>
+    <%= link_to admin_orders_path, class: "admin-dashboard-card" do %>
+      <span class="admin-dashboard-card-number"><%= @order_counts[key] %></span>
+      <span class="admin-dashboard-card-label"><%= label %></span>
+    <% end %>
   <% end %>
-  <%= link_to admin_orders_path, class: "admin-dashboard-card" do %>
-    <span class="admin-dashboard-card-number"><%= @orders_this_month %></span>
-    <span class="admin-dashboard-card-label">objednávky tento měsíc</span>
-  <% end %>
-  <%= link_to admin_orders_path, class: "admin-dashboard-card" do %>
-    <span class="admin-dashboard-card-number"><%= @orders_last_month %></span>
-    <span class="admin-dashboard-card-label">objednávky minulý měsíc</span>
+</div>
+
+<div class="admin-dashboard-cards">
+  <% [[:total, "poptávek celkem"], [:this_month, "poptávky tento měsíc"], [:last_month, "poptávky minulý měsíc"]].each do |key, label| %>
+    <%= link_to admin_inquiries_path, class: "admin-dashboard-card" do %>
+      <span class="admin-dashboard-card-number"><%= @inquiry_counts[key] %></span>
+      <span class="admin-dashboard-card-label"><%= label %></span>
+    <% end %>
   <% end %>
 </div>
 
@@ -45,4 +48,32 @@
   <%= link_to "Zobrazit všechny objednávky →", admin_orders_path, class: "admin-text-link" %>
 <% else %>
   <p>Zatím žádné objednávky.</p>
+<% end %>
+
+<h2 class="admin-section-title">Poslední poptávky</h2>
+
+<% if @recent_inquiries.any? %>
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Č.</th>
+        <th>Zákazník</th>
+        <th>Kategorie</th>
+        <th>Datum</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @recent_inquiries.each do |inquiry| %>
+        <tr>
+          <td><%= link_to "##{inquiry.id}", admin_inquiry_path(inquiry) %></td>
+          <td><%= inquiry.full_name %></td>
+          <td><%= inquiry.category_labels %></td>
+          <td><%= inquiry.created_at.strftime("%d.%m.%Y %H:%M") %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <%= link_to "Zobrazit všechny poptávky →", admin_inquiries_path, class: "admin-text-link" %>
+<% else %>
+  <p>Zatím žádné poptávky.</p>
 <% end %>

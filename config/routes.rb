@@ -36,7 +36,7 @@ Rails.application.routes.draw do
   namespace :admin do
     root to: "dashboard#index"
     resources :orders, only: [:index, :show, :destroy]
-    resources :inquiries, only: [:index, :show]
+    resources :inquiries, only: [:index, :show, :destroy]
     resources :catalog_products, except: [:show] do
       patch :stock, on: :member
       resources :catalog_variants, only: [:new, :create, :edit, :update, :destroy]

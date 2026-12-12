@@ -24,4 +24,20 @@ class Admin::DashboardControllerTest < ActionDispatch::IntegrationTest
     assert_equal 1, Order.where(created_at: Time.current.beginning_of_month..).count
     assert_equal 2, Order.where(created_at: 1.month.ago.beginning_of_month..1.month.ago.end_of_month).count
   end
+
+  test "shows inquiry counts and the latest inquiries" do
+    items = { "palivove" => [{ "druh" => "Dub", "mnozstvi" => "5" }] }.to_json
+    contact = { email: "iva@example.com", phone: "777123456", items_snapshot: items }
+    Inquiry.create!(contact.merge(first_name: "Iva", last_name: "Valová"))
+    Inquiry.create!(contact.merge(first_name: "Petr", last_name: "Starý", created_at: 1.month.ago.beginning_of_month + 1.day))
+    Inquiry.create!(contact.merge(first_name: "Jan", last_name: "Dávný", created_at: 1.year.ago))
+
+    get admin_root_path
+
+    { "poptávek celkem" => 3, "poptávky tento měsíc" => 1, "poptávky minulý měsíc" => 1 }.each do |label, count|
+      assert_select ".admin-dashboard-card", text: /#{count}\s+#{label}/
+    end
+    assert_select "td", "Iva Valová"
+    assert_select "a[href=?]", admin_inquiries_path, text: "Zobrazit všechny poptávky →"
+  end
 end

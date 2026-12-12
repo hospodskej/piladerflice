@@ -13,6 +13,11 @@ class Inquiry < ApplicationRecord
     InquiryFormOption::CATEGORIES.filter_map { |category| [category, data[category]] if data[category].present? }.to_h
   end
 
+  # How many rows were asked for, over all categories.
+  def item_count
+    items_by_category.values.sum(&:size)
+  end
+
   def categories
     items_by_category.keys
   end

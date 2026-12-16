@@ -65,6 +65,10 @@ class SiteImage < ApplicationRecord
       "sluzby/kulatina1.webp" => "Pořez / kulatina 1",
       "sluzby/kulatina2.webp" => "Pořez / kulatina 2"
     },
+    "E-shop – karty variant" => {
+      "eshop/container.webp" => "Kontejner (karty kontejnerů bez vlastní fotky)",
+      "eshop/bedna.webp" => "Bedna (karty beden bez vlastní fotky)"
+    },
     "Kontakt a objednávání" => {
       "kontakt/kontakt.webp" => "Fotka na Kontaktu",
       "jak-objednat/drevo.webp" => "Jak objednat – online",

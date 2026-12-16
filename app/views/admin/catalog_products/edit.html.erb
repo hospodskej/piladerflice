@@ -32,11 +32,8 @@
       <% @catalog_product.catalog_variants.each do |variant| %>
         <tr>
           <td>
-            <% if (thumb = image_tag_if_attached(variant.image, class: "admin-table-thumb")) %>
-              <%= thumb %>
-            <% else %>
-              <span style="color:#999; font-size:0.8rem;">produkt</span>
-            <% end %>
+            <%= image_tag_with_fallback variant.image, variant.default_image, class: "admin-table-thumb", alt: "" %>
+            <% unless variant.image.attached? %><span class="admin-thumb-note">výchozí</span><% end %>
           </td>
           <td>
             <% if @catalog_product.template == "lumber" %>
@@ -67,4 +64,38 @@
   </table>
 <% else %>
   <div class="admin-empty-state">Tento produkt zatím nemá žádné varianty - bez alespoň jedné varianty se nedá koupit.</div>
+<% end %>
+
+<% groups = @catalog_product.catalog_variants.group_by(&:variant_group) %>
+<% if groups.any? %>
+  <h2 class="admin-section-title" id="variant-images">Fotky karet variant</h2>
+  <p class="admin-form-hint">
+    Fotka na kartách variant v e-shopu. Varianta bez vlastní fotky ukazuje výchozí
+    <%= @catalog_product.template == "lumber" ? "fotku produktu (nahoře)" : "fotku kontejneru nebo bedny, společnou pro všechny dřeviny (mění se v Obrázky na webu)" %>.
+    Tady nastavíte jednu fotku všem variantám skupiny naráz; jednotlivou variantu změníte v jejím „Upravit“.
+  </p>
+  <div class="admin-site-images">
+    <% groups.each do |group, variants| %>
+      <% own = variants.count { |variant| variant.image.attached? } %>
+      <div class="admin-site-image">
+        <div class="admin-site-image-preview">
+          <%= image_tag_with_fallback variants.first.image, variants.first.default_image, alt: "" %>
+        </div>
+        <div class="admin-site-image-body">
+          <strong><%= { "kontejner" => "Kontejnery", "bedny" => "Bedny" }.fetch(group, "Všechny varianty") %> (<%= variants.size %>)</strong>
+          <span class="admin-form-hint"><%= own.zero? ? "Výchozí fotka" : "Vlastní fotku má #{own} z #{variants.size}" %></span>
+          <%= form_with url: variant_images_admin_catalog_product_path(@catalog_product), method: :patch, multipart: true, class: "admin-site-image-form" do |f| %>
+            <%= hidden_field_tag :group, group %>
+            <%= file_field_tag :image, accept: "image/*", required: true, id: "variant-images-#{group || "all"}",
+                  data: { controller: "image-shrink", action: "change->image-shrink#shrink" } %>
+            <%= f.submit "Nahrát pro všechny", class: "btn-primary" %>
+          <% end %>
+          <% if own.positive? %>
+            <%= button_to "Vrátit výchozí fotku", variant_images_admin_catalog_product_path(@catalog_product, group: group), method: :delete, class: "admin-danger-btn",
+                  data: { turbo_confirm: "Odebrat vlastní fotky #{own} variant? Ukáže se výchozí fotka." } %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
 <% end %>

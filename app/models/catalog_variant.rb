@@ -31,6 +31,19 @@ class CatalogVariant < ApplicationRecord
   # Firewood: neatly stacked ("rovnané/skládané") rather than loose
   # ("sypané"). Crates are always stacked; in a container it depends on the
   # wood (50 cm and 1 m are stacked, 25 and 33 cm are poured in loose).
+  # The picture of a variant without its own photo, as the e-shop shows it:
+  # the shared container or crate photo (an asset path, replaceable in
+  # Obrázky na webu), or for lumber the product's photo.
+  # "Odebrat vlastní fotku" in the admin (Admin::CatalogVariantsController).
+  attr_accessor :remove_image
+
+  def default_image
+    case catalog_product.template
+    when "lumber" then catalog_product.image
+    else variant_group == "bedny" ? "eshop/bedna.webp" : "eshop/container.webp"
+    end
+  end
+
   def stacked?
     variant_group == "bedny" || super
   end

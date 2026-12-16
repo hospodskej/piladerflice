@@ -22,6 +22,10 @@ module Admin
 
     def update
       if @catalog_variant.update(catalog_variant_params)
+        # "Odebrat vlastní fotku", unless a new photo came with it.
+        if ActiveModel::Type::Boolean.new.cast(@catalog_variant.remove_image) && params.dig(:catalog_variant, :image).blank?
+          @catalog_variant.image.purge
+        end
         redirect_to edit_admin_catalog_product_path(@catalog_product), notice: "Varianta byla uložena."
       else
         render :edit, status: :unprocessable_entity
@@ -47,7 +51,7 @@ module Admin
       params.require(:catalog_variant).permit(
         :key, :variant_group, :length_label, :variant_label,
         :amount_value, :stacked, :price_czk, :price_eur, :in_stock, :position,
-        :grade, :width_mm, :height_mm, :image
+        :grade, :width_mm, :height_mm, :image, :remove_image
       )
     end
   end

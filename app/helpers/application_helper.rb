@@ -56,7 +56,7 @@ module ApplicationHelper
   def image_tag_with_fallback(attachment, fallback, **options)
     tag = image_tag_if_attached(attachment, **options)
     return tag if tag
-    return image_tag(fallback, **options) if fallback.is_a?(String)
+    return image_tag(site_image(fallback), **options) if fallback.is_a?(String)
 
     image_tag_if_attached(fallback, **options)
   end

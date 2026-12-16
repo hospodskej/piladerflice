@@ -622,3 +622,10 @@
     font-size: 0.85rem;
     max-width: 100%;
 }
+
+.admin-thumb-note {
+    display: block;
+    margin-top: 2px;
+    color: #999;
+    font-size: 0.75rem;
+}

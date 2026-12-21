@@ -1,15 +1,21 @@
 class InquiriesController < ApplicationController
+  include BotTrap
+
   # Every inquiry sends an e-mail.
   rate_limit to: 5, within: 10.minutes, only: :create, with: -> { too_many_attempts }
 
   def create
+    # A bot sees the same success message; nothing is saved or sent.
+    return redirect_to(kontakt_path(anchor: "kalkulace"), notice: t("kontakt.inquiry_success")) if bot_submission?
+
     @inquiry = Inquiry.new(inquiry_attributes)
 
     if @inquiry.save
       deliver_inquiry_notification(@inquiry)
       redirect_to kontakt_path(anchor: "kalkulace"), notice: t("kontakt.inquiry_success")
     else
-      redirect_to kontakt_path(anchor: "kalkulace"), alert: t("kontakt.inquiry_error")
+      message = @inquiry.errors.of_kind?(:base, :links) ? t("kontakt.inquiry_links_error") : t("kontakt.inquiry_error")
+      redirect_to kontakt_path(anchor: "kalkulace"), alert: message
     end
   end
 

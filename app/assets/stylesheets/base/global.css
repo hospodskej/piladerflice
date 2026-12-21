@@ -72,3 +72,12 @@ main {
 :where(main) a:where(:not([class])):hover {
     color: #2C8FFF;
 }
+
+/* Honeypot field of BotTrap: off screen for people, still in the form for bots. */
+.bot-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

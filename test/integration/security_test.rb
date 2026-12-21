@@ -36,7 +36,7 @@ class SecurityTest < ActionDispatch::IntegrationTest
     11.times { |i| post cart_discount_path, params: { code: "GUESS#{i}" } }
     assert_equal I18n.t("security.too_many_attempts", locale: :cs), flash[:alert]
 
-    inquiry = { jmeno: "A", prijmeni: "B", email: "a@b.cz", telefon: "1", items: { palivove: { druh: ["Dub"] } } }
+    inquiry = { form_token: BotTrap.token(1.minute.ago), jmeno: "A", prijmeni: "B", email: "a@b.cz", telefon: "1", items: { palivove: { druh: ["Dub"] } } }
     assert_difference -> { Inquiry.count }, 5 do
       6.times { post inquiries_path, params: inquiry }
     end

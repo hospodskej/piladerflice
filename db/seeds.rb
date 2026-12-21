@@ -74,9 +74,11 @@ PricelistItem.create!([
                       ])
 
 PricelistItem.create!([
-                        { category: "zbytky", item_name: "Odkory na topení", price: "1 000 Kč – 1 400 Kč", item_name_de: "Rindenreste zum Heizen" },
+                        { category: "zbytky", item_name: "Tvrdé dřevo - Odkory na topení", price: "2 000 Kč", item_name_de: "Hartholz - Rindenreste zum Heizen" },
+                        { category: "zbytky", item_name: "Měkké dřevo - Odkory na topení", price: "1 100 Kč", item_name_de: "Weichholz - Rindenreste zum Heizen" },
                         { category: "zbytky", item_name: "Piliny", price: "450 Kč", item_name_de: "Sägemehl" },
-                        { category: "zbytky", item_name: "Štěpka", price: "700 Kč – 800 Kč", item_name_de: "Hackschnitzel" }
+                        { category: "zbytky", item_name: "Tvrdé dřevo - Štěpka", price: "800 Kč", item_name_de: "Hartholz - Hackschnitzel" },
+                        { category: "zbytky", item_name: "Měkké dřevo - Štěpka", price: "700 Kč", item_name_de: "Weichholz - Hackschnitzel" }
                       ])
 
 PricelistItem.create!(category: "kamenivo", item_name: "Kamenivo", price: "1 Kč / 1 kg", item_name_de: "Ziersteine")
@@ -249,7 +251,7 @@ load Rails.root.join("db/seeds_reviews.rb")
 [
   { category: "palivove", prices_include_vat: true, rate_cz: 21, rate_at: 13 },
   { category: "rezivo", prices_include_vat: false, rate_cz: 21, rate_at: 20 },
-  { category: "zbytky", prices_include_vat: false, rate_cz: 21, rate_at: 13 },
+  { category: "zbytky", prices_include_vat: true, rate_cz: 21, rate_at: 13 },
   { category: "kamenivo", prices_include_vat: true, rate_cz: 21, rate_at: 20 }
 ].each do |rule|
   VatRule.find_or_create_by!(category: rule[:category]) { |r| r.assign_attributes(rule) }

@@ -38,12 +38,14 @@
       <div class="form-group form-group-wide">
         <label>Cena (počítá se z Ceníku)</label>
         <p class="admin-price-from-pricelist">
-          <%= from_pricelist.quantity.to_s("F").sub(/\.0\z/, "").tr(".", ",") %> <%= from_pricelist.unit %> × <%= pricelist_html(from_pricelist.item.price) %>
-          = <strong><%= number_with_delimiter(from_pricelist.czk, delimiter: " ") %> Kč</strong> <%= vat_rule.prices_include_vat? ? "včetně DPH" : "bez DPH" %>
+          <% if from_pricelist.unit %>
+            <%= from_pricelist.quantity.to_s("F").sub(/\.0\z/, "").tr(".", ",") %> <%= from_pricelist.unit %> × <%= pricelist_html(from_pricelist.item.price) %> =
+          <% end %>
+          <strong><%= number_with_delimiter(from_pricelist.czk, delimiter: " ") %> Kč</strong> <%= vat_rule.prices_include_vat? ? "včetně DPH" : "bez DPH" %>
           <% if from_pricelist.eur %> · <strong><%= number_with_precision(from_pricelist.eur, precision: 2, separator: ",", strip_insignificant_zeros: true) %> €</strong><% end %>
         </p>
         <p class="admin-form-hint">
-          Cenu za <%= from_pricelist.unit %> změníte v <%= link_to "Ceníku", admin_pricelist_items_path(anchor: from_pricelist.item.category) %> (řádek „<%= [from_pricelist.item.subcategory, from_pricelist.item.item_name].compact_blank.join(" – ") %>“); e-shop se přepočítá sám.
+          Cenu<%= " za #{from_pricelist.unit}" if from_pricelist.unit %> změníte v <%= link_to "Ceníku", admin_pricelist_items_path(anchor: from_pricelist.item.category) %> (řádek „<%= [from_pricelist.item.subcategory, from_pricelist.item.item_name].compact_blank.join(" – ") %>“); e-shop se přepočítá sám.
           <% unless from_pricelist.eur %>Rakouská verze cenu přepočte podle aktuálního kurzu.<% end %>
         </p>
       </div>

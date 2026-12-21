@@ -50,4 +50,17 @@ class PricelistEshopStockTest < ActiveSupport::TestCase
     assert_equal "prkna", PricelistEshopStock.normalize("Prkna (24mm)")
     assert_equal "stresni late", PricelistEshopStock.normalize("Střešní latě")
   end
+
+  test "a by-product row with hardness follows only that wood" do
+    product = catalog_products(:odkory)
+    product.catalog_variants.create!(key: "dub", variant_label: "Dub", price_czk: 1, in_stock: false)
+    hard = PricelistItem.create!(category: "zbytky", item_name: "Tvrdé dřevo - Odkory na topení", price: "2 000 Kč")
+    soft = PricelistItem.create!(category: "zbytky", item_name: "Měkké dřevo - Odkory na topení", price: "1 100 Kč")
+    stock = PricelistEshopStock.new
+
+    assert_equal false, stock.available?(hard)
+    assert_equal true, stock.available?(soft)
+    assert_equal ["hard", "Štěpka"], PricelistEshopStock.split_hardness("Tvrdé dřevo - Štěpka")
+    assert_equal [nil, "Piliny"], PricelistEshopStock.split_hardness("Piliny")
+  end
 end

@@ -7,7 +7,9 @@
 # - kind: "volně ložené" = kontejner, "skládané" (bedny) = bedny,
 # - length: "1m" = "100 cm", "50cm" = "50 cm", ...
 # Lumber and by-product rows match the product of the same name ("Prkna
-# (24mm)" = Prkna), any of its variants; the stone row matches the stone
+# (24mm)" = Prkna), any of its variants. A by-product row can name the
+# hardness first ("Tvrdé dřevo - Štěpka"): it then follows only the variants
+# of hard (Dub, Buk) or soft wood (Smrk) of that product. The stone row matches the stone
 # products. A row is available when any matching variant is in stock. A row
 # with no match (e.g. "Ostatní tvrdé" isn't sold in the e-shop) keeps its own
 # checkbox in Admin > Ceník. A product switched off in the e-shop (not
@@ -22,9 +24,43 @@ class PricelistEshopStock
     Current.pricelist_eshop_stock ||= new
   end
 
-  def initialize
+  # Woods that are soft when the firewood ceník doesn't say (Admin > Ceník, Dřevo).
+  SOFTWOODS = %w[smrk borovice modrin jedle].freeze
+  # "Tvrdé dřevo - ", "Měkké dřevo: ", "Tvrdé - " at the start of a row name.
+  HARDNESS_PREFIX = /\A(tvrde|mekke)(?:\s+drevo)?\s*[-–:]\s*/
+
+  def initialize(items = nil)
     @products = CatalogProduct.includes(:catalog_variants).to_a
     @inactive_ids = @products.reject(&:active?).to_set(&:id)
+    @items = items
+  end
+
+  # "Tvrdé dřevo - Štěpka" -> ["hard", "Štěpka"]; "Piliny" -> [nil, "Piliny"].
+  def self.split_hardness(row_name)
+    name = row_name.to_s.squish
+    match = I18n.transliterate(name.downcase).match(HARDNESS_PREFIX)
+    return [nil, name] unless match
+
+    [match[1] == "tvrde" ? "hard" : "soft", name[match[0].length..].to_s.strip]
+  end
+
+  # "hard" or "soft" for a wood name ("Dub"): the hardness set on its firewood
+  # ceník rows, else soft for conifers and hard for the rest.
+  def wood_hardness(wood)
+    name = self.class.normalize(wood)
+    @wood_hardness ||= (@items || PricelistItem.where(category: PricelistItem::FIREWOOD_CATEGORIES).to_a)
+      .select { |item| PricelistItem::FIREWOOD_CATEGORIES.include?(item.category) && item.hardness.present? }
+      .each_with_object({}) { |item, map| item.subcategory.to_s.split("/").each { |part| map[normalize_name(part)] ||= item.hardness } }
+    @wood_hardness[name] || (SOFTWOODS.include?(name) ? "soft" : "hard")
+  end
+
+  # Whether a by-product row ("Tvrdé dřevo - Štěpka") stands for a variant
+  # (Štěpka, Dub).
+  def byproduct_row_matches?(item, product, variant)
+    hardness, name = self.class.split_hardness(item.item_name)
+    return false unless self.class.row_grade(name, product.title) == ""
+
+    hardness.nil? || hardness == wood_hardness(variant.variant_label.presence || variant.key)
   end
 
   # true/false from the e-shop, or nil when the e-shop has no matching variant.
@@ -44,9 +80,15 @@ class PricelistEshopStock
   def variants_for(item, products = products_for(item))
     group = SECTION_GROUPS[item.category]
     unless group
-      # "Prkna II. třída" follows only the boards of that grade.
+      # "Prkna II. třída" follows only the boards of that grade, "Tvrdé dřevo - Štěpka" only hard wood.
       return products.flat_map do |product|
-        product.catalog_variants.select { |variant| self.class.grade_matches?(item.item_name, product.title, variant) }
+        product.catalog_variants.select do |variant|
+          if item.category == "zbytky"
+            byproduct_row_matches?(item, product, variant)
+          else
+            self.class.grade_matches?(item.item_name, product.title, variant)
+          end
+        end
       end
     end
 
@@ -68,7 +110,8 @@ class PricelistEshopStock
       # The single stone row stands for all the stone; other rows for the product of their name.
       return products if item.category == "kamenivo"
 
-      products.reject { |product| self.class.row_grade(item.item_name, product.title).nil? }
+      name = item.category == "zbytky" ? self.class.split_hardness(item.item_name).last : item.item_name
+      products.reject { |product| self.class.row_grade(name, product.title).nil? }
     else
       []
     end
@@ -100,6 +143,8 @@ class PricelistEshopStock
   def self.normalize(name)
     I18n.transliterate(name.to_s.sub(/\(.*?\)/, "").squish.downcase)
   end
+
+  def normalize_name(name) = self.class.normalize(name)
 
   # "1m", "1 m", "100 cm", "33cm" -> centimetres; nil when there's no length.
   def self.length_cm(text)

@@ -59,4 +59,25 @@ class PricelistPriceTest < ActiveSupport::TestCase
     assert_equal true, PricelistEshopStock.new.available?(PricelistItem.new(category: "stavebni", item_name: "Prkna (24mm)", price: "1"))
     assert_nil PricelistEshopStock.row_grade("Prkna hoblovaná", "Prkna")
   end
+
+  test "by-products: the ceník row of the same name, by hardness when it says so" do
+    product = catalog_products(:odkory)
+    dub = product.catalog_variants.create!(key: "dub", variant_label: "Dub", price_czk: 1)
+    PricelistItem.create!(category: "zbytky", item_name: "Tvrdé dřevo - Odkory na topení", price: "2 000 Kč")
+    PricelistItem.create!(category: "zbytky", item_name: "Měkké dřevo - Odkory na topení", price: "1 100 Kč")
+    prices = PricelistPrice.new
+
+    assert_equal 2000, prices.for(dub).czk
+    assert_equal 1100, prices.for(catalog_variants(:odkory_smrk)).czk
+    assert_nil prices.for(dub).eur
+  end
+
+  test "by-products: a row without hardness prices every wood, a range keeps the typed price" do
+    variant = catalog_variants(:odkory_smrk)
+    item = PricelistItem.create!(category: "zbytky", item_name: "Odkory na topení", price: "1 000 Kč – 1 400 Kč")
+    assert_nil PricelistPrice.new.for(variant)
+
+    item.update!(price: "1 200 Kč")
+    assert_equal 1200, variant.reload.price_czk
+  end
 end

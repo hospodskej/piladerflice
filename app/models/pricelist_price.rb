@@ -6,7 +6,11 @@
 #   likewise from the ceník's € column,
 # - lumber with dimensions: width × height × length (m³) × the ceník price
 #   per m³ of the row of the same name ("Fošny", "Trámy", ...), or of its
-#   grade when the ceník has a row for it ("Prkna II. třída").
+#   grade when the ceník has a row for it ("Prkna II. třída"),
+# - by-products (Štěpka, Odkory, Piliny): the ceník price of the row of the
+#   same name, per variant (one unit); a row can name the hardness first
+#   ("Tvrdé dřevo - Štěpka") and then prices only hard (Dub, Buk) or soft
+#   wood (Smrk), a row without it prices the rest.
 #
 # The ceník prices follow the same VAT rule as the e-shop (Admin > DPH):
 # firewood with VAT, lumber without. Variants with no matching row, or a row
@@ -26,6 +30,7 @@ class PricelistPrice
     case product&.template
     when "firewood" then firewood(variant, product)
     when "lumber" then lumber(variant, product)
+    else byproduct(variant, product) if product&.category == "zbytky"
     end
   end
 
@@ -82,6 +87,21 @@ class PricelistPrice
     quantity = BigDecimal(variant.amount_value)
     eur = self.class.amount(item.price_de)
     Result.new(czk: (czk * quantity).round.to_i, eur: eur && (eur * quantity).round(2), item: item, quantity: quantity, unit: "PRM")
+  end
+
+  def byproduct(variant, product)
+    stock = (@stock ||= PricelistEshopStock.new(@items))
+    rows = @items.select do |candidate|
+      candidate.category == "zbytky" &&
+        PricelistEshopStock.row_grade(PricelistEshopStock.split_hardness(candidate.item_name).last, product.title) == ""
+    end
+    # A row for the variant's hardness wins over one for any wood.
+    item = rows.find { |row| PricelistEshopStock.split_hardness(row.item_name).first && stock.byproduct_row_matches?(row, product, variant) } ||
+      rows.find { |row| PricelistEshopStock.split_hardness(row.item_name).first.nil? }
+    czk = self.class.amount(item&.price)
+    return nil unless czk
+
+    Result.new(czk: czk.round.to_i, eur: nil, item: item, quantity: 1, unit: nil)
   end
 
   def lumber(variant, product)

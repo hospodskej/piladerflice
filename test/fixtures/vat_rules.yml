@@ -13,7 +13,7 @@ rezivo:
 
 zbytky:
   category: zbytky
-  prices_include_vat: false
+  prices_include_vat: true
   rate_cz: 21
   rate_at: 13
 

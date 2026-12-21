@@ -60,7 +60,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
 
     assert_emails 2 do
       assert_difference -> { Order.count }, 1 do
-        post checkout_confirm_path, params: { terms_agreement: "1" }
+        post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
       end
     end
     assert_redirected_to checkout_confirmation_path
@@ -81,7 +81,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     submit_details
 
     assert_no_difference -> { Order.count } do
-      post checkout_confirm_path, params: {}
+      post checkout_confirm_path, params: { form_token: BotTrap.token }
     end
     assert_response :unprocessable_entity
   end
@@ -91,7 +91,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     submit_details(company_purchase: "1")
 
     assert_no_difference -> { Order.count } do
-      post checkout_confirm_path, params: { terms_agreement: "1" }
+      post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
     end
     assert_response :unprocessable_entity
   end
@@ -104,7 +104,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
   test "a guest checkout creates an order with no linked user" do
     submit_shipping
     submit_details
-    post checkout_confirm_path, params: { terms_agreement: "1" }
+    post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
 
     assert_nil Order.last.user_id
   end
@@ -115,7 +115,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
 
     submit_shipping
     submit_details
-    post checkout_confirm_path, params: { terms_agreement: "1" }
+    post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
 
     assert_equal customer, Order.last.user
   end
@@ -126,7 +126,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
 
     submit_shipping
     submit_details(first_name: "Petr", last_name: "Svoboda", billing_city: "Praha")
-    post checkout_confirm_path, params: { terms_agreement: "1" }
+    post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
 
     customer.reload
     assert_equal "Petr", customer.first_name
@@ -176,7 +176,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     assert_select ".cart-total-row strong", text: ActiveSupport::NumberHelper.number_to_delimited(@variant.customer_price_czk + 4000, delimiter: " ") + " Kč"
 
     assert_emails 2 do
-      post checkout_confirm_path, params: { terms_agreement: "1" }
+      post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
     end
 
     order = Order.last
@@ -199,7 +199,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
 
     submit_shipping(shipping_method: "address", payment_method: "bank_transfer")
     submit_details
-    post checkout_confirm_path, params: { terms_agreement: "1" }
+    post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
 
     assert_equal 5000, Order.last.delivery_czk
   end
@@ -225,7 +225,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Ceny dopravy jsou kalkulovány individuálně"
     assert_select ".cart-total-row", text: /Doprava/, count: 0
 
-    post checkout_confirm_path, params: { terms_agreement: "1" }
+    post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
     order = Order.last
     assert_nil order.delivery_czk
     assert_equal @variant.customer_price_czk, order.total_czk
@@ -259,7 +259,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     fake_route(meters: 50_000)
     submit_shipping(shipping_method: "address", payment_method: "bank_transfer")
     submit_details(billing_street: "Hauptplatz 1", billing_city: "Retz", billing_zip: "2070", billing_country: "at")
-    post checkout_confirm_path, params: { terms_agreement: "1" }
+    post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
 
     order = Order.last
     total = @variant.customer_price_czk + 4000 # lumber: 20 % in Austria, and so is its delivery
@@ -277,7 +277,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     get checkout_summary_path
     assert_select ".cart-total-row", text: /DPH 21 %/
 
-    post checkout_confirm_path, params: { terms_agreement: "1" }
+    post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
     assert_equal "cz", Order.last.vat_country
     assert_equal({ 21 => VatBreakdown.vat_in(@variant.customer_price_czk, 21) }, Order.last.vat_by_rate)
   end
@@ -291,7 +291,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     get checkout_summary_path
     assert_select ".cart-total-discount", text: /Sleva \(JARO10\).*1.029/m
 
-    post checkout_confirm_path, params: { terms_agreement: "1" }
+    post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
     assert_redirected_to checkout_confirmation_path
 
     order = Order.last
@@ -312,7 +312,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     code.update!(times_used: 1)
 
     assert_no_difference -> { Order.count } do
-      post checkout_confirm_path, params: { terms_agreement: "1" }
+      post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
     end
     assert_response :unprocessable_entity
     assert_select ".form-error li", text: /JEDNOU teď nelze uplatnit: Tento slevový kód už byl vyčerpán/
@@ -325,7 +325,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     get checkout_summary_path
     assert_select ".pay-later-note", text: /Nic neplaťte, dokud se vám neozveme/
 
-    post checkout_confirm_path, params: { terms_agreement: "1" }
+    post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
     follow_redirect!
     assert_select ".pay-later-notice strong", text: "Zatím prosím nic neplaťte"
     assert_select ".pay-later-notice p", text: /pošleme proformu/
@@ -338,9 +338,33 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
   test "paying cash, the notice says payment is on handover" do
     submit_shipping(payment_method: "cash")
     submit_details
-    post checkout_confirm_path, params: { terms_agreement: "1" }
+    post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
     follow_redirect!
 
     assert_select ".pay-later-notice p", text: /Platíte až hotově při převzetí/
+  end
+
+  test "a confirm without the summary's form token, or with the honeypot filled, places no order" do
+    submit_shipping
+    submit_details
+    [{ terms_agreement: "1" }, { terms_agreement: "1", form_token: BotTrap.token, kontrolni_pole: "x" }].each do |params|
+      assert_no_emails do
+        assert_no_difference -> { Order.count } do
+          post checkout_confirm_path, params: params
+        end
+      end
+      assert_redirected_to root_path
+    end
+  end
+
+  test "links in the name or address are sent back to the details step" do
+    submit_shipping
+    submit_details(first_name: "SCAM SERVICE 24/7: https://myxa.cc/")
+    assert_redirected_to checkout_details_path
+    assert_equal "Odkazy ani HTML do jména, adresy ani poznámky prosím nevkládejte.", flash[:alert]
+
+    assert_no_difference -> { Order.count } do
+      post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
+    end
   end
 end

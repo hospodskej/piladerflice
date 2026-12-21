@@ -29,7 +29,7 @@ class SecurityTest < ActionDispatch::IntegrationTest
   end
 
   test "registering, guessing discount codes, inquiries, delivery lookups and orders are limited" do
-    6.times { |i| post registrations_path, params: { user: { email_address: "spam#{i}@example.com", password: "supersecret", password_confirmation: "supersecret" } } }
+    6.times { |i| post registrations_path, params: { form_token: BotTrap.token(1.minute.ago), user: { email_address: "spam#{i}@example.com", password: "supersecret", password_confirmation: "supersecret" } } }
     assert_equal 5, User.where("email_address LIKE 'spam%'").count
 
     post cart_items_path, params: { catalog_variant_id: catalog_variants(:tramy_variant).id }

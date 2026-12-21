@@ -26,11 +26,12 @@ module BotTrap
 
   private
 
-  def bot_submission?
+  # min_fill_time: how soon after showing the form a person can send it.
+  def bot_submission?(min_fill_time: MIN_FILL_TIME)
     reason =
       if params[HONEYPOT_FIELD].present? then "honeypot filled"
       elsif (shown_at = BotTrap.verifier.verified(params[TOKEN_FIELD].to_s)).nil? then "missing or forged form token"
-      elsif Time.current.to_i - shown_at.to_i < MIN_FILL_TIME then "sent too fast"
+      elsif Time.current.to_i - shown_at.to_i < min_fill_time then "sent too fast"
       end
     Rails.logger.warn("[BotTrap] #{controller_name}##{action_name} rejected from #{request.remote_ip}: #{reason}") if reason
     reason.present?

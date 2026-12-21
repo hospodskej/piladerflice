@@ -20,6 +20,9 @@ class Order < ApplicationRecord
   validates :shipping_method, inclusion: { in: SHIPPING_METHODS }
   validates :payment_method, inclusion: { in: PAYMENT_METHODS }
   validates :items_snapshot, presence: true
+  include RejectsLinks
+  rejects_links_in :first_name, :last_name, :phone, :company_name, :company_ico, :company_dic,
+    :billing_street, :billing_city, :billing_zip, :delivery_street, :delivery_city, :delivery_zip
   validates :currency, inclusion: { in: CURRENCIES }
 
   validates :company_name, presence: true, if: :company_purchase?

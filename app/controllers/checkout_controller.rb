@@ -1,4 +1,6 @@
 class CheckoutController < ApplicationController
+  include BotTrap
+
   # Every order sends two e-mails.
   rate_limit to: 5, within: 10.minutes, only: :confirm, with: -> { too_many_attempts }
 
@@ -24,7 +26,11 @@ class CheckoutController < ApplicationController
 
   def update_details
     current_checkout.update(details_params)
-    redirect_to checkout_summary_path
+    if details_params.values.any? { |value| RejectsLinks.link?(value) }
+      redirect_to checkout_details_path, alert: t("security.links_not_allowed")
+    else
+      redirect_to checkout_summary_path
+    end
   end
 
   def summary
@@ -33,6 +39,10 @@ class CheckoutController < ApplicationController
   end
 
   def confirm
+    # The summary is filled in already, so a person can confirm it quickly;
+    # a bot posting straight here has no form token.
+    return redirect_to(root_path) if bot_submission?(min_fill_time: 0)
+
     @order = Order.new(order_attributes)
     @delivery = delivery_quote
 

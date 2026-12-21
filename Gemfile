@@ -19,6 +19,10 @@ group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
 
   gem "dotenv-rails"
+
+  # Security checks run in CI: Brakeman scans the code, bundler-audit the gems.
+  gem "brakeman", require: false
+  gem "bundler-audit", require: false
 end
 
 gem "importmap-rails", "~> 2.2"

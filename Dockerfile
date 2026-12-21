@@ -5,7 +5,7 @@
 #   docker build -t piladerflice .
 #   docker run -d -p 80:80 -e SECRET_KEY_BASE=<bin/rails secret> -v piladerflice_storage:/rails/storage piladerflice
 
-ARG RUBY_VERSION=3.3.6
+ARG RUBY_VERSION=3.3.14
 FROM docker.io/library/ruby:$RUBY_VERSION-slim AS base
 
 WORKDIR /rails

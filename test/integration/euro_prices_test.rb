@@ -49,7 +49,7 @@ class EuroPricesTest < ActionDispatch::IntegrationTest
     assert_select ".cart-total-row strong", text: "121,00 €"
 
     assert_emails 2 do
-      post "/at/kosik/souhrn", params: { terms_agreement: "1" }
+      post "/at/kosik/souhrn", params: { terms_agreement: "1", form_token: BotTrap.token }
     end
     order = Order.last
     assert order.eur?
@@ -81,7 +81,7 @@ class EuroPricesTest < ActionDispatch::IntegrationTest
       billing_street: "Hlavní 1", billing_city: "Brno", billing_zip: "60200", billing_country: "cz",
       company_purchase: "0", delivery_address_different: "0", newsletter_opt_in: "0"
     }
-    post checkout_confirm_path, params: { terms_agreement: "1" }
+    post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
 
     assert_not Order.last.eur?
     assert_equal "1 500 Kč", Order.last.display(:total)

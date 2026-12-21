@@ -16,6 +16,7 @@
         <% end %>
 
         <%= form_with url: registrations_path, method: :post, class: "auth-form" do %>
+          <%= bot_trap_fields %>
           <div class="form-group">
             <label for="user_email_address"><%= t("kontakt.form_email") %></label>
             <input type="email" name="user[email_address]" id="user_email_address" value="<%= @user.email_address %>" required autofocus>

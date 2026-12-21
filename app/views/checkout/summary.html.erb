@@ -16,6 +16,7 @@
 
     <div class="checkout-layout">
       <%= form_with url: checkout_confirm_path, method: :post, class: "checkout-main-col" do %>
+        <%= bot_trap_fields %>
 
         <div class="checkout-box">
           <h3 class="checkout-box-title"><%= t("checkout.order_contents") %></h3>

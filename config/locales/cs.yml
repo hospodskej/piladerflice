@@ -90,6 +90,7 @@ cs:
 
   security:
     too_many_attempts: "Příliš mnoho pokusů za krátkou dobu. Zkuste to prosím za pár minut znovu."
+    links_not_allowed: "Odkazy ani HTML do jména, adresy ani poznámky prosím nevkládejte."
 
   auth:
     reset:

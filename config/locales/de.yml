@@ -90,6 +90,7 @@ de:
 
   security:
     too_many_attempts: "Zu viele Versuche in kurzer Zeit. Bitte versuchen Sie es in ein paar Minuten erneut."
+    links_not_allowed: "Bitte fügen Sie keine Links oder HTML in Name, Adresse oder Anmerkung ein."
 
   auth:
     reset:

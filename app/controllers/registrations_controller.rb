@@ -1,4 +1,6 @@
 class RegistrationsController < ApplicationController
+  include BotTrap
+
   rate_limit to: 5, within: 1.hour, only: :create, with: -> { too_many_attempts }
 
   def new
@@ -6,6 +8,9 @@ class RegistrationsController < ApplicationController
   end
 
   def create
+    # Password managers fill the form at once, so only a very fast post counts.
+    return redirect_to(root_path) if bot_submission?(min_fill_time: 1)
+
     @user = User.new(registration_params.merge(role: "customer"))
 
     if @user.save

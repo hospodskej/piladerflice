@@ -86,6 +86,7 @@
     <p class="kalkulace-toggles-hint"><%= t("kontakt.toggle_hint") %></p>
 
     <%= form_with url: inquiries_path, method: :post, class: "kalkulace-form", id: "kalkulace-form" do |form| %>
+      <%= bot_trap_fields %>
       <h3 class="form-section-title"><%= t("kontakt.form_section_kontakt") %></h3>
       <%# Row by row, as they are read and filled in: name, how to reach you,
           then the address. Phones show them in this same order. %>

@@ -3,6 +3,7 @@ require "test_helper"
 class InquiriesControllerTest < ActionDispatch::IntegrationTest
   def valid_params
     {
+      form_token: BotTrap.token(1.minute.ago),
       jmeno: "Jana", prijmeni: "Nováková", email: "jana@example.com", telefon: "123456789",
       ulice: "Hlavní", cislo_popisne: "12", mesto: "Brno", psc: "60200", poznamky: "Prosím zavolat předem",
       items: { palivove: { varianta: [ "Sypané" ], druh: [ "Dub" ], delka: [ "1 m" ], mnozstvi: [ "5 PRM" ] } }
@@ -122,5 +123,45 @@ class InquiriesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to kontakt_path(anchor: "kalkulace")
   ensure
     InquiryMailer.singleton_class.remove_method(:customer_confirmation) if InquiryMailer.singleton_class.method_defined?(:customer_confirmation, false)
+  end
+
+  test "bots get the success message but nothing is saved or sent" do
+    bot_posts = [
+      valid_params.merge(kontrolni_pole: "https://spam.example"),
+      valid_params.except(:form_token),
+      valid_params.merge(form_token: "forged"),
+      valid_params.merge(form_token: BotTrap.token(Time.current))
+    ]
+    bot_posts.each do |params|
+      assert_no_emails do
+        assert_no_difference -> { Inquiry.count } do
+          post inquiries_path, params: params
+        end
+      end
+      assert_redirected_to kontakt_path(anchor: "kalkulace")
+      assert_equal "Děkujeme, poptávku jsme přijali. Ozveme se vám co nejdříve.", flash[:notice]
+    end
+  end
+
+  test "links or HTML in a name, address or notes are refused" do
+    [
+      { jmeno: '* * * <a href="https://myxa.cc/">SCAM SERVICE 24/7</a> * * *' },
+      { prijmeni: "SCAM SERVICE 24/7: https://myxa.cc/" },
+      { mesto: "www.spam.example" },
+      { poznamky: "[url=https://spam.example]x[/url]" }
+    ].each do |spam|
+      assert_no_emails do
+        assert_no_difference -> { Inquiry.count } do
+          post inquiries_path, params: valid_params.merge(spam)
+        end
+      end
+      assert_equal "Poptávku se nepodařilo odeslat. Odkazy ani HTML do formuláře prosím nevkládejte.", flash[:alert]
+    end
+  end
+
+  test "the kontakt form carries the bot trap" do
+    get kontakt_path
+    assert_select "#kalkulace-form input[name=kontrolni_pole]"
+    assert_select "#kalkulace-form input[type=hidden][name=form_token]"
   end
 end

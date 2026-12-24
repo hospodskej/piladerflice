@@ -6,6 +6,7 @@ module Admin
       @order_counts = counts(Order)
       @recent_inquiries = Inquiry.order(created_at: :desc).limit(5)
       @inquiry_counts = counts(Inquiry)
+      @customer_counts = counts(User.where(role: "customer"))
     end
 
     private

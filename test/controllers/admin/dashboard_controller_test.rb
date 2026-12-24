@@ -40,4 +40,11 @@ class Admin::DashboardControllerTest < ActionDispatch::IntegrationTest
     assert_select "td", "Iva Valová"
     assert_select "a[href=?]", admin_inquiries_path, text: "Zobrazit všechny poptávky →"
   end
+
+  test "shows how many customers registered, without counting admins" do
+    customers = User.where(role: "customer").count
+    User.create!(email_address: "novy@example.com", password: "supersecret", role: "customer")
+    get admin_root_path
+    assert_select ".admin-dashboard-card", text: /#{customers + 1}\s*registrovaných zákazníků/
+  end
 end

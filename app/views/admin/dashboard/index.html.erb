@@ -22,6 +22,15 @@
   <% end %>
 </div>
 
+<div class="admin-dashboard-cards admin-dashboard-cards-offset">
+  <% [[:total, "registrovaných zákazníků"], [:this_month, "registrace tento měsíc"], [:last_month, "registrace minulý měsíc"]].each do |key, label| %>
+    <div class="admin-dashboard-card">
+      <span class="admin-dashboard-card-number"><%= @customer_counts[key] %></span>
+      <span class="admin-dashboard-card-label"><%= label %></span>
+    </div>
+  <% end %>
+</div>
+
 <h2 class="admin-section-title">Poslední objednávky</h2>
 
 <% if @recent_orders.any? %>

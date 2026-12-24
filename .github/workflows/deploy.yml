@@ -63,5 +63,14 @@ jobs:
           echo "${{ vars.SERVER_SSH_HOST_KEY }}" >> ~/.ssh/known_hosts
       # "setup" = install Docker if missing, start the backup job if it isn't
       # running yet, then deploy. On later runs the first two are no-ops.
+      # A newer Kamal can refuse to deploy until kamal-proxy on the server is
+      # updated; then the proxy is rebooted (a few seconds offline) and the
+      # deploy runs again.
       - name: Deploy
-        run: bundle exec kamal setup
+        run: |
+          set -o pipefail
+          bundle exec kamal setup 2>&1 | tee deploy.log || {
+            grep -q "is too old, run .kamal proxy reboot." deploy.log || exit 1
+            bundle exec kamal proxy reboot -y
+            bundle exec kamal setup
+          }

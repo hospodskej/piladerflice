@@ -12,12 +12,19 @@ namespace :health do
     require "net/smtp"
 
     results = []
+    # A check that fails is tried again a little later, so a single slow or
+    # refused answer from an outside service doesn't send an alert.
     check = lambda do |name, required: true, &block|
       outcome = nil
-      begin
-        outcome = block.call
-      rescue StandardError => e
-        outcome = "#{e.class}: #{e.message}"
+      2.times do |attempt|
+        sleep(20) if attempt.positive?
+        Rails.cache.clear
+        begin
+          outcome = block.call
+        rescue StandardError => e
+          outcome = "#{e.class}: #{e.message}"
+        end
+        break if outcome == true || outcome == :skipped
       end
       ok = outcome == true
       skipped = outcome == :skipped

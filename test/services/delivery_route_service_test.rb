@@ -105,6 +105,21 @@ class DeliveryRouteServiceTest < ActiveSupport::TestCase
     assert @fake_route_urls.one? { |sent| sent.include?("/directions/") }
   end
 
+  test "a postcode lookup that fails once is tried again" do
+    fake_route(meters: 9_600)
+    calls = 0
+    working = DeliveryRouteService.postcode_fetcher
+    DeliveryRouteService.postcode_fetcher = lambda { |url|
+      calls += 1
+      raise "Nominatim answered 503" if calls == 1
+
+      working.call(url)
+    }
+
+    assert_equal "671 25 (Tasovice)", DeliveryRouteService.estimate(query: "671 25", country: "cz")[:place]
+    assert_equal 2, calls
+  end
+
   test "a town with its postcode still goes to openrouteservice" do
     fake_route
     DeliveryRouteService.estimate(query: "Hodonice 67125", country: "cz")

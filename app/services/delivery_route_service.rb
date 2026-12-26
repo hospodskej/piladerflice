@@ -147,15 +147,28 @@ class DeliveryRouteService
     end
 
     # A postcode alone: the centre of its area, named "671 25 (Tasovice)".
+    # Postcodes don't move, so a found one is kept for a month (fewer calls to
+    # Nominatim, which limits them), and a failed call is tried once more.
     def postcode_place(postcode, country)
+      key = ["delivery_postcode", country, postcode].join("|")
+      cached = Rails.cache.read(key)
+      return cached if cached
+
       params = { postalcode: postcode, countrycodes: country, format: "jsonv2", addressdetails: 1, limit: 1 }
-      result = postcode_fetcher.call("#{NOMINATIM_URL}?#{params.to_query}").first
+      url = "#{NOMINATIM_URL}?#{params.to_query}"
+      result = begin
+        postcode_fetcher.call(url).first
+      rescue StandardError
+        sleep(1) unless Rails.env.test?
+        postcode_fetcher.call(url).first
+      end
       return nil unless result
 
       address = result["address"] || {}
       zip = address["postcode"].presence || postcode
       town = address.values_at("village", "town", "city", "municipality").compact_blank.first
       { coordinates: [result["lon"].to_f, result["lat"].to_f], name: [zip, ("(#{town})" if town)].compact.join(" "), zip: zip }
+        .tap { |place| Rails.cache.write(key, place, expires_in: 30.days) }
     end
 
     def place_search(query, country, layers: nil)

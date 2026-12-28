@@ -18,6 +18,12 @@ class User < ApplicationRecord
   has_one_attached :avatar
 
   normalizes :email_address, with: ->(email) { email.strip.downcase }
+  # Stored encrypted: config/initializers/active_record_encryption.rb. The
+  # e-mail the same way every time (deterministic), so logging in, password
+  # resets and the uniqueness check can still look it up.
+  encrypts :email_address, deterministic: true
+  encrypts :first_name, :last_name, :phone, :company_name, :company_ico, :company_dic,
+    :billing_street, :billing_city, :billing_zip, :delivery_street, :delivery_city, :delivery_zip
 
   validates :email_address, presence: true, uniqueness: true
   validates :password, length: { minimum: 8 }, allow_nil: true

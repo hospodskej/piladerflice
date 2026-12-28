@@ -71,6 +71,7 @@ Go to the repository → **Settings → Secrets and variables → Actions**.
 | `ORDER_NOTIFICATION_EMAIL` | where new orders and inquiries go, e.g. Štěpán's e-mail |
 | `ORS_API_KEY` | the openrouteservice key (delivery prices, address suggestions) |
 | `DEEPL_API_KEY` | the DeepL API key: German translations of texts typed in the admin |
+| `ACTIVE_RECORD_ENCRYPTION_KEY` | the key the customer data (names, e-mails, phones, addresses) is encrypted with: run `ruby -rsecurerandom -e 'puts SecureRandom.hex(32)'` and paste the output. **Keep a copy outside GitHub (a password manager): without it the data, backups included, can never be read again.** Never change it. |
 
 The registry password needs no setting: the workflow uses GitHub's own token.
 

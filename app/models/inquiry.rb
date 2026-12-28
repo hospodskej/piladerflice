@@ -5,6 +5,8 @@ class Inquiry < ApplicationRecord
   validates :first_name, :last_name, :city, :street, :house_number, :zip, :phone, length: { maximum: 100 }
   validates :email, length: { maximum: 254 }
   validates :notes, length: { maximum: 5000 }
+  # Stored encrypted: config/initializers/active_record_encryption.rb.
+  encrypts :first_name, :last_name, :email, :phone, :street, :house_number, :city, :zip, :notes
   include RejectsLinks
   rejects_links_in :first_name, :last_name, :phone, :street, :house_number, :city, :zip, :notes
 

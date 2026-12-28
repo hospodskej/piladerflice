@@ -84,6 +84,7 @@ Rails.application.routes.draw do
 
   scope "(:locale)", locale: /at/ do
     get "kontakt", to: "home#kontakt", as: :kontakt
+    get "objednavka", to: "home#objednavka", as: :objednavka
     get "sluzby", to: "home#sluzby", as: :sluzby
     get "sortiment", to: "home#sortiment", as: :sortiment
     get "sortiment/palivove-drevo", to: "home#palivove_drevo", as: :palivove_drevo
@@ -111,6 +112,7 @@ Rails.application.routes.draw do
     post "muj-ucet/objednavky/:id/znovu-objednat", to: "accounts#reorder", as: :reorder_order
 
     resources :cart_items, only: [:create, :update, :destroy]
+    post "/kosik/rychla-objednavka", to: "cart_items#quick", as: :quick_order
     get '/kosik', to: 'carts#show', as: :cart
     post '/doprava-odhad', to: 'delivery_estimates#create', as: :delivery_estimate
     delete '/doprava-odhad', to: 'delivery_estimates#destroy'

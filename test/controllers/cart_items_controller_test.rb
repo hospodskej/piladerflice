@@ -86,4 +86,39 @@ class CartItemsControllerTest < ActionDispatch::IntegrationTest
     delete cart_item_path(line_id), as: :turbo_stream
     assert_select ".cart-btn .cart-count", 0
   end
+
+  test "the quick order puts several variants in the cart at once" do
+    post quick_order_path, params: { items: [
+      { catalog_variant_id: catalog_variants(:smrk_bedny).id, quantity: 3 },
+      { catalog_variant_id: @variant.id, quantity: 2 }
+    ] }
+
+    assert_redirected_to cart_path
+    assert_equal "Vloženo do košíku. Dopravu a údaje doplníte v dalších krocích.", flash[:notice]
+    assert_equal({ catalog_variants(:smrk_bedny).id.to_s => 3, @variant.id.to_s => 2 },
+                 session[:cart].transform_values { |line| line["quantity"] })
+  end
+
+  test "the quick order skips what isn't for sale and caps the amount" do
+    post quick_order_path, params: { items: [
+      { catalog_variant_id: catalog_variants(:smrk_kontejner_50cm_out_of_stock).id, quantity: 1 },
+      { catalog_variant_id: catalog_variants(:inactive_variant).id, quantity: 1 },
+      { catalog_variant_id: 0, quantity: 1 },
+      { catalog_variant_id: @variant.id, quantity: 0 },
+      { catalog_variant_id: catalog_variants(:smrk_bedny).id, quantity: 5000 }
+    ] }
+
+    assert_redirected_to cart_path
+    assert_equal({ catalog_variants(:smrk_bedny).id.to_s => CartItemsController::QUICK_ORDER_MAX_QUANTITY },
+                 session[:cart].transform_values { |line| line["quantity"] })
+  end
+
+  test "the quick order with nothing to add goes back with a message" do
+    post quick_order_path, params: { items: [{ catalog_variant_id: catalog_variants(:smrk_kontejner_50cm_out_of_stock).id, quantity: 1 }] },
+                           headers: { "HTTP_REFERER" => root_url }
+
+    assert_redirected_to root_url
+    assert_equal "Vybrané zboží už není skladem. Vyberte prosím jiné.", flash[:alert]
+    assert_nil session[:cart].presence
+  end
 end

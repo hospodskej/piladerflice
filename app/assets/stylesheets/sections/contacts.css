@@ -124,6 +124,11 @@
     border: 6px solid #2C8FFF;
 }
 
+/* On its own page the form follows the title, not the contacts. */
+.objednavka-page .kalkulace {
+    margin-top: 0;
+}
+
 .kalkulace-row {
     display: flex;
     align-items: center;

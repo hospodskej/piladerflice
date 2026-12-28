@@ -20,7 +20,7 @@ end
   "/obchod/vyrobni-zbytky" => "/eshop?category=zbytky",
   "/obchod/okrasne-kamenivo" => "/eshop?category=kamenivo",
   "/pokladna" => "/kosik",
-  "/zakazkova-vyroba" => "/kontakt#kalkulace",
+  "/zakazkova-vyroba" => "/objednavka",
   "/fotogalerie" => "/sortiment",
   "/zasady-cookies-eu" => "/zasady-cookies",
 
@@ -52,7 +52,7 @@ end
   "/de/eshop/bauholz-eshop" => "/at/eshop?category=rezivo",
   "/de/eshop/produktionsreste-eshop" => "/at/eshop?category=zbytky",
   "/de/eshop/ziersteine-eshop" => "/at/eshop?category=kamenivo",
-  "/de/massanfertigung" => "/at/kontakt#kalkulace",
+  "/de/massanfertigung" => "/at/objednavka",
   "/de/dienstleistungen" => "/at/sluzby",
   "/de/fotogalerie" => "/at/sortiment",
   "/de/kontakt" => "/at/kontakt",

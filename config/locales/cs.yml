@@ -13,6 +13,9 @@ cs:
     kontakt: "Kontakt"
 
   meta:
+    objednavka:
+      title: "Objednávka na míru"
+      description: "Nezávazná poptávka palivového dřeva a řeziva na míru. Napište, co potřebujete, a pila Derflice Vám pošle kalkulaci i s dopravou."
     home:
       title: "Pila Derflice – palivové dřevo a řezivo u Znojma"
       description: "Rodinná pila Derflice u Znojma: palivové dřevo, stavební a truhlářské řezivo, piliny a štěpka. Rychlý dovoz po Jižní Moravě i severním Rakousku."
@@ -170,6 +173,7 @@ cs:
     sluzby: "Služby"
     cenik: "Ceník"
     kontakt: "Kontakt"
+    objednavka: "Objednávka na míru"
     open_menu: "Otevřít menu"
     close_menu: "Zavřít menu"
     toggle_theme: "Přepnout tmavý/světlý režim"
@@ -319,6 +323,7 @@ cs:
     vyrobni_zbytky: "Výrobní zbytky"
     sluzby: "Služby"
     kontakt: "Kontakty"
+    objednavka: "Objednávka na míru"
     eshop: "E-shop"
 
   footer:
@@ -343,12 +348,36 @@ cs:
       okrasne_kamenivo: "Okrasné kamenivo"
 
   home:
+    quick_order:
+      title: "Rychlá objednávka"
+      subtitle: "Vyberte si dřevo, spočítejte cenu a vložte do košíku"
+      tab_firewood: "Palivové dřevo"
+      tab_lumber: "Stavební řezivo"
+      label_variant: "Varianta"
+      label_wood: "Druh"
+      label_length: "Délka"
+      label_amount: "Množství"
+      label_product: "Výrobek"
+      label_size: "Rozměr"
+      label_pieces: "Množství (ks)"
+      loose: "Volně ložené"
+      stacked: "Skládané"
+      unit_prm: "PRM"
+      add_row: "+ Přidat další položku"
+      remove_row: "Odebrat položku"
+      rest_hint: "Zbytek údajů (kontakt, poznámku) doplníte v košíku."
+      price_label: "Orientační cena"
+      price_hint: "Doprava se upřesní v košíku podle adresy."
+      submit: "Vložit do košíku"
+      eshop_link: "Nebo projít celý e-shop →"
+      custom_link: "Jiný rozměr nebo množství? Objednávka na míru →"
+      reviews_more: "Další recenze"
+      added: "Vloženo do košíku. Dopravu a údaje doplníte v dalších krocích."
+      nothing_added: "Vybrané zboží už není skladem. Vyberte prosím jiné."
     index:
       hero_title_accent: "KVALITNÍ DŘEVO"
       hero_title_rest: "PRO DOMOV, DÍLNU I STAVBU"
       hero_text: "Jsme rodinná pila s 30letou tradicí. Zajistíme pro vás kompletní zpracování palivového dřeva i stavebního a truhlářského řeziva. Vše s rychlým dovozem po celé Jižní Moravě a severním Rakousku."
-      btn_eshop: "DO ESHOPU"
-      btn_vyroba: "OBJEDNÁVKA"
       reviews_count: "(11+ recenzí)"
       features:
         doprava: "Vlastní<br>doprava"
@@ -420,6 +449,7 @@ cs:
       google_review_like: "Líbí se"
 
   kontakt:
+    objednavka_title: "Objednávka na míru"
     availability:
       available: "Dostupné"
       unavailable: "Nedostupné"

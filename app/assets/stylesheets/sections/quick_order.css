@@ -1,0 +1,291 @@
+/* "Rychlá objednávka" in the home page's hero (home/_quick_order). */
+.quick-order {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.quick-order-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.quick-order-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: #2C8FFF;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.quick-order-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.quick-order-heading h2 {
+    margin: 0;
+    white-space: nowrap;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #000000;
+}
+
+.quick-order-heading p {
+    margin: 2px 0 0;
+    font-size: 0.8rem;
+    color: #555555;
+}
+
+.quick-order-tabs {
+    display: flex;
+    flex-shrink: 0;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 8px;
+    background: #f0f1f3;
+}
+
+.quick-order-tab {
+    border: none;
+    background: transparent;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #222222;
+    cursor: pointer;
+}
+
+.quick-order-tab.active {
+    background: #2C8FFF;
+    color: #ffffff;
+}
+
+.quick-order-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.quick-order-section {
+    border: none;
+    margin: 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f0f1f3;
+    min-width: 0;
+}
+
+.quick-order-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Four boxes and the × in a line; the captions only over the first row. */
+.quick-order-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr) 32px;
+    gap: 8px;
+    align-items: end;
+}
+
+.quick-order-row + .quick-order-row .quick-order-label {
+    display: none;
+}
+
+.quick-order-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.quick-order-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #222222;
+}
+
+.quick-order-field select,
+.quick-order-field input {
+    width: 100%;
+    height: 38px;
+    padding: 0 8px;
+    border: 1px solid #c9ccd1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font: inherit;
+    font-size: 0.9rem;
+    color: #000000;
+    box-sizing: border-box;
+}
+
+.quick-order-field select {
+    appearance: none;
+    padding-right: 22px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23000'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    text-overflow: ellipsis;
+}
+
+.quick-order-field select:focus,
+.quick-order-field input:focus {
+    outline: 2px solid #2C8FFF;
+    outline-offset: 0;
+    border-color: #2C8FFF;
+}
+
+.quick-order-remove {
+    width: 32px;
+    height: 38px;
+    border: 1px solid #2C8FFF;
+    border-radius: 6px;
+    background: transparent;
+    color: #2C8FFF;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.quick-order-remove:hover {
+    background: #2C8FFF;
+    color: #ffffff;
+}
+
+.quick-order-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.quick-order-add {
+    border: 1px dashed #2C8FFF;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #2C8FFF;
+    padding: 8px 12px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.quick-order-hint {
+    font-size: 0.8rem;
+    color: #555555;
+}
+
+.quick-order-total {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.quick-order-total div {
+    display: flex;
+    flex-direction: column;
+}
+
+.quick-order-total strong {
+    color: #000000;
+}
+
+.quick-order-total small {
+    font-size: 0.8rem;
+    color: #555555;
+}
+
+.quick-order-total-amount {
+    font-size: 1.4rem;
+    white-space: nowrap;
+}
+
+.quick-order-submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    background: #2C8FFF;
+    color: #ffffff;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.quick-order-submit:hover {
+    background: #1A6FCC;
+}
+
+.quick-order-submit:disabled {
+    background: #9fc8f5;
+    cursor: default;
+}
+
+.quick-order-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+}
+
+.quick-order-links a {
+    color: #000000;
+    text-decoration: underline;
+}
+
+.quick-order-links a:hover {
+    color: #2C8FFF;
+}
+
+/* Phones: two boxes per line, each with its caption. */
+@media (max-width: 600px) {
+    .quick-order-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-bottom: 10px;
+        border-bottom: 1px solid #d5d8dd;
+    }
+
+    .quick-order-row:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .quick-order-row + .quick-order-row .quick-order-label {
+        display: block;
+    }
+
+    .quick-order-remove {
+        grid-column: 1 / -1;
+        width: 100%;
+        height: 32px;
+    }
+
+    .quick-order-tabs {
+        width: 100%;
+        flex-shrink: 1;
+    }
+
+    .quick-order-tab {
+        flex: 1;
+    }
+}

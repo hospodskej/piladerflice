@@ -1,0 +1,54 @@
+<%# "Rychlá objednávka": firewood or lumber from stock straight into the cart.
+    The rows are built by quick_order_controller.js from the catalogue. %>
+<% if catalog.any? %>
+  <% labels = t("home.quick_order").slice(:loose, :stacked, :unit_prm, :remove_row, :label_variant, :label_wood, :label_length, :label_amount, :label_product, :label_size, :label_pieces) %>
+  <div class="quick-order" data-controller="quick-order"
+       data-quick-order-catalog-value="<%= catalog.to_json %>"
+       data-quick-order-labels-value="<%= labels.to_json %>">
+    <div class="quick-order-head">
+      <span class="quick-order-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+      </span>
+      <div class="quick-order-heading">
+        <h2><%= t("home.quick_order.title") %></h2>
+        <p><%= t("home.quick_order.subtitle") %></p>
+      </div>
+      <div class="quick-order-tabs">
+        <% [["firewood", catalog.firewood], ["lumber", catalog.lumber]].each_with_index do |(kind, products), index| %>
+          <% next if products.empty? %>
+          <button type="button" class="quick-order-tab<%= " active" if index.zero? || catalog.firewood.empty? %>"
+                  data-kind="<%= kind %>" data-quick-order-target="tab" data-action="quick-order#switch"
+                  aria-pressed="<%= index.zero? || catalog.firewood.empty? %>"><%= t("home.quick_order.tab_#{kind}") %></button>
+        <% end %>
+      </div>
+    </div>
+
+    <%= form_with url: quick_order_path, method: :post, class: "quick-order-form", data: { turbo: false, action: "submit->quick-order#submit" } do %>
+      <% %w[firewood lumber].each do |kind| %>
+        <fieldset class="quick-order-section" data-kind="<%= kind %>" data-quick-order-target="section">
+          <div class="quick-order-rows" data-quick-order-target="rows"></div>
+        </fieldset>
+      <% end %>
+
+      <div class="quick-order-actions">
+        <button type="button" class="quick-order-add" data-action="quick-order#addRow"><%= t("home.quick_order.add_row") %></button>
+        <span class="quick-order-hint"><%= t("home.quick_order.rest_hint") %></span>
+      </div>
+
+      <div class="quick-order-total">
+        <div>
+          <strong><%= t("home.quick_order.price_label") %></strong>
+          <small><%= t("home.quick_order.price_hint") %></small>
+        </div>
+        <strong class="quick-order-total-amount" data-quick-order-target="total" aria-live="polite"><%= ExchangeRateService.display_amount(0) %></strong>
+      </div>
+
+      <button type="submit" class="quick-order-submit" data-quick-order-target="submit"><%= t("home.quick_order.submit") %></button>
+    <% end %>
+
+    <div class="quick-order-links">
+      <%= link_to t("home.quick_order.eshop_link"), eshop_path %>
+      <%= link_to t("home.quick_order.custom_link"), objednavka_path %>
+    </div>
+  </div>
+<% end %>

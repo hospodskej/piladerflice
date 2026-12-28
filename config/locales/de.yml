@@ -13,6 +13,9 @@ de:
     kontakt: "Kontakt"
 
   meta:
+    objednavka:
+      title: "Bestellung nach Maß"
+      description: "Unverbindliche Anfrage für Brennholz und Schnittholz nach Maß. Schreiben Sie uns, was Sie brauchen, und das Sägewerk Derflice schickt Ihnen ein Angebot inklusive Lieferung."
     home:
       title: "Pila Derflice – Brennholz und Schnittholz bei Znojmo"
       description: "Familiensägewerk Derflice bei Znojmo: Brennholz, Bau- und Tischlerschnittholz, Sägespäne und Hackschnitzel. Schnelle Lieferung in Südmähren und Nordösterreich."
@@ -170,6 +173,7 @@ de:
     sluzby: "Dienstleistungen"
     cenik: "Preisliste"
     kontakt: "Kontakt"
+    objednavka: "Bestellung nach Maß"
     open_menu: "Menü öffnen"
     close_menu: "Menü schließen"
     toggle_theme: "Dunklen/hellen Modus umschalten"
@@ -319,6 +323,7 @@ de:
     vyrobni_zbytky: "Produktionsreste"
     sluzby: "Dienstleistungen"
     kontakt: "Kontakt"
+    objednavka: "Bestellung nach Maß"
     eshop: "Onlineshop"
 
   footer:
@@ -343,12 +348,36 @@ de:
       okrasne_kamenivo: "Ziersteine"
 
   home:
+    quick_order:
+      title: "Schnellbestellung"
+      subtitle: "Holz wählen, Preis berechnen und in den Warenkorb legen"
+      tab_firewood: "Brennholz"
+      tab_lumber: "Bauholz"
+      label_variant: "Variante"
+      label_wood: "Holzart"
+      label_length: "Länge"
+      label_amount: "Menge"
+      label_product: "Produkt"
+      label_size: "Maß"
+      label_pieces: "Menge (Stk.)"
+      loose: "Lose geschüttet"
+      stacked: "Gestapelt"
+      unit_prm: "Rm"
+      add_row: "+ Weitere Position hinzufügen"
+      remove_row: "Position entfernen"
+      rest_hint: "Die übrigen Angaben (Kontakt, Anmerkung) ergänzen Sie im Warenkorb."
+      price_label: "Richtpreis"
+      price_hint: "Die Lieferung wird im Warenkorb nach Ihrer Adresse berechnet."
+      submit: "In den Warenkorb"
+      eshop_link: "Oder den ganzen E-Shop ansehen →"
+      custom_link: "Anderes Maß oder andere Menge? Bestellung nach Maß →"
+      reviews_more: "Weitere Bewertungen"
+      added: "In den Warenkorb gelegt. Lieferung und Angaben ergänzen Sie in den nächsten Schritten."
+      nothing_added: "Die gewählte Ware ist nicht mehr vorrätig. Bitte wählen Sie etwas anderes."
     index:
       hero_title_accent: "HOCHWERTIGES HOLZ"
       hero_title_rest: "FÜR ZUHAUSE, WERKSTATT UND BAU"
       hero_text: "Wir sind eine Familiensägerei mit 30-jähriger Tradition. Wir übernehmen für Sie die komplette Verarbeitung von Brennholz sowie Bau- und Tischlerschnittholz. Mit schneller Lieferung in ganz Südmähren und Nordösterreich."
-      btn_eshop: "ZUM SHOP"
-      btn_vyroba: "BESTELLUNG"
       reviews_count: "(11+ Bewertungen)"
       features:
         doprava: "Eigene<br>Lieferung"
@@ -420,6 +449,7 @@ de:
       google_review_like: "Gefällt mir"
 
   kontakt:
+    objednavka_title: "Bestellung nach Maß"
     availability:
       available: "Verfügbar"
       unavailable: "Nicht verfügbar"

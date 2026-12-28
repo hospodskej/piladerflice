@@ -1,21 +1,37 @@
+/* Left: the intro, the reviews and the quick order; right: the promo and the
+   top categories; under both, the six features. */
 .hero-section {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
-        "intro promo"
-        "trust categories";
+        "main side"
+        "features features";
     column-gap: 40px;
-    row-gap: 40px;
+    row-gap: 56px;
     padding: 0;
 }
 
+.hero-main {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.hero-side {
+    grid-area: side;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-width: 0;
+}
+
 .hero-intro {
-    grid-area: intro;
     max-width: 650px;
     width: 100%;
     display: flex;
     flex-direction: column;
-    align-self: end;
 }
 
 .hero-intro h1 {
@@ -34,62 +50,40 @@
     font-size: 1.15rem;
     line-height: 1.6;
     color: #333333;
-    margin: 0 0 32px 0;
+    margin: 0;
     text-align: justify;
-}
-
-.domu-buttons {
-    display: flex;
-    gap: 20px;
-}
-
-.btn-eshop, .btn-vyroba {
-    flex: 1;
-    padding: 16px 20px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    text-align: center;
-    border-radius: 6px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.btn-eshop {
-    background-color: #2C8FFF;
-    color: #ffffff;
-    border: none;
-    text-decoration: none;
-    transition: background-color 0.2s;
-}
-
-.btn-eshop:hover {
-    background-color: #1A6FCC;
-}
-
-.btn-vyroba {
-    background-color: transparent;
-    color: #000000;
-    border: 1px solid #000000;
-    text-decoration: none;
-    transition: background-color 0.2s;
-}
-
-.btn-vyroba:hover {
-    background-color: rgba(0, 0, 0, 0.05);
-}
-
-.hero-trust {
-    grid-area: trust;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
 }
 
 .reviews {
     display: flex;
     align-items: center;
     gap: 20px;
+}
+
+.hero-reviews {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px 12px 8px 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.hero-reviews-more {
+    margin-left: auto;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #2C8FFF;
+    color: #ffffff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 30px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.hero-reviews-more:hover {
+    background: #1A6FCC;
 }
 
 .google-logo {
@@ -123,11 +117,11 @@
 }
 
 .features {
+    grid-area: features;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 15px;
-    margin-top: 24px;
 }
 
 .feature-card {
@@ -159,10 +153,10 @@
 }
 
 .akcni-product-card {
-    grid-area: promo;
     position: relative;
     width: 100%;
     max-width: 650px;
+    min-height: 320px;
 }
 
 .akcni-media {
@@ -277,10 +271,9 @@
 }
 
 @media (max-width: 992px) {
-    .hero-intro,
-    .akcni-product-card,
-    .hero-trust,
-    .top-categories-section {
+    .hero-main,
+    .hero-side,
+    .hero-features {
         margin: 0 auto;
         width: 100%;
         max-width: 650px;
@@ -289,20 +282,15 @@
     .hero-section {
         display: flex;
         flex-direction: column;
-        gap: 60px;
+        gap: 48px;
     }
 
-    .hero-intro {
-        align-self: auto;
+    .akcni-product-card {
+        min-height: 0;
     }
 
     .hero-intro h1 {
         font-size: 2.2rem;
-    }
-
-    .domu-buttons {
-        flex-direction: column;
-        width: 100%;
     }
 
     .features {

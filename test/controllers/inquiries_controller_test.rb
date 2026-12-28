@@ -21,7 +21,7 @@ class InquiriesControllerTest < ActionDispatch::IntegrationTest
       end
     end
 
-    assert_redirected_to kontakt_path(anchor: "kalkulace")
+    assert_redirected_to objednavka_path(anchor: "kalkulace")
     assert_equal "Děkujeme, poptávku jsme přijali. Ozveme se vám co nejdříve.", flash[:notice]
 
     inquiry = Inquiry.last
@@ -70,7 +70,7 @@ class InquiriesControllerTest < ActionDispatch::IntegrationTest
       post inquiries_path, params: valid_params.except(:items)
       post inquiries_path, params: valid_params.merge(items: { bogus: { druh: [ "Dub" ] } })
     end
-    assert_redirected_to kontakt_path(anchor: "kalkulace")
+    assert_redirected_to objednavka_path(anchor: "kalkulace")
   end
 
   test "create redirects with an error when required fields are missing" do
@@ -78,12 +78,12 @@ class InquiriesControllerTest < ActionDispatch::IntegrationTest
       post inquiries_path, params: valid_params.except(:telefon)
     end
 
-    assert_redirected_to kontakt_path(anchor: "kalkulace")
+    assert_redirected_to objednavka_path(anchor: "kalkulace")
     assert_equal "Poptávku se nepodařilo odeslat. Vyplňte prosím jméno, příjmení, e-mail a telefon.", flash[:alert]
   end
 
   test "the form lets the customer switch both categories on" do
-    get kontakt_path
+    get objednavka_path
 
     assert_select ".toggle-btn[data-target=palivove][aria-pressed=true]"
     assert_select ".toggle-btn[data-target=stavebni][aria-pressed=false]"
@@ -120,7 +120,7 @@ class InquiriesControllerTest < ActionDispatch::IntegrationTest
     assert_difference -> { Inquiry.count }, 1 do
       post inquiries_path, params: valid_params
     end
-    assert_redirected_to kontakt_path(anchor: "kalkulace")
+    assert_redirected_to objednavka_path(anchor: "kalkulace")
   ensure
     InquiryMailer.singleton_class.remove_method(:customer_confirmation) if InquiryMailer.singleton_class.method_defined?(:customer_confirmation, false)
   end
@@ -138,7 +138,7 @@ class InquiriesControllerTest < ActionDispatch::IntegrationTest
           post inquiries_path, params: params
         end
       end
-      assert_redirected_to kontakt_path(anchor: "kalkulace")
+      assert_redirected_to objednavka_path(anchor: "kalkulace")
       assert_equal "Děkujeme, poptávku jsme přijali. Ozveme se vám co nejdříve.", flash[:notice]
     end
   end
@@ -159,8 +159,8 @@ class InquiriesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "the kontakt form carries the bot trap" do
-    get kontakt_path
+  test "the inquiry form carries the bot trap" do
+    get objednavka_path
     assert_select "#kalkulace-form input[name=kontrolni_pole]"
     assert_select "#kalkulace-form input[type=hidden][name=form_token]"
   end

@@ -6,16 +6,16 @@ class InquiriesController < ApplicationController
 
   def create
     # A bot sees the same success message; nothing is saved or sent.
-    return redirect_to(kontakt_path(anchor: "kalkulace"), notice: t("kontakt.inquiry_success")) if bot_submission?
+    return redirect_to(objednavka_path(anchor: "kalkulace"), notice: t("kontakt.inquiry_success")) if bot_submission?
 
     @inquiry = Inquiry.new(inquiry_attributes)
 
     if @inquiry.save
       deliver_inquiry_notification(@inquiry)
-      redirect_to kontakt_path(anchor: "kalkulace"), notice: t("kontakt.inquiry_success")
+      redirect_to objednavka_path(anchor: "kalkulace"), notice: t("kontakt.inquiry_success")
     else
       message = @inquiry.errors.of_kind?(:base, :links) ? t("kontakt.inquiry_links_error") : t("kontakt.inquiry_error")
-      redirect_to kontakt_path(anchor: "kalkulace"), alert: message
+      redirect_to objednavka_path(anchor: "kalkulace"), alert: message
     end
   end
 

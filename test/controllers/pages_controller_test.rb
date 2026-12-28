@@ -29,8 +29,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "footer a[href=?]", privacy_policy_path
   end
 
-  test "contact form and registration link to the privacy policy" do
-    get kontakt_url
+  test "the inquiry form and registration link to the privacy policy" do
+    get objednavka_url
     assert_select ".consent-text a[href=?]", privacy_policy_path
     get new_registration_url
     assert_select ".auth-privacy-note a[href=?]", privacy_policy_path

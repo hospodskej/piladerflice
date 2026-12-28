@@ -8,7 +8,7 @@ class LegacyRedirectsTest < ActionDispatch::IntegrationTest
     "/produkt/palivove-drevo-tvrde-akat/" => "/eshop/akat",
     "/produkt/hranoly/" => "/eshop/tramy",
     "/produkt/okrasne-kamenivo/" => "/eshop/okrasne_kamenivo",
-    "/zakazkova-vyroba/" => "/kontakt#kalkulace",
+    "/zakazkova-vyroba/" => "/objednavka",
     "/zasady-cookies-eu/" => "/zasady-cookies",
     "/de/" => "/at",
     "/de/sortiment/brennholz/" => "/at/sortiment/palivove-drevo",

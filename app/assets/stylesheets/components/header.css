@@ -91,6 +91,31 @@
     gap: 30px;
 }
 
+.nav-links .nav-link {
+    white-space: nowrap;
+}
+
+/* Seven items: closer together and a little smaller before the phone menu. */
+@media (min-width: 993px) and (max-width: 1360px) {
+    .nav-links {
+        gap: 18px;
+    }
+
+    .nav-links .nav-link {
+        font-size: 17px;
+    }
+}
+
+@media (min-width: 993px) and (max-width: 1140px) {
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links .nav-link {
+        font-size: 15px;
+    }
+}
+
 .nav-link {
     text-decoration: none;
     color: #111;

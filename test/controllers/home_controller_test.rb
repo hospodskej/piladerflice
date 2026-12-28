@@ -69,13 +69,48 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_equal [smrk.title, "Dub test"], css_select("h4.product-title").map { |el| el.text.strip }
   end
 
-  test "the hero buttons read Do eshopu and Objednávka" do
+  test "the hero offers the quick order with what is in stock" do
     get root_url
-    assert_select ".btn-eshop", text: "DO ESHOPU"
-    assert_select ".btn-vyroba[href='/kontakt#kalkulace']", text: "OBJEDNÁVKA"
+    assert_select ".quick-order form[action=?]", quick_order_path
+    assert_select ".quick-order-tab[data-kind=firewood]", text: "Palivové dřevo"
+    assert_select ".quick-order-tab[data-kind=lumber]", text: "Stavební řezivo"
+    assert_select ".quick-order-links a[href=?]", eshop_path
+    assert_select ".quick-order-links a[href=?]", objednavka_path
+
+    catalog = JSON.parse(css_select(".quick-order").first["data-quick-order-catalog-value"])
+    smrk = catalog["firewood"].find { |product| product["title"] == "Smrk" }
+    assert_equal "Měkké dřevo", smrk["hardness"]
+    assert_equal [catalog_variants(:smrk_kontejner_100cm).id], smrk["groups"]["kontejner"].map { |v| v["id"] }, "out of stock left out"
+    assert_equal({ "id" => catalog_variants(:smrk_bedny).id, "price" => catalog_variants(:smrk_bedny).customer_price_czk, "exact" => true, "length" => "50 cm", "amount" => 1 },
+                 smrk["groups"]["bedny"].first)
+    assert_equal "100×100 mm", catalog["lumber"].find { |product| product["title"] == "Trámy" }["variants"].first["size"]
+    assert_equal "czk", catalog["currency"]
 
     get "/at"
-    assert_select ".btn-vyroba", text: "BESTELLUNG"
+    assert_select ".quick-order-tab[data-kind=firewood]", text: "Brennholz"
+    catalog = JSON.parse(css_select(".quick-order").first["data-quick-order-catalog-value"])
+    assert_equal "eur", catalog["currency"]
+    assert_equal "Fichte", catalog["firewood"].first["title"]
+  end
+
+  test "the header leads to the custom order page" do
+    get root_url
+    assert_select ".desktop-nav a.nav-link[href=?]", objednavka_path, text: "Objednávka na míru"
+    assert_select ".mobile-sidebar a.nav-link[href=?]", objednavka_path
+    get "/at"
+    assert_select ".desktop-nav a.nav-link[href=?]", "/at/objednavka", text: "Bestellung nach Maß"
+  end
+
+  test "the inquiry form moved from Kontakt to its own page" do
+    get kontakt_url
+    assert_select "#kalkulace-form", count: 0
+    assert_select ".cenik-section"
+
+    get objednavka_url
+    assert_response :success
+    assert_select "h1", text: "Objednávka na míru"
+    assert_select "#kalkulace-form[action=?]", inquiries_path
+    assert_select "title", text: /Objednávka na míru/
   end
 
   test "product pages render every display template" do
@@ -179,16 +214,16 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select ".cenik-sluzba-box", text: /35/, count: 0
   end
 
-  test "kontakt renders the kalkulace form with both category field sets" do
-    get kontakt_url
+  test "the custom order page renders the kalkulace form with both category field sets" do
+    get objednavka_url
     assert_response :success
     assert_select "fieldset.kalkulace-fields-section", count: InquiryFormOption::CATEGORIES.size
     assert_select "select[name='items[palivove][varianta][]'] option", text: inquiry_form_options(:palivove_varianta_skladane).value
     assert_select "select[name='items[stavebni][polozka][]'] option", text: inquiry_form_options(:stavebni_polozka_tram).value
   end
 
-  test "kontakt only offers the custom option on palivove's mnozstvi field" do
-    get kontakt_url
+  test "the custom order page only offers the custom option on palivove's mnozstvi field" do
+    get objednavka_url
     assert_response :success
 
     assert_select "select[name='items[palivove][varianta][]'] option[value='__custom__']", count: 0
@@ -306,7 +341,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "the inquiry form asks for name, then contact, then address, in reading order" do
-    get kontakt_url
+    get objednavka_url
 
     labels = css_select("#kalkulace-form .kalkulace-grid-2 > .form-group label").map { |l| l.text.strip }
     assert_equal ["Jméno", "Příjmení", "E-mail", "Telefon", "Ulice", "Číslo popisné", "Město", "PSČ"], labels
@@ -361,7 +396,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "each box in the inquiry form carries its own name for phones" do
-    get kontakt_url
+    get objednavka_url
 
     assert_equal %w[Varianta Druh Délka Množství],
                  css_select("[data-category=palivove] .kalkulace-row .kalkulace-field-label").map { |l| l.text.strip }

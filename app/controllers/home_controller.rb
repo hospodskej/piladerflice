@@ -5,6 +5,7 @@ class HomeController < ApplicationController
 
   def index
     @hero_promo = Promo.weekly_pick
+    @quick_order = QuickOrderCatalog.new
     @sluzby = Service.all
     @zajimavosti = FaqItem.ordered.with_attached_image.to_a
     @faq_categories = FaqCategory.ordered.includes(:questions).select { |category| category.questions.any? }
@@ -23,6 +24,11 @@ class HomeController < ApplicationController
     @vyrobni_zbytky = pricelist.fetch("zbytky", [])
     @kamenivo_item = pricelist.fetch("kamenivo", []).first
     @sluzby_cenik = pricelist.fetch("sluzby", [])
+  end
+
+  # The custom order form ("Objednávka na míru"): an inquiry, priced by
+  # Štěpán, for what the e-shop doesn't sell as it is.
+  def objednavka
     @kalkulace_options = InquiryFormOption.ordered.group_by(&:category).transform_values { |options| options.group_by(&:field) }
   end
 

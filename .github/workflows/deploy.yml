@@ -44,7 +44,15 @@ jobs:
       ORDER_NOTIFICATION_EMAIL: ${{ secrets.ORDER_NOTIFICATION_EMAIL }}
       ORS_API_KEY: ${{ secrets.ORS_API_KEY }}
       DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+      ACTIVE_RECORD_ENCRYPTION_KEY: ${{ secrets.ACTIVE_RECORD_ENCRYPTION_KEY }}
     steps:
+      # Without it the site can't read the customer data and won't start.
+      - name: Check the encryption key is set
+        run: |
+          if [ -z "$ACTIVE_RECORD_ENCRYPTION_KEY" ]; then
+            echo "::error::Add the ACTIVE_RECORD_ENCRYPTION_KEY secret first (README, Encryption). Nothing was deployed."
+            exit 1
+          fi
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:

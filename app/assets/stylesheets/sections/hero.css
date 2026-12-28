@@ -1,30 +1,71 @@
-/* Left: the intro, the reviews and the quick order; right: the promo and the
-   top categories; under both, the six features. */
+/* Two rows that line up across: the intro and reviews beside the promo, the
+   quick order beside the top categories; under both, the six features. */
 .hero-section {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
-        "main side"
+        "lead promo"
+        "order categories"
         "features features";
     column-gap: 40px;
-    row-gap: 56px;
+    row-gap: 28px;
     padding: 0;
 }
 
-.hero-main {
-    grid-area: main;
+.hero-lead {
+    grid-area: lead;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: 20px;
     min-width: 0;
 }
 
-.hero-side {
-    grid-area: side;
+.hero-order {
+    grid-area: order;
+    display: flex;
+    min-width: 0;
+}
+
+.hero-order .quick-order {
+    flex: 1;
+}
+
+.hero-promo {
+    grid-area: promo;
+    display: flex;
+    min-width: 0;
+}
+
+.hero-categories {
+    grid-area: categories;
+    display: flex;
+    min-width: 0;
+}
+
+/* The tiles stretch to the quick order's height. */
+.hero-categories .top-categories-section {
     display: flex;
     flex-direction: column;
-    gap: 28px;
-    min-width: 0;
+    max-width: none;
+}
+
+.hero-categories .top-categories-grid {
+    flex: 1;
+}
+
+.hero-categories .top-categories-image-link {
+    flex: 1;
+    min-height: 120px;
+}
+
+.hero-categories .top-categories-image {
+    height: 100%;
+    aspect-ratio: auto;
+}
+
+.hero-features {
+    margin-top: 28px;
 }
 
 .hero-intro {
@@ -155,8 +196,7 @@
 .akcni-product-card {
     position: relative;
     width: 100%;
-    max-width: 650px;
-    min-height: 320px;
+    min-height: 280px;
 }
 
 .akcni-media {
@@ -271,8 +311,10 @@
 }
 
 @media (max-width: 992px) {
-    .hero-main,
-    .hero-side,
+    .hero-lead,
+    .hero-order,
+    .hero-promo,
+    .hero-categories,
     .hero-features {
         margin: 0 auto;
         width: 100%;
@@ -283,6 +325,20 @@
         display: flex;
         flex-direction: column;
         gap: 48px;
+    }
+
+    .hero-lead { order: 1; }
+    .hero-order { order: 2; margin-top: -28px; }
+    .hero-promo { order: 3; }
+    .hero-categories { order: 4; }
+    .hero-features { order: 5; margin-top: 0; }
+
+    .hero-categories .top-categories-image-link {
+        flex: none;
+    }
+
+    .hero-categories .top-categories-image {
+        aspect-ratio: 4 / 3;
     }
 
     .akcni-product-card {

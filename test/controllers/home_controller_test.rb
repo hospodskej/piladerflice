@@ -69,19 +69,26 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_equal [smrk.title, "Dub test"], css_select("h4.product-title").map { |el| el.text.strip }
   end
 
-  test "the live site keeps the previous hero until the new one is approved" do
-    with_quick_order_hero(false) do
-      get root_url
-      assert_select ".quick-order", count: 0
-      assert_select ".hero-section.hero-quick", count: 0
-      assert_select ".btn-eshop", text: "DO ESHOPU"
-      assert_select ".btn-vyroba[href=?]", objednavka_path, text: "OBJEDNÁVKA"
-      assert_select ".let-zkusenosti-section", text: "Již přes 30 let zkušeností"
-      assert_select ".hero-zkusenosti", count: 0
+  test "the home page holds up when only part of the shop is in stock" do
+    lumber = CatalogVariant.joins(:catalog_product).where(catalog_products: { template: "lumber" })
+    lumber.update_all(in_stock: false)
+    get root_url
+    assert_response :success
+    assert_select ".quick-order-tab", count: 1
+    assert_select ".quick-order-tab.active[data-kind=firewood]"
 
-      get "/at"
-      assert_select ".btn-vyroba[href=?]", "/at/objednavka", text: "BESTELLUNG"
-    end
+    CatalogVariant.update_all(in_stock: false)
+    lumber.first.update_columns(in_stock: true)
+    get root_url
+    assert_response :success
+    assert_select ".quick-order-tab", count: 1
+    assert_select ".quick-order-tab.active[data-kind=lumber]"
+
+    CatalogVariant.update_all(in_stock: false)
+    get "/at"
+    assert_response :success
+    assert_select ".quick-order", count: 0
+    assert_select ".hero-quick .hero-categories .top-categories-item", count: 3, message: "the rest of the hero stays"
   end
 
   test "the hero offers the quick order with what is in stock" do
@@ -443,13 +450,5 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     counter = ->(*, payload) { count += 1 unless payload[:name].in?(["SCHEMA", "TRANSACTION"]) || payload[:cached] }
     ActiveSupport::Notifications.subscribed(counter, "sql.active_record", &block)
     count
-  end
-
-  def with_quick_order_hero(shown)
-    before = Rails.application.config.x.quick_order_hero
-    Rails.application.config.x.quick_order_hero = shown
-    yield
-  ensure
-    Rails.application.config.x.quick_order_hero = before
   end
 end

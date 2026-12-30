@@ -89,9 +89,10 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select ".quick-order form[action=?]", quick_order_path
     assert_select ".quick-order-tab[data-kind=firewood]", text: "Palivové dřevo"
     assert_select ".quick-order-tab[data-kind=lumber]", text: "Stavební řezivo"
-    assert_select ".quick-order-section[data-kind=firewood] .quick-order-columns span", count: 4 do |captions|
+    assert_select ".quick-order-section[data-kind=firewood] .quick-order-columns span:not(.quick-order-position)", count: 4 do |captions|
       assert_equal %w[Varianta Druh Délka Množství], captions.map { |caption| caption.text.strip }
     end
+    assert_select ".quick-order-columns .quick-order-position", count: 2, message: "each list has its item counter"
     assert_select ".quick-order-links a", count: 1
     assert_select ".quick-order-links a[href=?]", eshop_path
     assert_select ".hero-quick .feature-text", text: "Rychlé dodání"

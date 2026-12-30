@@ -15,6 +15,8 @@ const BEDNY = "bedny"
 const KONTEJNER = "kontejner"
 const MAX_MULTIPLE = 20
 const DEFAULT_PRM = 5
+// Items shown at once beside the top categories; more scroll (see the CSS).
+const VISIBLE_ROWS = 2
 // "33 cm", "3 000 mm", "2,5 PRM", "100×24 mm – I. třída": the number, the rest.
 const NUMBER_AND_UNIT = /^(\d+(?:[ \u00a0]\d{3})*(?:[.,]\d+)?(?:\s*[×x]\s*\d+(?:[.,]\d+)?)*)\s+(\D.*)$/
 
@@ -35,7 +37,10 @@ export default class extends Controller {
   }
 
   addRow() {
-    this.appendRow(this.activeSection)
+    const section = this.activeSection
+    if (!this.appendRow(section)) return
+    const rows = this.rowsIn(section)
+    rows.scrollTop = rows.scrollHeight
   }
 
   submit(event) {
@@ -123,14 +128,22 @@ export default class extends Controller {
     }
 
     this.rowsIn(section).append(row)
+    this.fit(section)
     this.refresh(row)
+    return row
   }
 
   removeRow(row) {
     const rows = row.parentElement
+    const section = rows.closest("fieldset")
     row.remove()
-    if (!rows.children.length) this.appendRow(rows.closest("fieldset"))
+    if (!rows.children.length) this.appendRow(section)
+    this.fit(section)
     this.update()
+  }
+
+  fit(section) {
+    section.classList.toggle("is-scrolling", this.rowsIn(section).children.length > VISIBLE_ROWS)
   }
 
   numberInput() {

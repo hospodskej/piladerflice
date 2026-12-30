@@ -87,6 +87,11 @@
     border-radius: 6px;
     background: #ececec;
     min-width: 0;
+    --quick-order-columns: minmax(0, 1.05fr) minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 0.95fr) 20px;
+}
+
+.quick-order-section[data-kind="lumber"] {
+    --quick-order-columns: minmax(0, 1.05fr) minmax(0, 1.4fr) minmax(0, 0.95fr) minmax(0, 0.8fr) 20px;
 }
 
 .quick-order-rows {
@@ -95,33 +100,86 @@
     gap: 8px;
 }
 
-/* Four boxes and the X in a line; the captions only over the first row. */
+/* Four boxes and the X in a line, under one line of captions. */
+.quick-order-columns,
 .quick-order-row {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 0.95fr) 20px;
+    grid-template-columns: var(--quick-order-columns);
     gap: 9px;
     align-items: end;
 }
 
-.quick-order-row[data-kind="lumber"] {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.4fr) minmax(0, 0.95fr) minmax(0, 0.8fr) 20px;
-}
-
-.quick-order-row + .quick-order-row .quick-order-label {
-    display: none;
+.quick-order-columns {
+    margin-bottom: 5px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #111111;
 }
 
 .quick-order-field {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 5px;
     min-width: 0;
 }
 
+/* Each box keeps its own caption for screen readers; on phones it shows. */
 .quick-order-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
     font-size: 0.68rem;
     font-weight: 700;
     color: #111111;
+}
+
+/* Beside the top categories two items fit; from the third on the list
+   scrolls, so the hero keeps its shape. The captions stay in place. */
+@media (min-width: 993px) {
+    .quick-order-section.is-scrolling .quick-order-rows {
+        max-height: 62px;
+        overflow-y: auto;
+        margin: -2px;
+        padding: 2px;
+    }
+
+    .quick-order-section.is-scrolling .quick-order-rows,
+    .quick-order-section.is-scrolling .quick-order-columns {
+        scrollbar-gutter: stable;
+    }
+
+    .quick-order-section.is-scrolling .quick-order-columns {
+        overflow: hidden;
+    }
+
+    /* A thin scroll bar that stays visible, so it's clear more items follow.
+       (Chrome and Safari draw it from these; Firefox from the rule below.) */
+    .quick-order-rows::-webkit-scrollbar,
+    .quick-order-columns::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .quick-order-rows::-webkit-scrollbar-track {
+        background: #d6d6d6;
+        border-radius: 3px;
+    }
+
+    .quick-order-rows::-webkit-scrollbar-thumb {
+        background: #2C8FFF;
+        border-radius: 3px;
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+        .quick-order-section.is-scrolling .quick-order-rows,
+        .quick-order-section.is-scrolling .quick-order-columns {
+            scrollbar-width: thin;
+            scrollbar-color: #2C8FFF #d6d6d6;
+        }
+    }
 }
 
 /* A drop-down: its face shows the choice, the real <select> lies over it,
@@ -360,8 +418,11 @@
         font-size: 0.85rem;
     }
 
-    .quick-order-row,
-    .quick-order-row[data-kind="lumber"] {
+    .quick-order-columns {
+        display: none;
+    }
+
+    .quick-order-row {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         padding-bottom: 10px;
         border-bottom: 1px solid #d5d8dd;
@@ -372,11 +433,13 @@
         border-bottom: none;
     }
 
-    .quick-order-row + .quick-order-row .quick-order-label {
-        display: block;
-    }
-
     .quick-order-label {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+        white-space: normal;
         font-size: 0.8rem;
     }
 

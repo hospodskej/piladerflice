@@ -26,6 +26,11 @@
     <%= form_with url: quick_order_path, method: :post, class: "quick-order-form", data: { turbo: false, action: "submit->quick-order#submit" } do %>
       <% %w[firewood lumber].each do |kind| %>
         <fieldset class="quick-order-section" data-kind="<%= kind %>" data-quick-order-target="section">
+          <div class="quick-order-columns" aria-hidden="true">
+            <% (kind == "lumber" ? %w[label_product label_size label_length label_pieces] : %w[label_variant label_wood label_length label_amount]).each do |label| %>
+              <span><%= t("home.quick_order.#{label}") %></span>
+            <% end %>
+          </div>
           <div class="quick-order-rows" data-quick-order-target="rows"></div>
         </fieldset>
       <% end %>

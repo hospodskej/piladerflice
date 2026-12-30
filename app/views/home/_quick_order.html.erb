@@ -1,13 +1,13 @@
 <%# "Rychlá objednávka": firewood or lumber from stock straight into the cart.
     The rows are built by quick_order_controller.js from the catalogue. %>
 <% if catalog.any? %>
-  <% labels = t("home.quick_order").slice(:loose, :stacked, :unit_prm, :remove_row, :label_variant, :label_wood, :label_length, :label_amount, :label_product, :label_size, :label_pieces) %>
+  <% labels = t("home.quick_order").slice(:loose, :stacked, :unit_prm, :remove_row, :label_variant, :label_wood, :label_length, :label_amount, :label_product, :label_size, :label_pieces, :unit_pieces) %>
   <div class="quick-order" data-controller="quick-order"
        data-quick-order-catalog-value="<%= catalog.to_json %>"
        data-quick-order-labels-value="<%= labels.to_json %>">
     <div class="quick-order-head">
       <span class="quick-order-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
       </span>
       <div class="quick-order-heading">
         <h2><%= t("home.quick_order.title") %></h2>
@@ -48,7 +48,6 @@
 
     <div class="quick-order-links">
       <%= link_to t("home.quick_order.eshop_link"), eshop_path %>
-      <%= link_to t("home.quick_order.custom_link"), objednavka_path %>
     </div>
   </div>
 <% end %>

@@ -76,6 +76,8 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
       assert_select ".hero-section.hero-quick", count: 0
       assert_select ".btn-eshop", text: "DO ESHOPU"
       assert_select ".btn-vyroba[href=?]", objednavka_path, text: "OBJEDNÁVKA"
+      assert_select ".let-zkusenosti-section", text: "Již přes 30 let zkušeností"
+      assert_select ".hero-zkusenosti", count: 0
 
       get "/at"
       assert_select ".btn-vyroba[href=?]", "/at/objednavka", text: "BESTELLUNG"
@@ -87,12 +89,16 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select ".quick-order form[action=?]", quick_order_path
     assert_select ".quick-order-tab[data-kind=firewood]", text: "Palivové dřevo"
     assert_select ".quick-order-tab[data-kind=lumber]", text: "Stavební řezivo"
+    assert_select ".quick-order-links a", count: 1
     assert_select ".quick-order-links a[href=?]", eshop_path
-    assert_select ".quick-order-links a[href=?]", objednavka_path
+    assert_select ".hero-quick .feature-text", text: "Rychlé dodání"
+    assert_select ".hero-quick .hero-zkusenosti", text: "Již přes 30 let zkušeností"
+    assert_select ".let-zkusenosti-section", count: 0, message: "the banner moved up into the hero"
 
     catalog = JSON.parse(css_select(".quick-order").first["data-quick-order-catalog-value"])
     smrk = catalog["firewood"].find { |product| product["title"] == "Smrk" }
     assert_equal "Měkké dřevo", smrk["hardness"]
+    assert_equal false, smrk["hard"]
     assert_equal [catalog_variants(:smrk_kontejner_100cm).id], smrk["groups"]["kontejner"].map { |v| v["id"] }, "out of stock left out"
     assert_equal({ "id" => catalog_variants(:smrk_bedny).id, "price" => catalog_variants(:smrk_bedny).customer_price_czk, "exact" => true, "length" => "50 cm", "amount" => 1 },
                  smrk["groups"]["bedny"].first)

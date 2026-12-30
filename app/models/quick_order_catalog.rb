@@ -15,6 +15,7 @@ class QuickOrderCatalog
       {
         title: product.title_i18n,
         hardness: (I18n.t("kontakt.hardness.#{product.hardness}") if product.hardness.present?),
+        hard: product.hardness == "hard",
         groups: variants.group_by(&:variant_group).transform_values do |group|
           group.map { |variant| price_fields(variant).merge(length: variant.length_label, amount: amount(variant)) }
         end

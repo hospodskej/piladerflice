@@ -1,13 +1,16 @@
-/* The new hero with the quick order (home/_hero_quick), on top of hero.css:
-   two rows that line up across, the intro and reviews beside the promo, the
-   quick order beside the top categories; under both, the six features. */
+/* The new hero with the quick order (home/_hero_quick), on top of hero.css
+   and categories.css: two rows that line up across, the intro and reviews
+   beside the promo, the quick order beside the top categories; under both
+   the six features and the "30 let" banner. */
 .hero-section.hero-quick {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
         "lead promo"
         "order categories"
-        "features features";
-    row-gap: 28px;
+        "features features"
+        "banner banner";
+    column-gap: 40px;
+    row-gap: 18px;
 }
 
 .hero-quick .hero-lead {
@@ -15,7 +18,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 20px;
+    gap: 18px;
     min-width: 0;
 }
 
@@ -24,8 +27,16 @@
     align-self: auto;
 }
 
+.hero-quick .hero-intro h1 {
+    font-size: 2.3rem;
+    line-height: 1.15;
+    margin: 0 0 22px 0;
+}
+
 .hero-quick .hero-intro p {
     margin: 0;
+    line-height: 1.3;
+    color: #1f1f1f;
 }
 
 .hero-quick .hero-order {
@@ -38,6 +49,57 @@
     flex: 1;
 }
 
+/* Reviews: one slim white bar, the "+" leads to the reviews further down. */
+.hero-reviews {
+    gap: 12px;
+    height: 40px;
+    padding: 0 8px 0 10px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.hero-reviews .google-logo {
+    width: 22px;
+}
+
+.hero-reviews svg {
+    width: 145px;
+    margin-right: -32px;
+}
+
+.hero-reviews .review-text {
+    gap: 10px;
+}
+
+.hero-reviews .review-text strong {
+    font-size: 19px;
+}
+
+.hero-reviews .review-text-accent {
+    font-size: 11.5px;
+}
+
+.hero-reviews-more {
+    margin-left: auto;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #2C8FFF;
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 25px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.hero-reviews-more:hover {
+    background: #1A6FCC;
+}
+
+/* Promo: a taller photo, a slimmer blue strip. */
 .hero-quick .hero-promo {
     grid-area: promo;
     display: flex;
@@ -46,24 +108,81 @@
 
 .hero-quick .akcni-product-card {
     max-width: none;
-    min-height: 280px;
+    min-height: 272px;
 }
 
+.hero-quick .badge {
+    top: -14px;
+    left: -9px;
+    padding: 4px 12px;
+    font-size: 1.05rem;
+    border-radius: 7px;
+}
+
+.hero-quick .product-info {
+    padding: 13px 16px 14px;
+    align-items: center;
+}
+
+.hero-quick .product-title {
+    margin: 0 0 5px 0;
+    font-size: 0.95rem;
+}
+
+.hero-quick .product-features {
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.hero-quick .product-features li {
+    padding-left: 14px;
+}
+
+.hero-quick .akcni-product-price {
+    gap: 9px;
+}
+
+.hero-quick .akcni-nabidka-price {
+    font-size: 0.95rem;
+}
+
+.hero-quick .akce-btn-eshop {
+    padding: 7px 18px;
+    font-size: 0.82rem;
+    border-radius: 5px;
+}
+
+/* Top categories: the tiles stretch to the quick order's height; white
+   buttons, the photo's frame and the button turn blue under the pointer. */
 .hero-quick .hero-categories {
     grid-area: categories;
     display: flex;
     min-width: 0;
 }
 
-/* The tiles stretch to the quick order's height. */
 .hero-quick .top-categories-section {
     display: flex;
     flex-direction: column;
     max-width: none;
 }
 
+.hero-quick .top-categories-title {
+    font-size: 1.25rem;
+    line-height: 1.2;
+    margin: 0 0 9px 0;
+}
+
+.hero-quick .top-categories-title .brand-blue {
+    font-size: 1.3rem;
+}
+
 .hero-quick .top-categories-grid {
     flex: 1;
+    gap: 22px;
+}
+
+.hero-quick .top-categories-item {
+    gap: 8px;
 }
 
 .hero-quick .top-categories-image-link {
@@ -74,37 +193,66 @@
 .hero-quick .top-categories-image {
     height: 100%;
     aspect-ratio: auto;
+    border-radius: 7px;
+    outline: 1px solid #2b2b2b;
+    outline-offset: -1px;
 }
 
-.hero-quick .hero-features {
-    grid-area: features;
-    margin-top: 28px;
-}
-
-.hero-reviews {
+.hero-quick .top-categories-button {
+    padding: 0 8px;
+    height: 32px;
+    line-height: 32px;
+    border: none;
+    border-radius: 5px;
     background: #ffffff;
-    border-radius: 10px;
-    padding: 8px 12px 8px 14px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    color: #111111;
+    font-size: 0.88rem;
+    font-weight: 500;
 }
 
-.hero-reviews-more {
-    margin-left: auto;
-    width: 30px;
-    height: 30px;
-    flex-shrink: 0;
-    border-radius: 50%;
+.hero-quick .top-categories-item:hover .top-categories-image {
+    outline: 2px solid #2C8FFF;
+    outline-offset: -2px;
+}
+
+.hero-quick .top-categories-item:hover .top-categories-button {
     background: #2C8FFF;
     color: #ffffff;
-    font-size: 1.4rem;
-    font-weight: 700;
-    line-height: 30px;
-    text-align: center;
-    text-decoration: none;
 }
 
-.hero-reviews-more:hover {
-    background: #1A6FCC;
+/* Features: each on one line, bold. */
+.hero-quick .hero-features {
+    grid-area: features;
+    margin-top: 95px;
+}
+
+.hero-quick .feature-item {
+    height: 50px;
+    margin-bottom: 26px;
+}
+
+.hero-quick .feature-item img {
+    height: 46px;
+    max-height: none;
+}
+
+.hero-quick .feature-text {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #111111;
+    white-space: nowrap;
+}
+
+.hero-zkusenosti {
+    grid-area: banner;
+    margin-top: 36px;
+    padding: 33px 20px;
+    border-radius: 10px;
+}
+
+.hero-zkusenosti h2 {
+    font-size: 1.9rem;
+    line-height: 1.2;
 }
 
 @media (max-width: 992px) {
@@ -112,7 +260,8 @@
     .hero-quick .hero-order,
     .hero-quick .hero-promo,
     .hero-quick .hero-categories,
-    .hero-quick .hero-features {
+    .hero-quick .hero-features,
+    .hero-quick .hero-zkusenosti {
         margin: 0 auto;
         width: 100%;
         max-width: 650px;
@@ -123,13 +272,22 @@
     }
 
     .hero-quick .hero-lead { order: 1; }
-    .hero-quick .hero-order { order: 2; margin-top: -28px; }
+    .hero-quick .hero-order { order: 2; margin-top: -30px; }
     .hero-quick .hero-promo { order: 3; }
     .hero-quick .hero-categories { order: 4; }
     .hero-quick .hero-features { order: 5; margin-top: 0; }
+    .hero-quick .hero-zkusenosti { order: 6; }
+
+    .hero-quick .hero-intro h1 {
+        font-size: 2.2rem;
+    }
 
     .hero-quick .akcni-product-card {
         min-height: 0;
+    }
+
+    .hero-quick .product-info {
+        align-items: flex-start;
     }
 
     .hero-quick .top-categories-image-link {
@@ -138,5 +296,19 @@
 
     .hero-quick .top-categories-image {
         aspect-ratio: 4 / 3;
+    }
+
+    .hero-quick .feature-text {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-zkusenosti {
+        padding: 20px 16px;
+    }
+
+    .hero-zkusenosti h2 {
+        font-size: 1.35rem;
     }
 }

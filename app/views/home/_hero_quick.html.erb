@@ -27,7 +27,7 @@
       </svg>
 
       <div class="review-text">
-        <strong>4.6 </strong><span class="review-text-accent"><%= t("home.index.reviews_count") %></span>
+        <strong>4.6 </strong><span class="review-text-accent"><%= t("home.quick_order.reviews_count") %></span>
       </div>
       <a href="#recenze" class="hero-reviews-more" aria-label="<%= t("home.quick_order.reviews_more") %>">+</a>
     </div>
@@ -40,7 +40,7 @@
   <div class="hero-promo">
     <% if @hero_promo %>
       <div class="akcni-product-card">
-        <div class="badge"><%= t("home.index.promo_badge") %></div>
+        <div class="badge"><%= t("home.quick_order.promo_badge") %></div>
         <div class="akcni-media">
           <%= image_tag_if_attached @hero_promo.image, alt: t("home.index.promo_alt"), class: "hero-image", loading: "eager", fetchpriority: "high" %>
           <div class="product-info">
@@ -68,7 +68,7 @@
 
       <% categories = [
         { name: t("home.index.categories.palivove_drevo"), img: "sortiment/palivove-drevo.webp", url: localized_path("/sortiment/palivove-drevo") },
-        { name: t("home.index.categories.stavebni_drevo"), img: "sortiment/stavebni-rezivo.webp", url: localized_path("/sortiment/stavebni-rezivo") },
+        { name: t("home.quick_order.category_stavebni"), img: "sortiment/stavebni-rezivo.webp", url: localized_path("/sortiment/stavebni-rezivo") },
         { name: t("home.index.categories.vyrobni_zbytky"), img: "sortiment/vyrobni-zbytky.webp", url: localized_path("/sortiment/vyrobni-zbytky") },
       ] %>
 
@@ -87,21 +87,25 @@
 
   <div class="features hero-features">
     <% features = [
-      { name: t("home.index.features.doprava"), img: "doprava.webp" },
-      { name: t("home.index.features.vyroba"), img: "vyroba.webp"},
-      { name: t("home.index.features.sortiment"), img: "sortiment.webp"},
-      { name: t("home.index.features.vyrobce"), img: "vyrobce.webp"},
-      { name: t("home.index.features.garance"), img: "garance.webp"},
-      { name: t("home.index.features.ceny"), img: "wallet.webp"}
+      { name: t("home.quick_order.features.doprava"), img: "doprava.webp" },
+      { name: t("home.quick_order.features.vyroba"), img: "vyroba.webp" },
+      { name: t("home.quick_order.features.sortiment"), img: "sortiment.webp" },
+      { name: t("home.quick_order.features.vyrobce"), img: "vyrobce.webp" },
+      { name: t("home.quick_order.features.kvalita"), img: "garance.webp" },
+      { name: t("home.quick_order.features.ceny"), img: "wallet.webp" }
     ] %>
 
     <% features.each do |feature| %>
       <div class="feature-card">
         <div class="feature-item">
-          <%= image_tag "features/#{feature[:img]}", alt: feature[:name] %>
+          <%= image_tag "features/#{feature[:img]}", alt: "" %>
         </div>
-        <span class="feature-text"><%= formatted_text(feature[:name]) %></span>
+        <span class="feature-text"><%= feature[:name] %></span>
       </div>
     <% end %>
+  </div>
+
+  <div class="let-zkusenosti-banner hero-zkusenosti">
+    <h2><%= t("home.index.zkusenosti_banner") %></h2>
   </div>
 </section>

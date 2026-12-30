@@ -1007,6 +1007,7 @@ html.dark-mode .quick-order {
 html.dark-mode .quick-order-heading p,
 html.dark-mode .quick-order-hint,
 html.dark-mode .quick-order-total small,
+html.dark-mode .quick-order-columns,
 html.dark-mode .quick-order-label {
     color: #a8adb5;
 }
@@ -1047,6 +1048,16 @@ html.dark-mode .quick-order-select:has(select:disabled) .quick-order-face {
 
 html.dark-mode .quick-order-suffix {
     color: #e8eaed;
+}
+
+html.dark-mode .quick-order-rows::-webkit-scrollbar-track {
+    background: #46464b;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    html.dark-mode .quick-order-section.is-scrolling .quick-order-rows {
+        scrollbar-color: #2C8FFF #46464b;
+    }
 }
 
 /* The new hero's top categories and features. */

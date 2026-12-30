@@ -350,7 +350,7 @@ de:
   home:
     quick_order:
       title: "Schnellbestellung"
-      subtitle: "Holz wählen, Preis berechnen und in den Warenkorb legen"
+      subtitle: "Wählen Sie ein Produkt, geben Sie Ihren Standort ein und berechnen Sie Ihre Bestellung"
       tab_firewood: "Brennholz"
       tab_lumber: "Bauholz"
       label_variant: "Variante"
@@ -359,7 +359,8 @@ de:
       label_amount: "Menge"
       label_product: "Produkt"
       label_size: "Maß"
-      label_pieces: "Menge (Stk.)"
+      label_pieces: "Menge"
+      unit_pieces: "Stk."
       loose: "Lose geschüttet"
       stacked: "Gestapelt"
       unit_prm: "Rm"
@@ -370,8 +371,17 @@ de:
       price_hint: "Die Lieferung wird im Warenkorb nach Ihrer Adresse berechnet."
       submit: "In den Warenkorb"
       eshop_link: "Oder den ganzen E-Shop ansehen →"
-      custom_link: "Anderes Maß oder andere Menge? Bestellung nach Maß →"
       reviews_more: "Weitere Bewertungen"
+      reviews_count: "(11+ Bewertungen)"
+      promo_badge: "Aktionsangebot"
+      category_stavebni: "Bauschnittholz"
+      features:
+        doprava: "Schnelle Lieferung"
+        vyroba: "Maßanfertigung"
+        sortiment: "Breites Sortiment"
+        vyrobce: "Lokaler Hersteller"
+        kvalita: "Qualitätsmaterial"
+        ceny: "Faire Preise"
       added: "In den Warenkorb gelegt. Lieferung und Angaben ergänzen Sie in den nächsten Schritten."
       nothing_added: "Die gewählte Ware ist nicht mehr vorrätig. Bitte wählen Sie etwas anderes."
     index:

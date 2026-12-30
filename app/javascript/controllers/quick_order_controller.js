@@ -8,9 +8,15 @@ import { Controller } from "@hotwired/stimulus"
 // variant covers the choice (a crate of 1 PRM) the amount is how many of it;
 // where there are several (containers of 5, 10, 13 PRM) it picks one.
 // Lumber: product → size → length, and a number of pieces.
+//
+// Each drop-down shows its choice over the real (see-through) <select>: the
+// value in blue, its unit or kind after it ("33" cm, "Akát" Tvrdé dřevo).
 const BEDNY = "bedny"
 const KONTEJNER = "kontejner"
 const MAX_MULTIPLE = 20
+const DEFAULT_PRM = 5
+// "33 cm", "3 000 mm", "2,5 PRM", "100×24 mm – I. třída": the number, the rest.
+const NUMBER_AND_UNIT = /^(\d+(?:[ \u00a0]\d{3})*(?:[.,]\d+)?(?:\s*[×x]\s*\d+(?:[.,]\d+)?)*)\s+(\D.*)$/
 
 export default class extends Controller {
   static targets = ["tab", "section", "rows", "total", "submit"]
@@ -82,14 +88,27 @@ export default class extends Controller {
       control.dataset.field = name
       control.addEventListener("change", () => this.refresh(row))
       control.addEventListener("input", () => this.refresh(row))
-      field.append(caption, control)
+      const box = document.createElement("span")
+      const extra = document.createElement("span")
+      extra.setAttribute("aria-hidden", "true")
+      if (name === "pieces") {
+        box.className = "quick-order-number"
+        extra.className = "quick-order-suffix"
+        extra.textContent = this.labelsValue.unit_pieces
+        box.append(control, extra)
+      } else {
+        box.className = "quick-order-select"
+        extra.className = "quick-order-face"
+        box.append(extra, control)
+      }
+      field.append(caption, box)
       row.append(field)
     })
 
     const remove = document.createElement("button")
     remove.type = "button"
     remove.className = "quick-order-remove"
-    remove.textContent = "×"
+    remove.textContent = "X"
     remove.setAttribute("aria-label", this.labelsValue.remove_row)
     remove.addEventListener("click", () => this.removeRow(row))
     row.append(remove)
@@ -140,8 +159,12 @@ export default class extends Controller {
     const groups = [BEDNY, KONTEJNER].filter((group) => products.some((product) => product.groups[group]?.length))
     const group = this.fill(row, "group", groups.map((g) => [g, g === BEDNY ? this.labelsValue.stacked : this.labelsValue.loose]))
 
-    const withGroup = products.map((product, index) => [product, index]).filter(([product]) => product.groups[group]?.length)
-    const productIndex = this.fill(row, "product", withGroup.map(([product, index]) => [String(index), product.title, product.hardness]))
+    // Hard woods first, each kind in alphabetical order.
+    const collator = new Intl.Collator(document.documentElement.lang || "cs")
+    const withGroup = products.map((product, index) => [product, index])
+      .filter(([product]) => product.groups[group]?.length)
+      .sort(([a], [b]) => (b.hard === true) - (a.hard === true) || collator.compare(a.title, b.title))
+    const productIndex = this.fill(row, "product", withGroup.map(([product, index]) => [String(index), product.title, product.hardness, product.title, product.hardness]))
     const variants = products[productIndex]?.groups[group] || []
 
     const lengths = this.byLength([...new Set(variants.map((variant) => variant.length))])
@@ -149,13 +172,14 @@ export default class extends Controller {
     const matching = variants.filter((variant) => variant.length === length)
     if (!matching.length) return null
 
+    // Unless the customer chose otherwise, 5 PRM where it is offered.
     const unit = this.labelsValue.unit_prm
     if (matching.length === 1) {
       const variant = matching[0]
-      const count = Number(this.fill(row, "amount", Array.from({ length: MAX_MULTIPLE }, (_, i) => [String(i + 1), `${this.number(variant.amount * (i + 1))} ${unit}`])))
+      const count = Number(this.fill(row, "amount", Array.from({ length: MAX_MULTIPLE }, (_, i) => [String(i + 1), `${this.number(variant.amount * (i + 1))} ${unit}`]), String(DEFAULT_PRM / variant.amount)))
       return { variant, quantity: count }
     }
-    const pick = this.fill(row, "amount", matching.map((variant, i) => [String(i), `${this.number(variant.amount)} ${unit}`]))
+    const pick = this.fill(row, "amount", matching.map((variant, i) => [String(i), `${this.number(variant.amount)} ${unit}`]), String(matching.findIndex((variant) => variant.amount === DEFAULT_PRM)))
     return { variant: matching[Number(pick)], quantity: 1 }
   }
 
@@ -175,9 +199,10 @@ export default class extends Controller {
     return variant && pieces > 0 ? { variant, quantity: pieces } : null
   }
 
-  // Puts the options ([value, text, group]) into a drop-down, under a heading
-  // per group (hard / soft wood), keeping the current choice when it is still
-  // offered (else the preferred one, else the first). Returns the value.
+  // Puts the options ([value, text, group, shown value, shown rest]) into a
+  // drop-down, under a heading per group (hard / soft wood), keeping the
+  // current choice when it is still offered (else the preferred one, else the
+  // first). Returns the value.
   fill(row, name, options, preferred) {
     const select = row.querySelector(`select[data-field=${name}]`)
     const current = select.value
@@ -187,8 +212,11 @@ export default class extends Controller {
       select.dataset.options = key
       const children = []
       let heading = null
-      options.forEach(([value, text, group]) => {
+      options.forEach(([value, text, group, main, rest]) => {
         const option = new Option(text, value)
+        const [number, unit] = main === undefined ? this.split(text) : [main, rest || ""]
+        option.dataset.main = number
+        option.dataset.rest = unit
         if (!group) return children.push(option)
         if (heading?.label !== group) {
           heading = document.createElement("optgroup")
@@ -201,7 +229,27 @@ export default class extends Controller {
     }
     select.value = values.includes(current) ? current : values.includes(preferred) ? preferred : values[0] ?? ""
     select.disabled = options.length === 0
+    this.paint(select)
     return select.value
+  }
+
+  // Shows the chosen option on the drop-down's face.
+  paint(select) {
+    const face = select.parentElement.querySelector(".quick-order-face")
+    const option = select.selectedOptions[0]
+    if (!face) return
+    face.replaceChildren()
+    if (!option) return
+    const main = document.createElement("span")
+    main.className = "quick-order-face-main"
+    main.textContent = option.dataset.main
+    face.append(main)
+    if (option.dataset.rest) face.append(" ", option.dataset.rest)
+  }
+
+  split(text) {
+    const match = text.match(NUMBER_AND_UNIT)
+    return match ? [match[1], match[2]] : [text, ""]
   }
 
   byLength(lengths) {

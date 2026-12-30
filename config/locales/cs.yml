@@ -350,7 +350,7 @@ cs:
   home:
     quick_order:
       title: "Rychlá objednávka"
-      subtitle: "Vyberte si dřevo, spočítejte cenu a vložte do košíku"
+      subtitle: "Vyberte si produkt, zadejte vaši lokaci a spočítejte si objednávku"
       tab_firewood: "Palivové dřevo"
       tab_lumber: "Stavební řezivo"
       label_variant: "Varianta"
@@ -359,7 +359,8 @@ cs:
       label_amount: "Množství"
       label_product: "Výrobek"
       label_size: "Rozměr"
-      label_pieces: "Množství (ks)"
+      label_pieces: "Množství"
+      unit_pieces: "ks"
       loose: "Volně ložené"
       stacked: "Skládané"
       unit_prm: "PRM"
@@ -370,8 +371,17 @@ cs:
       price_hint: "Doprava se upřesní v košíku podle adresy."
       submit: "Vložit do košíku"
       eshop_link: "Nebo projít celý e-shop →"
-      custom_link: "Jiný rozměr nebo množství? Objednávka na míru →"
       reviews_more: "Další recenze"
+      reviews_count: "(11+ hodnocení)"
+      promo_badge: "Akční nabídka"
+      category_stavebni: "Stavební řezivo"
+      features:
+        doprava: "Rychlé dodání"
+        vyroba: "Výroba na míru"
+        sortiment: "Široký sortiment"
+        vyrobce: "Lokální výrobce"
+        kvalita: "Kvalitní materiály"
+        ceny: "Férové ceny"
       added: "Vloženo do košíku. Dopravu a údaje doplníte v dalších krocích."
       nothing_added: "Vybrané zboží už není skladem. Vyberte prosím jiné."
     index:

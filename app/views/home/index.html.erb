@@ -233,11 +233,13 @@
       </div>
     </div>
   </section>
-  <section class="let-zkusenosti-section">
-    <div class="let-zkusenosti-banner">
-      <h2><%= t("home.index.zkusenosti_banner") %></h2>
-    </div>
-  </section>
+  <% unless Rails.configuration.x.quick_order_hero %>
+    <section class="let-zkusenosti-section">
+      <div class="let-zkusenosti-banner">
+        <h2><%= t("home.index.zkusenosti_banner") %></h2>
+      </div>
+    </section>
+  <% end %>
   <section class="google-reviews-section" id="recenze">
     <h2><%= t("home.index.google_reviews_title_rest") %> <span style="color: #2C8FFF"><%= t("home.index.google_reviews_title_accent") %></span></h2>
 

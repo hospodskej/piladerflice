@@ -1,25 +1,24 @@
 /* "Rychlá objednávka" in the home page's hero (home/_quick_order). */
 .quick-order {
     background: #ffffff;
-    border-radius: 12px;
-    padding: 18px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+    padding: 12px 14px 12px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
+    box-sizing: border-box;
 }
 
 .quick-order-head {
     display: flex;
     align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .quick-order-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
+    width: 33px;
+    height: 33px;
+    border-radius: 6px;
     background: #2C8FFF;
     color: #ffffff;
     display: flex;
@@ -36,35 +35,37 @@
 .quick-order-heading h2 {
     margin: 0;
     white-space: nowrap;
-    font-size: 1.2rem;
+    font-size: 1.05rem;
+    line-height: 1.2;
     font-weight: 700;
     color: #000000;
 }
 
 .quick-order-heading p {
-    margin: 2px 0 0;
-    font-size: 0.8rem;
-    color: #555555;
+    margin: 1px 0 0;
+    font-size: 0.66rem;
+    line-height: 1.3;
+    color: #444444;
 }
 
 .quick-order-tabs {
     display: flex;
     flex-shrink: 0;
-    gap: 4px;
-    padding: 4px;
-    border-radius: 8px;
-    background: #f0f1f3;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 7px;
+    background: #ececec;
 }
 
 .quick-order-tab {
     border: none;
     background: transparent;
-    padding: 7px 14px;
-    border-radius: 6px;
+    padding: 5px 11px;
+    border-radius: 5px;
     font: inherit;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #222222;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #111111;
     cursor: pointer;
 }
 
@@ -76,30 +77,34 @@
 .quick-order-form {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
 }
 
 .quick-order-section {
     border: none;
     margin: 0;
-    padding: 12px;
-    border-radius: 8px;
-    background: #f0f1f3;
+    padding: 8px 10px 10px;
+    border-radius: 6px;
+    background: #ececec;
     min-width: 0;
 }
 
 .quick-order-rows {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
 
-/* Four boxes and the × in a line; the captions only over the first row. */
+/* Four boxes and the X in a line; the captions only over the first row. */
 .quick-order-row {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr) 32px;
-    gap: 8px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 0.95fr) 20px;
+    gap: 9px;
     align-items: end;
+}
+
+.quick-order-row[data-kind="lumber"] {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.4fr) minmax(0, 0.95fr) minmax(0, 0.8fr) 20px;
 }
 
 .quick-order-row + .quick-order-row .quick-order-label {
@@ -114,50 +119,113 @@
 }
 
 .quick-order-label {
-    font-size: 0.8rem;
+    font-size: 0.68rem;
     font-weight: 700;
-    color: #222222;
+    color: #111111;
 }
 
-.quick-order-field select,
-.quick-order-field input {
-    width: 100%;
-    height: 38px;
-    padding: 0 8px;
-    border: 1px solid #c9ccd1;
-    border-radius: 6px;
-    background-color: #ffffff;
-    font: inherit;
-    font-size: 0.9rem;
-    color: #000000;
+/* A drop-down: its face shows the choice, the real <select> lies over it,
+   see-through, so a click or a tap opens the browser's own list. */
+.quick-order-select,
+.quick-order-number {
+    position: relative;
+    display: block;
+    height: 27px;
+}
+
+.quick-order-face {
+    display: block;
+    height: 100%;
+    padding: 0 20px 0 7px;
+    border: 1px solid #9a9a9a;
+    border-radius: 4px;
+    background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M0 0h9L4.5 6z' fill='%23000'/%3E%3C/svg%3E") no-repeat right 7px center;
+    font-size: 0.75rem;
+    line-height: 25px;
+    color: #111111;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     box-sizing: border-box;
 }
 
-.quick-order-field select {
-    appearance: none;
-    padding-right: 22px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23000'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 8px center;
-    text-overflow: ellipsis;
+.quick-order-face-main {
+    color: #2C8FFF;
 }
 
-.quick-order-field select:focus,
-.quick-order-field input:focus {
+.quick-order-select select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.quick-order-select select:disabled {
+    cursor: default;
+}
+
+.quick-order-select:has(select:disabled) .quick-order-face {
+    background-color: #f5f5f5;
+}
+
+.quick-order-select:focus-within .quick-order-face,
+.quick-order-number:focus-within input {
     outline: 2px solid #2C8FFF;
-    outline-offset: 0;
+    outline-offset: -1px;
     border-color: #2C8FFF;
 }
 
+.quick-order-number input {
+    width: 100%;
+    height: 100%;
+    padding: 0 26px 0 7px;
+    border: 1px solid #9a9a9a;
+    border-radius: 4px;
+    background: #ffffff;
+    font: inherit;
+    font-size: 0.75rem;
+    color: #2C8FFF;
+    box-sizing: border-box;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.quick-order-number input::-webkit-outer-spin-button,
+.quick-order-number input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.quick-order-number input:focus {
+    outline: none;
+}
+
+.quick-order-suffix {
+    position: absolute;
+    right: 7px;
+    top: 0;
+    line-height: 27px;
+    font-size: 0.75rem;
+    color: #111111;
+    pointer-events: none;
+}
+
 .quick-order-remove {
-    width: 32px;
-    height: 38px;
-    border: 1px solid #2C8FFF;
-    border-radius: 6px;
+    width: 20px;
+    height: 20px;
+    margin-bottom: 3.5px;
+    padding: 0;
+    border: 1.5px solid #2C8FFF;
+    border-radius: 4px;
     background: transparent;
     color: #2C8FFF;
-    font-size: 1.2rem;
-    font-weight: 700;
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1;
     cursor: pointer;
 }
 
@@ -170,25 +238,29 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 6px 12px;
     flex-wrap: wrap;
 }
 
 .quick-order-add {
     border: 1px dashed #2C8FFF;
-    border-radius: 6px;
+    border-radius: 4px;
     background: #ffffff;
     color: #2C8FFF;
-    padding: 8px 12px;
+    padding: 5px 7px;
     font: inherit;
-    font-size: 0.85rem;
+    font-size: 0.68rem;
     font-weight: 600;
     cursor: pointer;
 }
 
+.quick-order-add:hover {
+    background: #f0f7ff;
+}
+
 .quick-order-hint {
-    font-size: 0.8rem;
-    color: #555555;
+    font-size: 0.66rem;
+    color: #111111;
 }
 
 .quick-order-total {
@@ -204,28 +276,33 @@
 }
 
 .quick-order-total strong {
+    font-size: 0.75rem;
+    line-height: 1.3;
     color: #000000;
 }
 
 .quick-order-total small {
-    font-size: 0.8rem;
-    color: #555555;
+    font-size: 0.64rem;
+    line-height: 1.3;
+    color: #333333;
 }
 
-.quick-order-total-amount {
-    font-size: 1.4rem;
+.quick-order-total .quick-order-total-amount {
+    font-size: 1.05rem;
+    line-height: 1.2;
     white-space: nowrap;
 }
 
 .quick-order-submit {
     width: 100%;
-    padding: 14px;
+    height: 30px;
+    padding: 0 12px;
     border: none;
-    border-radius: 6px;
+    border-radius: 5px;
     background: #2C8FFF;
     color: #ffffff;
     font: inherit;
-    font-size: 1.05rem;
+    font-size: 0.74rem;
     font-weight: 700;
     cursor: pointer;
     transition: background-color 0.2s;
@@ -242,14 +319,12 @@
 
 .quick-order-links {
     display: flex;
-    justify-content: space-between;
-    gap: 8px 16px;
-    flex-wrap: wrap;
-    font-size: 0.9rem;
+    justify-content: center;
+    font-size: 0.7rem;
 }
 
 .quick-order-links a {
-    color: #000000;
+    color: #111111;
     text-decoration: underline;
 }
 
@@ -257,9 +332,36 @@
     color: #2C8FFF;
 }
 
-/* Phones: two boxes per line, each with its caption. */
+/* Phones: bigger boxes for fingers, two per line, each with its caption. */
 @media (max-width: 600px) {
-    .quick-order-row {
+    .quick-order {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .quick-order-head {
+        flex-wrap: wrap;
+    }
+
+    .quick-order-heading p,
+    .quick-order-hint,
+    .quick-order-total small {
+        font-size: 0.78rem;
+    }
+
+    .quick-order-tabs {
+        width: 100%;
+        flex-shrink: 1;
+    }
+
+    .quick-order-tab {
+        flex: 1;
+        padding: 8px 10px;
+        font-size: 0.85rem;
+    }
+
+    .quick-order-row,
+    .quick-order-row[data-kind="lumber"] {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         padding-bottom: 10px;
         border-bottom: 1px solid #d5d8dd;
@@ -274,18 +376,56 @@
         display: block;
     }
 
+    .quick-order-label {
+        font-size: 0.8rem;
+    }
+
+    .quick-order-select,
+    .quick-order-number {
+        height: 38px;
+    }
+
+    .quick-order-face,
+    .quick-order-suffix {
+        font-size: 0.9rem;
+        line-height: 36px;
+    }
+
+    .quick-order-suffix {
+        line-height: 38px;
+    }
+
+    .quick-order-number input {
+        font-size: 16px;
+    }
+
     .quick-order-remove {
         grid-column: 1 / -1;
         width: 100%;
-        height: 32px;
+        height: 30px;
+        margin: 0;
+        font-size: 0.85rem;
     }
 
-    .quick-order-tabs {
-        width: 100%;
-        flex-shrink: 1;
+    .quick-order-add {
+        padding: 8px 12px;
+        font-size: 0.85rem;
     }
 
-    .quick-order-tab {
-        flex: 1;
+    .quick-order-total strong {
+        font-size: 0.95rem;
+    }
+
+    .quick-order-total .quick-order-total-amount {
+        font-size: 1.3rem;
+    }
+
+    .quick-order-submit {
+        height: 44px;
+        font-size: 1rem;
+    }
+
+    .quick-order-links {
+        font-size: 0.9rem;
     }
 }

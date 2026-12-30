@@ -230,6 +230,15 @@ html.dark-mode .feature-text {
     color: #a8adb5;
 }
 
+html.dark-mode .btn-vyroba {
+    color: #e8eaed;
+    border-color: #4a4a50;
+}
+
+html.dark-mode .btn-vyroba:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
 html.dark-mode .akce-btn-eshop {
     background-color: #2d2d30;
 }

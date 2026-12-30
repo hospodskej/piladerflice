@@ -1,4 +1,5 @@
 .top-categories-section {
+    grid-area: categories;
     width: 100%;
     max-width: 650px;
 }

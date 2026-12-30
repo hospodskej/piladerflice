@@ -1,0 +1,142 @@
+/* The new hero with the quick order (home/_hero_quick), on top of hero.css:
+   two rows that line up across, the intro and reviews beside the promo, the
+   quick order beside the top categories; under both, the six features. */
+.hero-section.hero-quick {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+        "lead promo"
+        "order categories"
+        "features features";
+    row-gap: 28px;
+}
+
+.hero-quick .hero-lead {
+    grid-area: lead;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    min-width: 0;
+}
+
+.hero-quick .hero-intro {
+    max-width: none;
+    align-self: auto;
+}
+
+.hero-quick .hero-intro p {
+    margin: 0;
+}
+
+.hero-quick .hero-order {
+    grid-area: order;
+    display: flex;
+    min-width: 0;
+}
+
+.hero-quick .hero-order .quick-order {
+    flex: 1;
+}
+
+.hero-quick .hero-promo {
+    grid-area: promo;
+    display: flex;
+    min-width: 0;
+}
+
+.hero-quick .akcni-product-card {
+    max-width: none;
+    min-height: 280px;
+}
+
+.hero-quick .hero-categories {
+    grid-area: categories;
+    display: flex;
+    min-width: 0;
+}
+
+/* The tiles stretch to the quick order's height. */
+.hero-quick .top-categories-section {
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+}
+
+.hero-quick .top-categories-grid {
+    flex: 1;
+}
+
+.hero-quick .top-categories-image-link {
+    flex: 1;
+    min-height: 120px;
+}
+
+.hero-quick .top-categories-image {
+    height: 100%;
+    aspect-ratio: auto;
+}
+
+.hero-quick .hero-features {
+    grid-area: features;
+    margin-top: 28px;
+}
+
+.hero-reviews {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px 12px 8px 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.hero-reviews-more {
+    margin-left: auto;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #2C8FFF;
+    color: #ffffff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 30px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.hero-reviews-more:hover {
+    background: #1A6FCC;
+}
+
+@media (max-width: 992px) {
+    .hero-quick .hero-lead,
+    .hero-quick .hero-order,
+    .hero-quick .hero-promo,
+    .hero-quick .hero-categories,
+    .hero-quick .hero-features {
+        margin: 0 auto;
+        width: 100%;
+        max-width: 650px;
+    }
+
+    .hero-section.hero-quick {
+        gap: 48px;
+    }
+
+    .hero-quick .hero-lead { order: 1; }
+    .hero-quick .hero-order { order: 2; margin-top: -28px; }
+    .hero-quick .hero-promo { order: 3; }
+    .hero-quick .hero-categories { order: 4; }
+    .hero-quick .hero-features { order: 5; margin-top: 0; }
+
+    .hero-quick .akcni-product-card {
+        min-height: 0;
+    }
+
+    .hero-quick .top-categories-image-link {
+        flex: none;
+    }
+
+    .hero-quick .top-categories-image {
+        aspect-ratio: 4 / 3;
+    }
+}

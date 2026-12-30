@@ -69,6 +69,19 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_equal [smrk.title, "Dub test"], css_select("h4.product-title").map { |el| el.text.strip }
   end
 
+  test "the live site keeps the previous hero until the new one is approved" do
+    with_quick_order_hero(false) do
+      get root_url
+      assert_select ".quick-order", count: 0
+      assert_select ".hero-section.hero-quick", count: 0
+      assert_select ".btn-eshop", text: "DO ESHOPU"
+      assert_select ".btn-vyroba[href=?]", objednavka_path, text: "OBJEDNÁVKA"
+
+      get "/at"
+      assert_select ".btn-vyroba[href=?]", "/at/objednavka", text: "BESTELLUNG"
+    end
+  end
+
   test "the hero offers the quick order with what is in stock" do
     get root_url
     assert_select ".quick-order form[action=?]", quick_order_path
@@ -417,5 +430,13 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     counter = ->(*, payload) { count += 1 unless payload[:name].in?(["SCHEMA", "TRANSACTION"]) || payload[:cached] }
     ActiveSupport::Notifications.subscribed(counter, "sql.active_record", &block)
     count
+  end
+
+  def with_quick_order_hero(shown)
+    before = Rails.application.config.x.quick_order_hero
+    Rails.application.config.x.quick_order_hero = shown
+    yield
+  ensure
+    Rails.application.config.x.quick_order_hero = before
   end
 end

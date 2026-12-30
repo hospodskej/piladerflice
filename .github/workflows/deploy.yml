@@ -71,14 +71,22 @@ jobs:
           echo "${{ vars.SERVER_SSH_HOST_KEY }}" >> ~/.ssh/known_hosts
       # "setup" = install Docker if missing, start the backup job if it isn't
       # running yet, then deploy. On later runs the first two are no-ops.
-      # A newer Kamal can refuse to deploy until kamal-proxy on the server is
-      # updated; then the proxy is rebooted (a few seconds offline) and the
-      # deploy runs again.
+      # Two refusals are fixed and the deploy runs again:
+      # - a deploy lock left on the server: only one deploy runs at a time
+      #   (concurrency above), so it is from a run that was stopped halfway;
+      # - a kamal-proxy older than this Kamal wants: it is rebooted (a few
+      #   seconds offline).
       - name: Deploy
         run: |
           set -o pipefail
-          bundle exec kamal setup 2>&1 | tee deploy.log || {
-            grep -q "is too old, run .kamal proxy reboot." deploy.log || exit 1
-            bundle exec kamal proxy reboot -y
-            bundle exec kamal setup
-          }
+          for attempt in 1 2 3; do
+            bundle exec kamal setup 2>&1 | tee deploy.log && exit 0
+            if grep -q "Deploy lock found" deploy.log; then
+              bundle exec kamal lock release
+            elif grep -q "is too old, run .kamal proxy reboot." deploy.log; then
+              bundle exec kamal proxy reboot -y
+            else
+              exit 1
+            fi
+          done
+          exit 1

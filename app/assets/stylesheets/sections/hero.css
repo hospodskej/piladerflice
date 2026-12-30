@@ -1,78 +1,21 @@
-/* Two rows that line up across: the intro and reviews beside the promo, the
-   quick order beside the top categories; under both, the six features. */
 .hero-section {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: 1fr 1fr;
     grid-template-areas:
-        "lead promo"
-        "order categories"
-        "features features";
+        "intro promo"
+        "trust categories";
     column-gap: 40px;
-    row-gap: 28px;
+    row-gap: 40px;
     padding: 0;
 }
 
-.hero-lead {
-    grid-area: lead;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 20px;
-    min-width: 0;
-}
-
-.hero-order {
-    grid-area: order;
-    display: flex;
-    min-width: 0;
-}
-
-.hero-order .quick-order {
-    flex: 1;
-}
-
-.hero-promo {
-    grid-area: promo;
-    display: flex;
-    min-width: 0;
-}
-
-.hero-categories {
-    grid-area: categories;
-    display: flex;
-    min-width: 0;
-}
-
-/* The tiles stretch to the quick order's height. */
-.hero-categories .top-categories-section {
-    display: flex;
-    flex-direction: column;
-    max-width: none;
-}
-
-.hero-categories .top-categories-grid {
-    flex: 1;
-}
-
-.hero-categories .top-categories-image-link {
-    flex: 1;
-    min-height: 120px;
-}
-
-.hero-categories .top-categories-image {
-    height: 100%;
-    aspect-ratio: auto;
-}
-
-.hero-features {
-    margin-top: 28px;
-}
-
 .hero-intro {
+    grid-area: intro;
     max-width: 650px;
     width: 100%;
     display: flex;
     flex-direction: column;
+    align-self: end;
 }
 
 .hero-intro h1 {
@@ -91,40 +34,62 @@
     font-size: 1.15rem;
     line-height: 1.6;
     color: #333333;
-    margin: 0;
+    margin: 0 0 32px 0;
     text-align: justify;
+}
+
+.domu-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.btn-eshop, .btn-vyroba {
+    flex: 1;
+    padding: 16px 20px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-eshop {
+    background-color: #2C8FFF;
+    color: #ffffff;
+    border: none;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-eshop:hover {
+    background-color: #1A6FCC;
+}
+
+.btn-vyroba {
+    background-color: transparent;
+    color: #000000;
+    border: 1px solid #000000;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-vyroba:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.hero-trust {
+    grid-area: trust;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .reviews {
     display: flex;
     align-items: center;
     gap: 20px;
-}
-
-.hero-reviews {
-    background: #ffffff;
-    border-radius: 10px;
-    padding: 8px 12px 8px 14px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-}
-
-.hero-reviews-more {
-    margin-left: auto;
-    width: 30px;
-    height: 30px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #2C8FFF;
-    color: #ffffff;
-    font-size: 1.4rem;
-    font-weight: 700;
-    line-height: 30px;
-    text-align: center;
-    text-decoration: none;
-}
-
-.hero-reviews-more:hover {
-    background: #1A6FCC;
 }
 
 .google-logo {
@@ -158,11 +123,11 @@
 }
 
 .features {
-    grid-area: features;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 15px;
+    margin-top: 24px;
 }
 
 .feature-card {
@@ -194,9 +159,10 @@
 }
 
 .akcni-product-card {
+    grid-area: promo;
     position: relative;
     width: 100%;
-    min-height: 280px;
+    max-width: 650px;
 }
 
 .akcni-media {
@@ -311,11 +277,10 @@
 }
 
 @media (max-width: 992px) {
-    .hero-lead,
-    .hero-order,
-    .hero-promo,
-    .hero-categories,
-    .hero-features {
+    .hero-intro,
+    .akcni-product-card,
+    .hero-trust,
+    .top-categories-section {
         margin: 0 auto;
         width: 100%;
         max-width: 650px;
@@ -324,29 +289,20 @@
     .hero-section {
         display: flex;
         flex-direction: column;
-        gap: 48px;
+        gap: 60px;
     }
 
-    .hero-lead { order: 1; }
-    .hero-order { order: 2; margin-top: -28px; }
-    .hero-promo { order: 3; }
-    .hero-categories { order: 4; }
-    .hero-features { order: 5; margin-top: 0; }
-
-    .hero-categories .top-categories-image-link {
-        flex: none;
-    }
-
-    .hero-categories .top-categories-image {
-        aspect-ratio: 4 / 3;
-    }
-
-    .akcni-product-card {
-        min-height: 0;
+    .hero-intro {
+        align-self: auto;
     }
 
     .hero-intro h1 {
         font-size: 2.2rem;
+    }
+
+    .domu-buttons {
+        flex-direction: column;
+        width: 100%;
     }
 
     .features {

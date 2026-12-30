@@ -124,6 +124,10 @@
     min-width: 0;
 }
 
+.quick-order-position {
+    display: none;
+}
+
 /* Each box keeps its own caption for screen readers; on phones it shows. */
 .quick-order-label {
     position: absolute;
@@ -137,14 +141,30 @@
     color: #111111;
 }
 
-/* Beside the top categories two items fit; from the third on the list
-   scrolls, so the hero keeps its shape. The captions stay in place. */
+/* Beside the top categories the card keeps the size of the design: one
+   item shows, and from the second on the list scrolls an item at a time.
+   The captions stay in place. */
 @media (min-width: 993px) {
     .quick-order-section.is-scrolling .quick-order-rows {
-        max-height: 62px;
+        max-height: 27px; /* one item: the height of a box */
         overflow-y: auto;
+        scroll-snap-type: y mandatory;
+        scroll-padding: 2px 0;
         margin: -2px;
         padding: 2px;
+    }
+
+    .quick-order-section.is-scrolling .quick-order-row {
+        scroll-snap-align: start;
+    }
+
+    /* Right-aligned over the X; a long count reaches left into the free
+       space after the last caption. */
+    .quick-order-section.is-scrolling .quick-order-position {
+        display: block;
+        justify-self: end;
+        white-space: nowrap;
+        color: #2C8FFF;
     }
 
     .quick-order-section.is-scrolling .quick-order-rows,

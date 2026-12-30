@@ -16,7 +16,7 @@ const KONTEJNER = "kontejner"
 const MAX_MULTIPLE = 20
 const DEFAULT_PRM = 5
 // Items shown at once beside the top categories; more scroll (see the CSS).
-const VISIBLE_ROWS = 2
+const VISIBLE_ROWS = 1
 // "33 cm", "3 000 mm", "2,5 PRM", "100×24 mm – I. třída": the number, the rest.
 const NUMBER_AND_UNIT = /^(\d+(?:[ \u00a0]\d{3})*(?:[.,]\d+)?(?:\s*[×x]\s*\d+(?:[.,]\d+)?)*)\s+(\D.*)$/
 
@@ -41,6 +41,11 @@ export default class extends Controller {
     if (!this.appendRow(section)) return
     const rows = this.rowsIn(section)
     rows.scrollTop = rows.scrollHeight
+    this.position(section)
+  }
+
+  scrolled(event) {
+    this.position(event.currentTarget.closest("fieldset"))
   }
 
   submit(event) {
@@ -59,6 +64,7 @@ export default class extends Controller {
       const on = section.dataset.kind === kind
       section.hidden = !on
       section.disabled = !on
+      if (on) this.position(section)
     })
     this.update()
   }
@@ -144,6 +150,22 @@ export default class extends Controller {
 
   fit(section) {
     section.classList.toggle("is-scrolling", this.rowsIn(section).children.length > VISIBLE_ROWS)
+    this.position(section)
+  }
+
+  // "2/3" over the list while it scrolls: which item is showing.
+  position(section) {
+    const counter = section.querySelector(".quick-order-position")
+    if (!counter) return
+    const list = this.rowsIn(section)
+    const rows = [...list.children]
+    if (rows.length <= VISIBLE_ROWS) {
+      counter.textContent = ""
+      return
+    }
+    const top = list.getBoundingClientRect().top
+    const current = Math.max(rows.findIndex((row) => row.getBoundingClientRect().bottom > top + 4), 0) + 1
+    counter.textContent = `${current}/${rows.length}`
   }
 
   numberInput() {

@@ -30,8 +30,9 @@
             <% (kind == "lumber" ? %w[label_product label_size label_length label_pieces] : %w[label_variant label_wood label_length label_amount]).each do |label| %>
               <span><%= t("home.quick_order.#{label}") %></span>
             <% end %>
+            <span class="quick-order-position"></span>
           </div>
-          <div class="quick-order-rows" data-quick-order-target="rows"></div>
+          <div class="quick-order-rows" data-quick-order-target="rows" data-action="scroll->quick-order#scrolled"></div>
         </fieldset>
       <% end %>
 

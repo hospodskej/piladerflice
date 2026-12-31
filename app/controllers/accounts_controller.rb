@@ -35,6 +35,18 @@ class AccountsController < ApplicationController
     skipped = 0
 
     order.items.each do |item|
+      if item["custom"].present?
+        # A cut in the customer's own size, priced again from today's ceník.
+        line = CustomLine.from(item["custom"])
+        if line&.valid?
+          current_cart.add_custom(line, item["quantity"])
+          added += 1
+        else
+          skipped += 1
+        end
+        next
+      end
+
       variant = CatalogVariant.joins(:catalog_product)
                               .where(catalog_products: { active: true })
                               .find_by(id: item["catalog_variant_id"])

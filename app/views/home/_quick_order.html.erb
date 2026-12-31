@@ -1,7 +1,8 @@
-<%# "Rychlá objednávka": firewood or lumber from stock straight into the cart.
+<%# "Rychlá objednávka": firewood, lumber or both from stock straight into the
+    cart, also in a size or an amount of the customer's own ("Vlastní").
     The rows are built by quick_order_controller.js from the catalogue. %>
 <% if catalog.any? %>
-  <% labels = t("home.quick_order").slice(:loose, :stacked, :unit_prm, :remove_row, :label_variant, :label_wood, :label_length, :label_amount, :label_product, :label_size, :label_pieces, :unit_pieces) %>
+  <% labels = t("home.quick_order").slice(:loose, :stacked, :unit_prm, :remove_row, :label_variant, :label_wood, :label_length, :label_amount, :label_product, :label_size, :label_pieces, :unit_pieces, :custom, :custom_list, :label_width, :label_height, :unit_mm) %>
   <div class="quick-order" data-controller="quick-order"
        data-quick-order-catalog-value="<%= catalog.to_json %>"
        data-quick-order-labels-value="<%= labels.to_json %>">
@@ -13,11 +14,12 @@
         <h2><%= t("home.quick_order.title") %></h2>
         <p><%= t("home.quick_order.subtitle") %></p>
       </div>
-      <div class="quick-order-tabs">
+      <%# Switches, as in the inquiry form: one kind or both, at least one on. %>
+      <div class="quick-order-tabs" role="group" aria-label="<%= t("home.quick_order.kinds_label") %>">
         <% [["firewood", catalog.firewood], ["lumber", catalog.lumber]].each_with_index do |(kind, products), index| %>
           <% next if products.empty? %>
           <button type="button" class="quick-order-tab<%= " active" if index.zero? || catalog.firewood.empty? %>"
-                  data-kind="<%= kind %>" data-quick-order-target="tab" data-action="quick-order#switch"
+                  data-kind="<%= kind %>" data-quick-order-target="tab" data-action="quick-order#toggle"
                   aria-pressed="<%= index.zero? || catalog.firewood.empty? %>"><%= t("home.quick_order.tab_#{kind}") %></button>
         <% end %>
       </div>
@@ -26,6 +28,7 @@
     <%= form_with url: quick_order_path, method: :post, class: "quick-order-form", data: { turbo: false, action: "submit->quick-order#submit" } do %>
       <% %w[firewood lumber].each do |kind| %>
         <fieldset class="quick-order-section" data-kind="<%= kind %>" data-quick-order-target="section">
+          <legend class="quick-order-legend"><%= t("home.quick_order.tab_#{kind}") %></legend>
           <div class="quick-order-columns" aria-hidden="true">
             <% (kind == "lumber" ? %w[label_product label_size label_length label_pieces] : %w[label_variant label_wood label_length label_amount]).each do |label| %>
               <span><%= t("home.quick_order.#{label}") %></span>
@@ -37,7 +40,13 @@
       <% end %>
 
       <div class="quick-order-actions">
-        <button type="button" class="quick-order-add" data-action="quick-order#addRow"><%= t("home.quick_order.add_row") %></button>
+        <%# One button for the list shown; with both on, one per list. %>
+        <div class="quick-order-add-buttons">
+          <button type="button" class="quick-order-add quick-order-add-any" data-action="quick-order#addRow"><%= t("home.quick_order.add_row") %></button>
+          <% %w[firewood lumber].each do |kind| %>
+            <button type="button" class="quick-order-add quick-order-add-kind" data-kind="<%= kind %>" data-action="quick-order#addRow">+ <%= t("home.quick_order.tab_#{kind}") %></button>
+          <% end %>
+        </div>
         <span class="quick-order-hint"><%= t("home.quick_order.rest_hint") %></span>
       </div>
 

@@ -367,4 +367,20 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
       post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
     end
   end
+
+  test "a line in the customer's own size is ordered with its size, and no variant" do
+    tramy = catalog_products(:tramy)
+    tramy.update!(custom_length_min_mm: 2000)
+    post quick_order_path, params: { items: [ { catalog_variant_id: "", quantity: 2, product_id: tramy.id, width_mm: 100, height_mm: 100, length_mm: 2500 } ] }
+    submit_shipping
+    submit_details
+    post checkout_confirm_path, params: { terms_agreement: "1", form_token: BotTrap.token }
+
+    item = Order.last.items.find { |line| line["custom"] }
+    assert_nil item["catalog_variant_id"]
+    assert_equal({ "product_id" => tramy.id, "width_mm" => 100, "height_mm" => 100, "length_mm" => 2500 }, item["custom"])
+    # 0.1 × 0.1 × 2.5 m = 0.025 m³ × 9 800 Kč = 245 Kč, + 21 % VAT = 296.45 → 296 Kč
+    assert_equal [ 296, 2 ], item.values_at("unit_price_czk", "quantity")
+    assert_equal 2, Order.last.items.size, "with the variant put in the cart at the start"
+  end
 end

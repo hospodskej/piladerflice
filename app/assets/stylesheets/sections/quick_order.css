@@ -100,6 +100,35 @@
     gap: 8px;
 }
 
+/* The list's name: for screen readers, and shown when both lists are on. */
+.quick-order-legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.quick-order.is-both .quick-order-legend {
+    position: static;
+    float: left;
+    width: 100%;
+    height: auto;
+    margin: 0 0 4px;
+    padding: 0;
+    overflow: visible;
+    clip-path: none;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #2C8FFF;
+}
+
+.quick-order.is-both .quick-order-legend ~ * {
+    clear: both;
+}
+
 /* Four boxes and the X in a line, under one line of captions. */
 .quick-order-columns,
 .quick-order-row {
@@ -211,6 +240,11 @@
     height: 27px;
 }
 
+/* Its width decides whether the unit of "Vlastní" fits (see below). */
+.quick-order-select {
+    container-type: inline-size;
+}
+
 .quick-order-face {
     display: block;
     height: 100%;
@@ -243,6 +277,101 @@
 
 .quick-order-select select:disabled {
     cursor: default;
+}
+
+/* "Vlastní": the customer's own numbers in the box; the arrow on the right
+   still opens the list (the <select> shrinks to it). */
+.quick-order-custom {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 0 20px 0 3px;
+    border: 1px solid #9a9a9a;
+    border-radius: 4px;
+    background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M0 0h9L4.5 6z' fill='%23000'/%3E%3C/svg%3E") no-repeat right 7px center;
+    font-size: 0.75rem;
+    color: #111111;
+    white-space: nowrap;
+    box-sizing: border-box;
+    cursor: text;
+}
+
+.quick-order-custom[hidden] {
+    display: none;
+}
+
+.quick-order-select.is-custom select {
+    left: auto;
+    width: 20px;
+    z-index: 1;
+}
+
+.quick-order-select.is-custom:focus-within .quick-order-custom {
+    outline: 2px solid #2C8FFF;
+    outline-offset: -1px;
+    border-color: #2C8FFF;
+}
+
+.quick-order-custom input {
+    flex: 1 1 0;
+    min-width: 0;
+    height: calc(100% - 6px);
+    padding: 0 4px;
+    border: none;
+    border-radius: 3px;
+    background: #eef5ff;
+    font: inherit;
+    color: #2C8FFF;
+    box-sizing: border-box;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.quick-order-custom input::-webkit-outer-spin-button,
+.quick-order-custom input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.quick-order-custom input:focus {
+    outline: none;
+    background: #dcebff;
+}
+
+/* One size only (Trámy are 100 mm wide): shown, not typed. */
+.quick-order-custom input[readonly] {
+    flex: none;
+    padding: 0 1px;
+    background: transparent;
+    color: #111111;
+    text-align: center;
+    cursor: default;
+}
+
+.quick-order-custom input:user-invalid {
+    background: #fdecec;
+    color: #c62828;
+}
+
+.quick-order-custom-times,
+.quick-order-custom-unit {
+    flex: none;
+}
+
+/* In a narrow box the numbers keep the room and the unit gives way (the
+   list and the caption say mm / PRM). */
+@container (max-width: 124px) {
+    .quick-order-field-size .quick-order-custom-unit {
+        display: none;
+    }
+}
+
+@container (max-width: 84px) {
+    .quick-order-custom-unit {
+        display: none;
+    }
 }
 
 .quick-order-select:has(select:disabled) .quick-order-face {
@@ -320,6 +449,22 @@
     flex-wrap: wrap;
 }
 
+.quick-order-add-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* One button while one list is on, one per list with both. */
+.quick-order-add-kind,
+.quick-order.is-both .quick-order-add-any {
+    display: none;
+}
+
+.quick-order.is-both .quick-order-add-kind {
+    display: inline-block;
+}
+
 .quick-order-add {
     border: 1px dashed #2C8FFF;
     border-radius: 4px;
@@ -334,6 +479,11 @@
 
 .quick-order-add:hover {
     background: #f0f7ff;
+}
+
+.quick-order-add:disabled {
+    opacity: 0.5;
+    cursor: default;
 }
 
 .quick-order-hint {
@@ -469,9 +619,18 @@
     }
 
     .quick-order-face,
-    .quick-order-suffix {
+    .quick-order-suffix,
+    .quick-order-custom {
         font-size: 0.9rem;
         line-height: 36px;
+    }
+
+    .quick-order-custom input {
+        font-size: 16px;
+    }
+
+    .quick-order.is-both .quick-order-legend {
+        font-size: 0.85rem;
     }
 
     .quick-order-suffix {

@@ -82,6 +82,24 @@ class AccountsControllerTest < ActionDispatch::IntegrationTest
     assert_equal I18n.t("auth.reorder_partial", count: 1), flash[:notice]
   end
 
+  test "reorder puts a line of the customer's own size back, priced from today's ceník" do
+    customer = User.create!(email_address: "reorder4@example.com", password: "supersecret", role: "customer")
+    tramy = catalog_products(:tramy)
+    tramy.update!(custom_length_min_mm: 2000)
+    custom = { product_id: tramy.id, width_mm: 100, height_mm: 100, length_mm: 2500 }
+    lines = [ { catalog_variant_id: nil, custom: custom, product_key: "tramy", unit_price_czk: 1, specs: [], quantity: 3 },
+              { catalog_variant_id: nil, custom: custom.merge(width_mm: 500), product_key: "tramy", unit_price_czk: 1, specs: [], quantity: 1 } ]
+    order = Order.create!(order_attrs(user: customer).merge(items_snapshot: lines.to_json))
+
+    post session_path, params: { email_address: "reorder4@example.com", password: "supersecret" }
+    post reorder_order_path(order)
+
+    assert_redirected_to cart_path
+    assert_equal I18n.t("auth.reorder_partial", count: 1), flash[:notice], "the size no longer offered is left out"
+    line = session[:cart]["custom-tramy-100x100x2500"]
+    assert_equal [ 296, 3 ], line.values_at("unit_price_czk", "quantity")
+  end
+
   test "reorder redirects back to the account with an alert when no items are available anymore" do
     customer = User.create!(email_address: "reorder3@example.com", password: "supersecret", role: "customer")
     inactive_variant = catalog_variants(:inactive_variant)

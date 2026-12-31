@@ -208,7 +208,8 @@ class CheckoutController < ApplicationController
   def cart_items_snapshot
     current_cart.items.map do |item|
       {
-        catalog_variant_id: item.id,
+        catalog_variant_id: (item.id unless item.custom),
+        custom: item.custom,
         product_key: item.product_key,
         image: item.image,
         unit_price_czk: item.unit_price_czk,

@@ -212,6 +212,7 @@ cs:
     spec_height: "Výška"
     price_per_piece: "/ ks"
     per_m3: "PRM"
+    custom_size: "Na míru"
     close: "Zavřít"
 
   delivery_estimate:
@@ -361,6 +362,12 @@ cs:
       label_size: "Rozměr"
       label_pieces: "Množství"
       unit_pieces: "ks"
+      kinds_label: "Druh zboží"
+      custom: "Vlastní"
+      custom_list: "Zpět na nabídku"
+      label_width: "Šířka"
+      label_height: "Výška"
+      unit_mm: "mm"
       loose: "Volně ložené"
       stacked: "Skládané"
       unit_prm: "PRM"
@@ -754,6 +761,8 @@ cs:
       invalid: "má neplatnou hodnotu"
       not_a_number: "musí být číslo"
       greater_than: "musí být větší než %{count}"
+      greater_than_or_equal_to: "musí být alespoň %{count}"
+      not_an_integer: "musí být celé číslo"
 
   activerecord:
     errors:
@@ -807,6 +816,12 @@ cs:
         template: "Šablona zobrazení"
         category: "Kategorie filtru"
         hardness: "Tvrdost dřeva"
+        custom_width_min_mm: "Šířka od"
+        custom_width_max_mm: "Šířka do"
+        custom_height_min_mm: "Výška od"
+        custom_height_max_mm: "Výška do"
+        custom_length_min_mm: "Délka od"
+        custom_length_max_mm: "Délka do"
       catalog_variant:
         key: "Klíč"
         price_czk: "Cena"

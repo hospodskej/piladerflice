@@ -22,6 +22,35 @@ class CatalogProduct < ApplicationRecord
   validates :category, inclusion: { in: CATEGORIES }
   validates :hardness, inclusion: { in: HARDNESS_VALUES }, allow_nil: true
 
+  # Lumber cut to the customer's size in the quick order ("Vlastní"): width,
+  # height and length in mm (CustomLine).
+  CUSTOM_DIMENSIONS = %w[width height length].freeze
+  CUSTOM_DIMENSIONS.each do |dimension|
+    validates :"custom_#{dimension}_min_mm", :"custom_#{dimension}_max_mm", numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
+  end
+  validate :custom_ranges_in_order
+
+  # The sizes a custom cut may have (mm): the admin's limits, or else from the
+  # smallest to the largest of the product's variants. Nil when there's none.
+  def custom_range(dimension)
+    values = variant_sizes(dimension)
+    min = self["custom_#{dimension}_min_mm"] || values.first
+    max = self["custom_#{dimension}_max_mm"] || values.last
+    min..max if min && max && min <= max
+  end
+
+  # The sizes of the product's variants in that dimension (mm), smallest first.
+  def variant_sizes(dimension)
+    catalog_variants.filter_map do |variant|
+      dimension == "length" ? PricelistPrice.length_mm(variant.length_label) : variant.public_send("#{dimension}_mm")
+    end.uniq.sort
+  end
+
+  # Whether the quick order offers this lumber in the customer's own size.
+  def custom_sizes_offered?
+    template == "lumber" && custom_sizes? && CUSTOM_DIMENSIONS.all? { |dimension| custom_range(dimension) }
+  end
+
   # The "from" price: the cheapest variant in stock, or the cheapest of all
   # when none is in stock (nil without variants). Firewood is compared and
   # shown per PRM (a container of 5 PRM for 6 300 Kč = 1 260 Kč / PRM), the
@@ -69,5 +98,14 @@ class CatalogProduct < ApplicationRecord
 
   def vat_rule
     VatRule.for(category)
+  end
+
+  private
+
+  def custom_ranges_in_order
+    CUSTOM_DIMENSIONS.each do |dimension|
+      min, max = self["custom_#{dimension}_min_mm"], self["custom_#{dimension}_max_mm"]
+      errors.add(:"custom_#{dimension}_max_mm", :greater_than_or_equal_to, count: min) if min && max && max < min
+    end
   end
 end

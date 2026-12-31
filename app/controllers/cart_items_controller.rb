@@ -14,22 +14,28 @@ class CartItemsController < ApplicationController
     end
   end
 
-  # The "Rychlá objednávka" on the home page: several variants at once, then
-  # the cart, where the customer fills in the rest. Unknown, inactive or
-  # out-of-stock variants are skipped.
+  # The "Rychlá objednávka" on the home page: several variants at once, and
+  # lines in the customer's own size or amount (CustomLine), then the cart,
+  # where the customer fills in the rest. Unknown, inactive or out-of-stock
+  # variants and custom lines out of range are skipped.
   def quick
     lines = Array(params[:items]).filter_map do |item|
-      item = item.respond_to?(:permit) ? item.permit(:catalog_variant_id, :quantity) : next
+      item = item.respond_to?(:permit) ? item.permit(:catalog_variant_id, :quantity, *CustomLine::FIELDS) : next
       quantity = item[:quantity].to_i
       next if quantity < 1
-      [item[:catalog_variant_id], [quantity, QUICK_ORDER_MAX_QUANTITY].min]
+      [item, [quantity, QUICK_ORDER_MAX_QUANTITY].min]
     end.first(QUICK_ORDER_MAX_LINES)
 
+    variant_ids = lines.map { |item, _| item[:catalog_variant_id] }.compact_blank
     variants = CatalogVariant.joins(:catalog_product).where(catalog_products: { active: true }, in_stock: true)
-                             .includes(:catalog_product).where(id: lines.map(&:first)).index_by { |variant| variant.id.to_s }
-    added = lines.count do |id, quantity|
-      variant = variants[id.to_s]
-      current_cart.add(variant, quantity) if variant
+                             .includes(:catalog_product).where(id: variant_ids).index_by { |variant| variant.id.to_s }
+    added = lines.count do |item, quantity|
+      if item[:catalog_variant_id].present?
+        variant = variants[item[:catalog_variant_id].to_s]
+        current_cart.add(variant, quantity) if variant
+      elsif (line = CustomLine.from(item.to_h)) && line.valid?
+        (variant = line.standard_variant) ? current_cart.add(variant, quantity) : current_cart.add_custom(line, quantity)
+      end
     end
 
     if added.positive?

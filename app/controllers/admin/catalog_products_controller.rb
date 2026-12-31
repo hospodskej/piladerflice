@@ -80,7 +80,8 @@ module Admin
     def catalog_product_params
       params.require(:catalog_product).permit(
         :key, :template, :category, :hardness, :image, :active, :position,
-        :title, :type_label, :subtitle, :description, :drying_note, :image_alt
+        :title, :type_label, :subtitle, :description, :drying_note, :image_alt,
+        :custom_sizes, *CatalogProduct::CUSTOM_DIMENSIONS.flat_map { |dimension| [:"custom_#{dimension}_min_mm", :"custom_#{dimension}_max_mm"] }
       )
     end
   end

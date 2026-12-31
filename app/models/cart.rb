@@ -35,6 +35,32 @@ class Cart
     id
   end
 
+  # A quick order line in the customer's own size or amount (CustomLine).
+  def add_custom(line, quantity = 1)
+    quantity = [quantity.to_i, 1].max
+    id = line.key
+    entry = @session[SESSION_KEY][id]
+
+    if entry
+      entry["quantity"] += quantity
+    else
+      price = line.price
+      @session[SESSION_KEY][id] = {
+        "catalog_variant_id" => nil,
+        "custom" => line.to_h,
+        "product_key" => line.product.key,
+        "image" => image_path(line.product.image),
+        "unit_price_czk" => price.czk,
+        "unit_price_eur" => (price.eur.to_s("F") if price.exact_eur?),
+        "category" => line.product.category,
+        "specs" => line.specs,
+        "quantity" => quantity
+      }
+    end
+
+    id
+  end
+
   def items
     @session[SESSION_KEY].map { |id, attrs| CartLineItem.new(id, attrs) }
   end
@@ -159,9 +185,10 @@ class Cart
   private
 
   def image_url_for(catalog_variant)
-    attachment = catalog_variant.image.attached? ? catalog_variant.image : catalog_variant.catalog_product.image
-    return nil unless attachment.attached?
+    image_path(catalog_variant.image.attached? ? catalog_variant.image : catalog_variant.catalog_product.image)
+  end
 
-    rails_blob_path(attachment, only_path: true)
+  def image_path(attachment)
+    rails_blob_path(attachment, only_path: true) if attachment.attached?
   end
 end

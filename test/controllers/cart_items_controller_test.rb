@@ -121,4 +121,49 @@ class CartItemsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "Vybrané zboží už není skladem. Vyberte prosím jiné.", flash[:alert]
     assert_nil session[:cart].presence
   end
+
+  # As the home page's rows send them: every field, blank where not used.
+  def quick_row(fields)
+    CustomLine::FIELDS.index_with { "" }.merge(catalog_variant_id: "", quantity: 1).merge(fields)
+  end
+
+  test "the quick order puts lines in the customer's own size in the cart, priced from the ceník" do
+    tramy = catalog_products(:tramy)
+    tramy.catalog_variants.create!(key: "100-160-5000", width_mm: 100, height_mm: 160, length_label: "5 000 mm", in_stock: true, position: 1)
+
+    post quick_order_path, params: { items: [
+      quick_row(quantity: 2, product_id: tramy.id, width_mm: 100, height_mm: 120, length_mm: 4500),
+      quick_row(catalog_variant_id: catalog_variants(:smrk_bedny).id, quantity: 3),
+      quick_row(product_id: tramy.id, width_mm: 300, height_mm: 120, length_mm: 4500)
+    ] }
+
+    assert_redirected_to cart_path
+    assert_equal [ "custom-tramy-100x120x4500", catalog_variants(:smrk_bedny).id.to_s ], session[:cart].keys, "the cut out of range is left out"
+    custom = session[:cart]["custom-tramy-100x120x4500"]
+    assert_equal 2, custom["quantity"]
+    assert_equal 640, custom["unit_price_czk"], "0.054 m³ × 9 800 Kč + 21 % VAT"
+    assert_nil custom["catalog_variant_id"]
+    assert_equal({ "product_id" => tramy.id, "width_mm" => 100, "height_mm" => 120, "length_mm" => 4500 }, custom["custom"])
+
+    get cart_path
+    assert_select ".cart-item-desc", text: "Trámy, Na míru, 4 500 mm, 100×120 mm"
+  end
+
+  test "the same cut twice adds up, and the cut of a variant in stock goes in as the variant" do
+    tramy = catalog_products(:tramy)
+    tall = tramy.catalog_variants.create!(key: "100-160-5000", width_mm: 100, height_mm: 160, length_label: "5 000 mm", in_stock: true, position: 1)
+
+    post quick_order_path, params: { items: [
+      quick_row(product_id: tramy.id, width_mm: 100, height_mm: 120, length_mm: 4500),
+      quick_row(quantity: 4, product_id: tramy.id, width_mm: 100, height_mm: 120, length_mm: 4500),
+      quick_row(product_id: tramy.id, width_mm: 100, height_mm: 160, length_mm: 5000)
+    ] }
+
+    assert_equal({ "custom-tramy-100x120x4500" => 5, tall.id.to_s => 1 }, session[:cart].transform_values { |line| line["quantity"] })
+
+    patch cart_item_path("custom-tramy-100x120x4500"), params: { quantity: "2" }
+    assert_equal 2, session[:cart]["custom-tramy-100x120x4500"]["quantity"]
+    delete cart_item_path("custom-tramy-100x120x4500")
+    assert_equal [ tall.id.to_s ], session[:cart].keys
+  end
 end

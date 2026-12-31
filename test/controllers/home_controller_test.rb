@@ -126,6 +126,41 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_equal "Fichte", catalog["firewood"].first["title"]
   end
 
+  test "the quick order switches both lists on, as the inquiry form does, and has a button to add to each" do
+    get root_url
+    assert_select ".quick-order-tabs[role=group] .quick-order-tab[data-action='quick-order#toggle']", count: 2
+    assert_select ".quick-order-section[data-kind=firewood] legend.quick-order-legend", text: "Palivové dřevo"
+    assert_select ".quick-order-section[data-kind=lumber] legend.quick-order-legend", text: "Stavební řezivo"
+    assert_select ".quick-order-add-any", text: "+ Přidat další položku"
+    assert_select ".quick-order-add-kind[data-kind=firewood]", text: "+ Palivové dřevo"
+    assert_select ".quick-order-add-kind[data-kind=lumber]", text: "+ Stavební řezivo"
+    labels = JSON.parse(css_select(".quick-order").first["data-quick-order-labels-value"])
+    assert_equal "Vlastní", labels["custom"]
+  end
+
+  test "the quick order offers the customer's own size of lumber and amount of firewood where the ceník prices it" do
+    tramy = catalog_products(:tramy)
+    tramy.catalog_variants.create!(key: "100-160-5000", width_mm: 100, height_mm: 160, length_label: "5 000 mm", in_stock: true, position: 1)
+    PricelistItem.create!(category: "palivove_volne", subcategory: "Smrk", item_name: "1m", price: "1 300 Kč", price_de: "50 €")
+    catalog_products(:smrk).catalog_variants.create!(key: "kontejner-100cm-5prm", variant_group: "kontejner", length_label: "100 cm", amount_value: 5, in_stock: true, position: 3)
+
+    get root_url
+    catalog = JSON.parse(css_select(".quick-order").first["data-quick-order-catalog-value"])
+    lumber = catalog["lumber"].find { |product| product["title"] == "Trámy" }
+    assert_equal({ "width" => [100, 100], "height" => [100, 160], "length" => [3000, 5000], "grades" => [nil], "per_m3" => { "" => 9800.0 }, "vat_rate" => 21 }, lumber["custom"])
+    assert_equal({ "width" => 100, "height" => 100, "length_mm" => 3000, "grade" => nil }, lumber["variants"].first.slice("width", "height", "length_mm", "grade"))
+    smrk = catalog["firewood"].find { |product| product["title"] == "Smrk" }
+    assert_equal({ "groups" => { "kontejner" => { "100 cm" => { "min" => 5, "max" => 15, "czk" => 1300.0, "eur" => 50.0 } } }, "vat_rate" => 0 }, smrk["custom"],
+                 "crates of one size have no own amount")
+    assert_nil catalog["czk_per_eur"]
+
+    tramy.update!(custom_sizes: false)
+    get "/at"
+    catalog = JSON.parse(css_select(".quick-order").first["data-quick-order-catalog-value"])
+    assert_nil catalog["lumber"].find { |product| product["id"] == tramy.id }["custom"]
+    assert_equal ExchangeRateService.czk_per_eur.to_f, catalog["czk_per_eur"]
+  end
+
   test "the header leads to the custom order page" do
     get root_url
     assert_select ".desktop-nav a.nav-link[href=?]", objednavka_path, text: "Objednávka na míru"

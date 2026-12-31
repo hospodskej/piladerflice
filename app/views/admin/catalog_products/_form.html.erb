@@ -81,6 +81,29 @@
     </div>
   </div>
 
+  <% if catalog_product.template == "lumber" %>
+    <h2 class="admin-section-title">Vlastní rozměr v Rychlé objednávce</h2>
+    <p class="admin-form-hint" style="margin-bottom: 14px;">Zákazník si na hlavní stránce může zadat vlastní šířku, výšku a délku. Cena se spočítá z Ceníku (šířka × výška × délka × cena za m³). Prázdné pole znamená od nejmenšího po největší rozměr variant (je vidět šedě).</p>
+    <label class="custom-checkbox-label checkout-checkbox">
+      <%= f.check_box :custom_sizes %>
+      <span class="custom-checkbox"></span>
+      <span>Nabízet vlastní rozměr a délku</span>
+    </label>
+    <div class="admin-form-grid">
+      <% { "width" => "Šířka", "height" => "Výška", "length" => "Délka" }.each do |dimension, label| %>
+        <% sizes = catalog_product.variant_sizes(dimension) %>
+        <div class="form-group">
+          <%= f.label :"custom_#{dimension}_min_mm", "#{label} od (mm)" %>
+          <%= f.number_field :"custom_#{dimension}_min_mm", min: 1, step: 1, placeholder: sizes.first %>
+        </div>
+        <div class="form-group">
+          <%= f.label :"custom_#{dimension}_max_mm", "#{label} do (mm)" %>
+          <%= f.number_field :"custom_#{dimension}_max_mm", min: 1, step: 1, placeholder: sizes.last %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
   <div class="admin-form-actions">
     <%= f.submit "Uložit produkt", class: "btn-primary" %>
     <%= link_to "Zpět na katalog", admin_catalog_products_path, class: "btn-outline-dark" %>

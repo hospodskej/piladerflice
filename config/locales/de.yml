@@ -212,6 +212,7 @@ de:
     spec_height: "Höhe"
     price_per_piece: "/ Stk."
     per_m3: "Rm"
+    custom_size: "Nach Maß"
     close: "Schließen"
 
   delivery_estimate:
@@ -361,6 +362,12 @@ de:
       label_size: "Maß"
       label_pieces: "Menge"
       unit_pieces: "Stk."
+      kinds_label: "Warenart"
+      custom: "Eigene Angabe"
+      custom_list: "Zurück zur Auswahl"
+      label_width: "Breite"
+      label_height: "Höhe"
+      unit_mm: "mm"
       loose: "Lose geschüttet"
       stacked: "Gestapelt"
       unit_prm: "Rm"

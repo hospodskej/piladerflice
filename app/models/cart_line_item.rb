@@ -1,5 +1,5 @@
 class CartLineItem
-  attr_reader :id, :product_key, :image, :unit_price_czk, :specs, :quantity, :category
+  attr_reader :id, :product_key, :image, :unit_price_czk, :specs, :quantity, :category, :custom
 
   def initialize(id, attrs)
     @id = id
@@ -9,6 +9,8 @@ class CartLineItem
     @unit_price_eur = attrs["unit_price_eur"].presence && BigDecimal(attrs["unit_price_eur"].to_s)
     @specs = attrs["specs"] || []
     @quantity = attrs["quantity"].to_i
+    # A line in the customer's own size (CustomLine#to_h); nil for a variant.
+    @custom = attrs["custom"].presence
     # The product's category, for its VAT rate. Carts from before it was
     # stored look it up.
     @category = attrs["category"].presence || CatalogProduct.find_by(key: @product_key)&.category
